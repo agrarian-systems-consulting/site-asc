@@ -1,0 +1,68 @@
+/* Cours QGIS : mise en forme des chapitres */
+.cours { --teal: #1F6F6B; --teal-bg: #E5F2F0; --badge-bg: #F7F0E3; --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+.cours-head { padding: 3.5rem 1.5rem 3rem; }
+.cours-head .surtitre { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-accent-text); font-weight: 600; margin: 0 0 .75rem; }
+.cours-head h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 0; }
+.cours-head .fil { margin: 0 0 1rem; font-size: .9rem; }
+.cours-head .fil a { color: var(--color-muted-text); }
+
+.cours-grille { display: grid; grid-template-columns: 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+@media (min-width: 1024px) { .cours-grille { grid-template-columns: 15rem minmax(0, 46rem); justify-content: center; } }
+.cours-sommaire { font-size: .88rem; }
+@media (min-width: 1024px) { .cours-sommaire nav { position: sticky; top: 6rem; max-height: calc(100vh - 8rem); overflow: auto; } }
+.cours-sommaire p { font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; color: var(--color-muted-text); margin: 0 0 .5rem; }
+.cours-sommaire ul { list-style: none; padding: 0; margin: 0; }
+.cours-sommaire li { margin: .3rem 0; line-height: 1.35; }
+.cours-sommaire li.n3 { padding-left: .9rem; font-size: .84rem; }
+.cours-sommaire a { color: var(--color-ink); text-decoration: none; }
+.cours-sommaire a:hover { color: var(--color-accent-text); text-decoration: underline; }
+
+.cours-texte { line-height: 1.7; }
+.cours-texte :where(h2) { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin: 3.5rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid #e8ddc9; scroll-margin-top: 90px; }
+.cours-texte > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.cours-texte :where(h3) { font-size: 1.3rem; margin: 2.5rem 0 .75rem; padding-left: .75rem; border-left: 3px solid var(--color-accent); scroll-margin-top: 90px; }
+.cours-texte :where(p) { margin: 0 0 1rem; }
+.cours-texte :where(ul) { list-style: disc; padding-left: 1.4rem; margin: 0 0 1rem; }
+.cours-texte :where(li) { margin: .25rem 0; }
+.cours-texte a { color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.cours-texte figure { margin: 1.5rem 0; text-align: center; }
+.cours-texte figure img { display: inline-block; height: auto; border-radius: 4px; box-shadow: 0 1px 6px rgba(103, 61, 52, .15); }
+.cours-texte figure img.large { max-width: 100% !important; }
+.cours-texte img.icone { display: inline-block; height: 1.6em; width: auto; vertical-align: middle; margin: 0 .25rem; }
+
+/* Texte d'interface et code */
+.cours-texte .ui { font-family: var(--mono); font-size: .86em; background: var(--badge-bg); border: 1px solid #e3d5bd; border-radius: 4px; padding: .05em .4em; white-space: normal; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Étapes à pastilles */
+.cours-texte .etapes { margin: 1rem 0; }
+.cours-texte .etape { display: grid; grid-template-columns: 1.9rem 1fr; gap: .75rem; align-items: start; margin: .7rem 0; }
+.cours-texte .pastille { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--color-ink); color: #fff; font-weight: 700; font-size: .85rem; margin-top: .05rem; }
+.cours-texte .etape-texte { padding-top: .1rem; }
+
+/* Encadrés */
+.cours-texte .encadre { margin: 2rem 0; padding: 1.25rem 1.5rem; border-radius: 6px; }
+.cours-texte .encadre-titre { font-weight: 700; margin: 0 0 .75rem; display: flex; align-items: center; gap: .5rem; }
+.cours-texte .exercice { background: #fff; border: 1px solid #ecdcc8; border-top: 4px solid var(--color-accent); }
+.cours-texte .exercice .encadre-titre { text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; color: var(--color-accent-text); }
+.cours-texte .astuce { background: var(--teal-bg); border-left: 4px solid var(--teal); }
+.cours-texte .astuce .encadre-titre { color: var(--teal); }
+.cours-texte .ampoule { width: 1.25rem; height: 1.25rem; fill: var(--teal); flex: none; }
+
+/* Lignes de réponse */
+.cours-texte .ligne-reponse { display: inline-block; min-width: 14rem; border-bottom: 1px dashed var(--color-muted); height: 1.2em; vertical-align: bottom; margin-left: .25rem; }
+
+/* Auto-évaluation */
+.cours-texte .table-defile { overflow-x: auto; margin: 1.5rem 0; }
+.cours-texte table.autoeval { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.cours-texte .autoeval th { background: var(--color-ink); color: #fff; text-align: left; padding: .5rem .75rem; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+.cours-texte .autoeval td { border-bottom: 1px solid #ecdcc8; padding: .6rem .75rem; vertical-align: top; }
+.cours-texte .autoeval td:first-child { width: 2rem; color: var(--color-muted-text); font-weight: 600; }
+.cours-texte .autoeval td img { margin-top: .5rem; max-width: 8rem; height: auto; }
+.cours-texte .autoeval .ligne-reponse { min-width: 8rem; width: 100%; }
+.cours-texte .autoeval tr.note td { border-bottom: 0; text-align: right; font-weight: 600; }
+
+.cours-pied { display: flex; justify-content: space-between; gap: 1rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid #e8ddc9; font-size: .95rem; }
+.cours-pied a { color: var(--color-accent-text); }
+.cours-texte li > p { margin: 0; }
+.cours-texte .autoeval td img { display: block; }
+.cours-sommaire a, .cours-head .fil a { text-decoration: none; }

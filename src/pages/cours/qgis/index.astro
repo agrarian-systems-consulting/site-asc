@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/cours.css';
+import { chapitres } from '../../../cours/qgis/chapitres';
+---
+
+<BaseLayout title="Cours QGIS | Option Systel" description="Support de formation à la cartographie numérique avec QGIS pour l'option Systel de l'Institut Agro Montpellier.">
+  <div class="cours">
+    <section class="section section--soft cours-head">
+      <div class="container">
+        <p class="surtitre">Systel 2026 · Cartographie numérique</p>
+        <h1>Cours QGIS</h1>
+        <p class="lead" style="margin-top:1rem;max-width:40rem">Support de formation à la cartographie numérique avec QGIS conçu pour l'option Systel de l'Institut Agro Montpellier.</p>
+      </div>
+    </section>
+    <section class="section section--white">
+      <div class="container" style="max-width:46rem;padding:3rem 1.5rem 5rem">
+        <ol class="liste-chapitres">
+          {chapitres.map((c) => (
+            <li>
+              <span class="pastille-ch">{c.numero}</span>
+              <div>
+                {c.publie ? <a href={`/cours/qgis/${c.slug}/`}>{c.titre}</a> : <span class="a-venir">{c.titre}</span>}
+                {c.publie && c.resume && <p>{c.resume}</p>}
+                {!c.publie && <p class="a-venir">Bientôt en ligne</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .liste-chapitres { list-style: none; padding: 0; margin: 0; }
+  .liste-chapitres li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid #ecdcc8; }
+  .pastille-ch { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--color-ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+  .liste-chapitres a { font-family: var(--font-heading); font-size: 1.3rem; color: var(--color-ink); }
+  .liste-chapitres a:hover { color: var(--color-accent-text); }
+  .liste-chapitres p { margin: .35rem 0 0; color: var(--color-muted-text); font-size: .95rem; }
+  .a-venir { font-family: var(--font-heading); font-size: 1.3rem; color: var(--color-muted-text); }
+  p.a-venir { font-family: var(--font-body); font-size: .9rem; }
+</style>
