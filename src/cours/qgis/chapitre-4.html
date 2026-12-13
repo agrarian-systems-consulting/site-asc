@@ -1,0 +1,226 @@
+
+<p>Une fois que votre carte vous semble prête, il est temps de préparer
+une mise en page qui mette en valeur votre travail.</p>
+<p>Avant de commencer la mise en page, utilisez les outils de navigation
+(zoom, panoramique) pour ajuster l’affichage de la carte dans Qgis de
+manière à inclure toutes les zones que vous souhaitez montrer.</p>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
+Ensuite allez dans le menu <span class="ui">Projet &gt; Nouvelle mise en
+page…</span>
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
+Donnez un nom à votre mise en page tel que <span class="ui">Zone d’étude – Carte générale</span>
+et cliquez sur <span class="ui">OK</span>.
+</div></div></div>
+<figure><img alt="" decoding="async" height="272" loading="lazy" src="/cours/qgis/chapitre-4/image31.webp" style="max-width:min(100%, 691px)" width="678"/></figure>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
+Dans l’interface de la mise en page qui s’ouvre, allez dans la barre
+d’outils et cliquez sur <span class="ui">Ajouter un objet &gt; Ajouter
+Carte</span>. Vous pouvez aussi utiliser l’icône suivante : <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-4/image32.webp" width="72"/>
+</div></div></div>
+<figure><img alt="" decoding="async" height="816" loading="lazy" src="/cours/qgis/chapitre-4/image33.webp" style="max-width:min(100%, 378px)" width="516"/></figure>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
+Dessinez un rectangle sur la zone de travail blanche de la fenêtre
+principale pour définir l’emplacement de la carte. La vue actuelle de la
+carte dans QGIS sera affichée dans ce rectangle.
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
+<figure><img alt="" decoding="async" height="1800" loading="lazy" src="/cours/qgis/chapitre-4/image34.webp" style="max-width:min(100%, 215px)" width="940"/></figure>Ajustez
+les propriétés de la carte via le panneau des <span class="ui">Propriétés de l’objet</span> sur le
+côté droit (<span class="ui">échelle</span>,
+<span class="ui">rotation</span> si vous voulez
+mettre le monde à l’envers, etc.). Vous pouvez utiliser cette icone <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-4/image35.webp" width="72"/>
+pour déplacer la carte dans le cadre que vous avez créé.
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
+On utilise souvent l’acronyme <strong>TOLE</strong> pour retenir les
+4 éléments obligatoires à ajouter à une carte. Vous pouvez les ajouter
+avec les icônes présentes sur le côté gauche ou à partir du menu
+principal <span class="ui">Ajouter un
+objet</span>
+
+<ul>
+<li>
+<img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-4/image36.webp" width="72"/><strong>Titre</strong> :
+Allez dans <span class="ui">Ajouter un élément
+de texte</span>, puis cliquez dans la zone de travail pour définir
+l’emplacement du titre.
+</li>
+<li>
+<img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-4/image37.webp" width="72"/><strong>Orientation</strong>
+: Ajoutez un symbole nord avec l’option <span class="ui">Ajouter un élément de symbole
+nord</span>.
+</li>
+<li>
+<img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-4/image38.webp" width="72"/><strong>Légende</strong>
+: Cliquez sur <span class="ui">Ajouter un
+élément de légende</span> et placez-la où vous le souhaitez. La légende
+est générée automatiquement à partir des couches visibles.
+</li>
+<li>
+<img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-4/image39.webp" width="72"/><strong>Échelle</strong>
+: Cliquez sur <span class="ui">Ajouter un
+élément de barre d'échelle</span> et ajustez-la selon vos besoins.
+</li>
+</ul></div></div><div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">
+Ajuster le style des éléments : Cliquez sur chaque élément pour
+accéder à ses propriétés et personnalisez-les (taille de police,
+couleurs, bordures, etc.).
+</div></div></div>
+<figure><img alt="" decoding="async" height="1800" loading="lazy" src="/cours/qgis/chapitre-4/image40.webp" style="max-width:min(100%, 313px)" width="940"/><img alt="" decoding="async" height="1800" loading="lazy" src="/cours/qgis/chapitre-4/image41.webp" style="max-width:min(100%, 339px)" width="940"/></figure>
+<p class="legende">Figure 1 Fenêtre pour personnaliser un titre (à gauche) ou l'échelle (à droite)</p>
+<h4 id="ajuster-ma-legende">Ajuster ma légende</h4>
+<p>La légende qui sera générée par Qgis par défaut ne sera pas forcément
+exactement comme vous le souhaitez.</p>
+<figure><img alt="" decoding="async" height="962" loading="lazy" src="/cours/qgis/chapitre-4/image42.webp" style="max-width:min(100%, 298px)" width="298"/></figure>
+<p class="legende">Figure 2 Une légende qui mériterait d'être nettoyée et améliorée</p>
+<p>Dans le panneau de <span class="ui">Propriétés de l’objet</span>, il
+faut alors choisir <span class="ui">Manuel</span> dans la liste
+déroulante de la section <span class="ui">Éléments de la légende</span> (à la
+place de <span class="ui">Synchronize to All
+Project Layers</span>)</p>
+<figure><img alt="" decoding="async" height="1800" loading="lazy" src="/cours/qgis/chapitre-4/image43.webp" style="max-width:min(100%, 461px)" width="940"/></figure>
+<p>Cela va vous permettre de supprimer les éléments de légende en trop
+et modifier les intitulés des autres.</p>
+<figure><img alt="" decoding="async" height="62" loading="lazy" src="/cours/qgis/chapitre-4/image44.webp" style="max-width:min(100%, 203px)" width="280"/></figure>
+<p>Les flèches permettent de modifier l’ordre des éléments de la
+légende. La troisième icone permet de créer des groupes dans la légende,
+et les + et – permettent d’ajouter ou de supprimer des éléments dans la
+légende.</p>
+<h4 id="exporter-ma-carte">Exporter ma carte</h4>
+<p>Quand vous êtes prêt.e à publier votre carte, Qgis vous propose
+plusieurs options d’exports.</p>
+
+<p><span class="ui">Exporter en image</span> :
+Si vous avez besoin d’un fichier image (JPEG, PNG, TIFF), cliquez sur
+<span class="ui">Exporter en image</span> et
+sélectionnez le format et les paramètres. Idéal pour insérer dans un
+rapport.</p>
+
+
+<p><img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-4/image45.webp" width="72"/></p>
+
+
+<p><span class="ui">Exporter en SVG</span> :
+Pour un fichier vectoriel (SVG), cliquez sur <span class="ui">Exporter en SVG</span>. Ce format
+est utile si vous prévoyez de retravailler la carte dans un logiciel de
+graphisme vectoriel.</p>
+
+
+<p><img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-4/image46.webp" width="72"/></p>
+
+
+<p><span class="ui">Exporter en PDF</span> : Si
+vous souhaitez exporter la carte en PDF, cliquez sur l’icône <span class="ui">Exporter en PDF</span> dans la barre
+d’outils en haut de la fenêtre de mise en page. Sélectionnez un
+emplacement pour enregistrer le fichier et choisissez les options
+d’exportation souhaitées (résolution, qualité, etc.).</p>
+
+
+<p><img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-4/image47.webp" width="72"/></p>
+
+<h4 id="astuce-dexpert-e-exporter-au-format-geopdf">Astuce d’expert.e : Exporter au format GeoPDF</h4>
+<p>Ce paragraphe est optionnel. Vous pouvez le sauter si vous voulez
+aller directement au suivant.</p>
+<p>Le format GeoPDF est un format relativement nouveau et très utile. Il
+permet de créer des cartes en PDF, mais qui permettent d’afficher ou de
+masquer les couches de données directement dans le PDF.</p>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
+Cliquer sur <span class="ui">Exporter en
+PDF</span>
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
+Cocher la case <span class="ui">Créer un PDF
+Géospatial (GeoPDF)</span>
+</div></div></div>
+<figure><img alt="" decoding="async" height="1286" loading="lazy" src="/cours/qgis/chapitre-4/image48.webp" style="max-width:min(100%, 457px)" width="1000"/></figure>
+<p>Il va vous demander ensuite qu’elles sont les couches que vous voulez
+rendre visibles à l’ouverture du PDF en cochant <span class="ui">Initialement visible.</span> Cocher
+et décocher les couches selon ce qui vous intéresse.</p>
+<figure><img alt="" decoding="async" height="1800" loading="lazy" src="/cours/qgis/chapitre-4/image49.webp" style="max-width:min(100%, 693px)" width="1400"/></figure>
+<p>Cliquer sur <span class="ui">OK</span> pour
+terminer la création du PDF. Selon votre lecteur de PDF, l’affichage des
+couches apparaitra de manière différente. Ça marche essentiellement dans
+Adobe Reader actuellement.</p>
+<h3 id="creer-un-atlas-de-carte-une-carte-par-commune-automatiquement">Créer un atlas de carte, une carte par commune automatiquement</h3>
+<p>L'utilisation de la fonction <strong>Atlas</strong> dans QGIS permet
+de générer une série de cartes en fonction d'une couche définie, comme
+les communes de votre zone d’étude.</p>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
+Dans le panneau des <span class="ui">éléments de la mise en page</span> à
+droite, sélectionner la carte <span class="ui">Carte 1</span>.
+</div></div></div>
+
+<figure><img alt="" decoding="async" height="468" loading="lazy" src="/cours/qgis/chapitre-4/image50.webp" style="max-width:min(100%, 270px)" width="780"/></figure>
+
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
+Dans le panneau d’en-dessous, cliquer sur l’onglet <span class="ui">Atlas</span>, et cocher <span class="ui">Générer un atlas.</span>
+</div></div></div>
+
+<p>Si vous ne voyez pas l’onglet <span class="ui">Atlas</span>, c’est que le panneau
+atlas n’est pas activé par défaut. Dans ce cas faîtes un clic droit sur
+<span class="ui">Propriétés de l’objet</span>
+et cocher <span class="ui">Panneau
+Atlas</span>.</p>
+<figure><img alt="" decoding="async" height="620" loading="lazy" src="/cours/qgis/chapitre-4/image51.webp" style="max-width:min(100%, 309px)" width="488"/></figure>
+
+<figure><img alt="" decoding="async" height="1040" loading="lazy" src="/cours/qgis/chapitre-4/image52.webp" style="max-width:min(100%, 367px)" width="940"/></figure>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
+Dans <span class="ui">couche de
+couverture</span>, choisir la couche <span class="ui">Zone d’étude</span> qui contient les
+polygones de vos communes.
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
+Vous pouvez définir le <span class="ui">Nom
+de la page</span>, en choisissant l’attribut qui définira son nom. Pour
+les communes, ça doit être <span class="ui">NOM</span> mais vous pouvez vérifier
+la table attributaire de votre couche <span class="ui">Zone d’étude</span>.
+</div></div></div>
+<p>Ensuite il faut lui indiquer que la carte doit être contrôlée par
+l’Atlas.</p>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
+Pour cela, sélectionner la carte <span class="ui">Carte 1</span> dans le panneau des
+éléments de la mise en page à droite.
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
+Dans le panneau des <span class="ui">Propriétés de l’Objet</span>, cocher
+<span class="ui">Contrôlé par un
+atlas</span>
+</div></div></div>
+
+<figure><img alt="" decoding="async" height="1800" loading="lazy" src="/cours/qgis/chapitre-4/image53.webp" style="max-width:min(100%, 347px)" width="940"/></figure>
+
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">
+Une fois que la configuration est prête, vous pouvez cliquer tout en
+haut sur <span class="ui">Générer
+l’atlas</span> <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-4/image54.webp" width="72"/>
+</div></div></div>
+<p>Qgis va activer la petite fenêtre à côté du bouton <span class="ui">Générer un atlas</span></p>
+<figure><img alt="" decoding="async" height="38" loading="lazy" src="/cours/qgis/chapitre-4/image55.webp" style="max-width:min(100%, 232px)" width="1000"/></figure>
+<p>Cela vous permet de voir à quoi vont ressembler chacune des pages de
+votre atlas en cliquant sur les flèches.</p>
+<h4 id="ajouter-le-titre-de-chaque-commune">Ajouter le titre de chaque commune</h4>
+<p>Afin de permettre de reconnaître les communes qui seront présentées
+sur chacune des cartes, il est utile d’insérer un <span class="ui">titre</span> <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-4/image36.webp" width="72"/> qui change en fonction de la
+commune qui est affichée. Pour cela, dans le contenu de titre vous
+pouvez ajouter cette fonction</p>
+
+<pre><code>[%@atlas_pagename%]</code></pre>
+
+<p>Soit vous collez ce texte, soit vous cliquez sur <span class="ui">Insérer/Editer l’expression</span>,
+vous ouvrez <span class="ui">Variables</span>
+pour trouver <span class="ui">atlas_pagename</span></p>
+<figure><img alt="" decoding="async" height="1200" loading="lazy" src="/cours/qgis/chapitre-4/image56.webp" style="max-width:min(100%, 405px)" width="940"/><img alt="" decoding="async" height="1024" loading="lazy" src="/cours/qgis/chapitre-4/image57.webp" style="max-width:min(100%, 693px)" width="1600"/></figure>
+<p>C’est une manière de dire à Qgis, utilise le nom de la page dans mon
+titre de mise en forme. Et le nom de la page, c’est vous qui l’avez
+défini tout à l’heure en disant à Qgis que le nom de la page était la
+variable <span class="ui">NOM</span></p>
+<p>Vérifier que tout a bien fonctionné en faisant défiler les
+différentes pages de votre atlas en cliquant sur les flèches. Vous
+verrez que la carte va se déplacer pour se centrer sur la nouvelle
+commune sélectionnée.</p>
+<figure><img alt="" decoding="async" height="1013" loading="lazy" src="/cours/qgis/chapitre-4/image58.webp" style="max-width:min(100%, 693px)" width="1600"/></figure>
+<aside class="encadre astuce"><p class="encadre-titre"><svg aria-hidden="true" class="ampoule" viewbox="0 0 24 24"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"></path></svg>Astuce - Mieux voir les limites des communes</p>
+<p>En voyant ma carte, je me dis que le mieux aurait été de mettre la
+couche zone d’étude par-dessus le raster d’altitude pour bien voir les
+limites de la commune. En mettant la couleur des communes transparentes
+et les contours en tirets blancs ça sortirait super bien.</p></aside>
+<p>Quand vous êtes prêt.e vous pouvez exporter votre atlas en cliquant
+sur cette icone <img alt="" class="icone" decoding="async" height="74" loading="lazy" src="/cours/qgis/chapitre-4/image30.webp" width="90"/></p>
+<p>Cela générera une image par commune.</p>
+<p>Félicitations vous savez créer des atlas pour créer de nombreuses
+cartes en quelques clics !</p>

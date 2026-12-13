@@ -18,8 +18,8 @@ export const chapitres: Chapitre[] = [
     version: 'v3.2',
     publie: true,
   },
-  { slug: 'chapitre-2', numero: 2, titre: 'Une première carte avec des vecteurs', resume: '', version: '', publie: false },
-  { slug: 'chapitre-3', numero: 3, titre: 'Manipuler des rasters', resume: '', version: '', publie: false },
-  { slug: 'chapitre-4', numero: 4, titre: 'Mettre en forme sa carte', resume: '', version: '', publie: false },
+  { slug: 'chapitre-2', numero: 2, titre: 'Une première carte avec des vecteurs', resume: 'Données vecteur de la BD TOPO : départements, communes et rivières, étiquettes, symbologie, table attributaire et géotraitements.', version: 'v3.2', publie: true },
+  { slug: 'chapitre-3', numero: 3, titre: 'Manipuler des rasters', resume: 'Carte de pluviométrie, découpage des rasters sur la zone d’étude, carte des altitudes et compléments avec QuickOSM.', version: 'v3.1', publie: true },
+  { slug: 'chapitre-4', numero: 4, titre: 'Mettre en forme sa carte', resume: 'Mise en page d’une carte (titre, légende, échelle) et création d’un atlas, une carte par commune.', version: 'v3.2', publie: true },
   { slug: 'chapitre-5', numero: 5, titre: 'Analyses des dynamiques agricoles', resume: '', version: '', publie: false },
 ];
