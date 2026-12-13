@@ -7,7 +7,7 @@ en lignes et en colonnes (grille) dans laquelle chaque cellule contient
 une valeur représentant des informations : la température, la
 pluviométrie, l’altitude, la pente par exemple. Les photographies
 aériennes numériques et des images satellite sont aussi des rasters.</p>
-<figure><img alt="Cellules d'un raster" decoding="async" height="231" loading="lazy" src="/cours/qgis/chapitre-3/image1.webp" style="max-width:min(100%, 464px)" width="368"/></figure>
+<figure><img alt="Cellules d'un raster" decoding="async" height="231" loading="lazy" src="/qgis-systel-2026/chapitre-3/image1.webp" style="max-width:min(100%, 464px)" width="368"/></figure>
 <p>La superficie de chaque pixel s’appelle la
 <strong>résolution</strong> du raster.</p>
 <p>Les données stockées sous un format raster représentent des
@@ -35,8 +35,8 @@ que l’on appellera un raster <strong>multi-bandes</strong>. Pour
 construire une image satellite dans les couleurs que perçoivent les
 humains, on utilise une bande rouge, une bande verte et une bande
 bleue.</p>
-<figure><img alt="" decoding="async" height="600" loading="lazy" src="/cours/qgis/chapitre-3/image2.webp" style="max-width:min(100%, 585px)" width="766"/></figure>
-<figure><img alt="" decoding="async" height="406" loading="lazy" src="/cours/qgis/chapitre-3/image3.webp" style="max-width:min(100%, 501px)" width="656"/></figure>
+<figure><img alt="" decoding="async" height="600" loading="lazy" src="/qgis-systel-2026/chapitre-3/image2.webp" style="max-width:min(100%, 585px)" width="766"/></figure>
+<figure><img alt="" decoding="async" height="406" loading="lazy" src="/qgis-systel-2026/chapitre-3/image3.webp" style="max-width:min(100%, 501px)" width="656"/></figure>
 <p>La superposition des trois bandes permet de créer une image dans des
 couleurs « réelles », ou autrement dit dans les couleurs généralement
 perçues par les êtres humains. En superposant d’autres longueurs d’onde
@@ -60,7 +60,7 @@ Télécharger <span class="ui">precipation
 (mm)</span> en cliquant sur <span class="ui">prec 30s</span> (Environ 1Go, du
 coup je vous le fournis sur une clé USB).
 </div></div></div>
-<figure><img alt="" decoding="async" height="658" loading="lazy" src="/cours/qgis/chapitre-3/image4.webp" style="max-width:min(100%, 693px)" width="1518"/></figure>
+<figure><img alt="" decoding="async" height="658" loading="lazy" src="/qgis-systel-2026/chapitre-3/image4.webp" style="max-width:min(100%, 693px)" width="1518"/></figure>
 <p>Les données sont disponibles pour quatre résolutions spatiales, entre
 30 secondes (~1 km<sup>2</sup>) et 10 minutes (~340 km<sup>2</sup>).
 Chaque téléchargement est un fichier .<span class="ui">zip</span> contenant 12 fichiers
@@ -80,7 +80,7 @@ faire cette somme par nous-même.</p>
 zone d’étude à partir de 12 rasters mensuels (correspondant aux 12 mois
 de l’année) en utilisant la <span class="ui">calculatrice raster</span> dans
 QGIS.</p>
-<figure><img alt="" decoding="async" height="566" loading="lazy" src="/cours/qgis/chapitre-3/image5.webp" style="max-width:min(100%, 510px)" width="668"/></figure>
+<figure><img alt="" decoding="async" height="566" loading="lazy" src="/qgis-systel-2026/chapitre-3/image5.webp" style="max-width:min(100%, 510px)" width="668"/></figure>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
 Cliquez sur <span class="ui">Couche</span>
 dans le menu principal.
@@ -100,7 +100,7 @@ vous ne voyez qu’un écran noir, vous pouvez cliquer sur cette icône pour
 dézoomer au maximum de l’étendue géographique de votre projet.
 </div></div></div>
 
-<figure><img alt="" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-3/image43.webp" style="max-width:min(100%, 252px)" width="400"/></figure>
+<figure><img alt="" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-3/image43.webp" style="max-width:min(100%, 252px)" width="400"/></figure>
 
 
 <p>Il est aussi possible que le chargement de la couche soit trop lourd
@@ -114,7 +114,7 @@ cliquer sur <span class="ui">Zoomer sur la
 couche</span></p>
 
 
-<figure><img alt="" decoding="async" height="1504" loading="lazy" src="/cours/qgis/chapitre-3/image44.webp" style="max-width:min(100%, 693px)" width="1226"/></figure>
+<figure><img alt="" decoding="async" height="1504" loading="lazy" src="/qgis-systel-2026/chapitre-3/image44.webp" style="max-width:min(100%, 693px)" width="1226"/></figure>
 
 <p class="legende">Figure 1 Pluviométrie du mois de Janvier en Nuances de gris</p>
 <p>Si le monde a une tête un peu bizarre c’est dû à la projection
@@ -128,12 +128,12 @@ savoir combien avec cette représentation là…</p>
 <p>Qgis vous propose un outil par défaut pour lire la valeur de
 pluviométrie qui se trouve dans chacun des pixels de la couche (le point
 rouge sur l’image d’après montre la résolution du raster).</p>
-<p>Dans la barre d’outils de Qgis, cliquer sur l’icône <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-3/image45.webp" width="72"/>,
+<p>Dans la barre d’outils de Qgis, cliquer sur l’icône <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-3/image45.webp" width="72"/>,
 puis faites un clic-droit sur la couche pour sélectionner la couche pour
 laquelle vous souhaitez de l’information. Une fenêtre devrait s’ouvrir
 sur le côté, affichant la valeur de pluviométrie à cet endroit
 précis.</p>
-<figure><img alt="" decoding="async" height="1029" loading="lazy" src="/cours/qgis/chapitre-3/image46.webp" style="max-width:min(100%, 672px)" width="1600"/></figure>
+<figure><img alt="" decoding="async" height="1029" loading="lazy" src="/qgis-systel-2026/chapitre-3/image46.webp" style="max-width:min(100%, 672px)" width="1600"/></figure>
 <p>Dans cet exemple, il a plu 105mm au mois de Janvier au niveau du
 point rouge. Vous pouvez d’ailleurs voir que cette information de
 pluviométrie est enregistrée dans la <span class="ui">Bande 1</span>. En effet, il
@@ -156,7 +156,7 @@ extensions</span>. Pour faire l’installation, vous connaissez déjà la
 procédure ;)
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
 Cliquez sur l’outil <span class="ui">Value
-tool</span> pour l’activer. <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-3/image47.webp" width="72"/>
+tool</span> pour l’activer. <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-3/image47.webp" width="72"/>
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
 Avec l'outil activé, passez votre souris au-dessus de n'importe quel
 point de votre carte dans la zone couverte par vos rasters.
@@ -165,7 +165,7 @@ Une fenêtre contextuelle s’ouvrira, affichant les valeurs des pixels
 à la position que vous avez cliquée pour toutes les couches raster
 actuellement visibles ou sélectionnées dans votre projet.
 </div></div></div>
-<figure><img alt="" decoding="async" height="638" loading="lazy" src="/cours/qgis/chapitre-3/image48.webp" style="max-width:min(100%, 298px)" width="626"/></figure>
+<figure><img alt="" decoding="async" height="638" loading="lazy" src="/qgis-systel-2026/chapitre-3/image48.webp" style="max-width:min(100%, 298px)" width="626"/></figure>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
 Vous verrez les noms des couches raster et leurs valeurs de pixels
 correspondant au point sélectionné.
@@ -196,7 +196,7 @@ Tools (Extraction)</span>
 Cliquer sur <span class="ui">Découper un
 raster selon une couche de masque</span>
 </div></div></div>
-<figure><img alt="" decoding="async" height="336" loading="lazy" src="/cours/qgis/chapitre-3/image49.webp" style="max-width:min(100%, 553px)" width="1072"/></figure>
+<figure><img alt="" decoding="async" height="336" loading="lazy" src="/qgis-systel-2026/chapitre-3/image49.webp" style="max-width:min(100%, 553px)" width="1072"/></figure>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
 Dans <span class="ui">couche de
 masquage</span>, saisir la couche <span class="ui">Zone d’étude</span>
@@ -211,7 +211,7 @@ Cliquer sur <span class="ui">Exécuter comme
 processus de lot</span> en bas de la fenêtre, pour tout faire d’un
 coup.
 </div></div></div>
-<figure><img alt="" decoding="async" height="1046" loading="lazy" src="/cours/qgis/chapitre-3/image50.webp" style="max-width:min(100%, 572px)" width="1454"/></figure>
+<figure><img alt="" decoding="async" height="1046" loading="lazy" src="/qgis-systel-2026/chapitre-3/image50.webp" style="max-width:min(100%, 572px)" width="1454"/></figure>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">
 Cliquer 11 fois sur le <span class="ui">+</span> pour ajouter des
 lignes.
@@ -220,7 +220,7 @@ Cliquer sur les <span class="ui">trois
 petits points</span> à côté de chaque ligne pour ajouter les couches des
 mois de janvier à décembre.
 </div></div></div>
-<figure><img alt="" decoding="async" height="1046" loading="lazy" src="/cours/qgis/chapitre-3/image51.webp" style="max-width:min(100%, 693px)" width="1454"/></figure>
+<figure><img alt="" decoding="async" height="1046" loading="lazy" src="/qgis-systel-2026/chapitre-3/image51.webp" style="max-width:min(100%, 693px)" width="1454"/></figure>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">9</span><div class="etape-texte">
 Dans la colonne <span class="ui">couche de
 masquage</span>, vous pouvez choisir <span class="ui">Zone d’étude</span> sur la première
@@ -243,7 +243,7 @@ vous avez chargé les couches dans l’ordre de Janvier à Décembre, ou
 paramètre</span> dans le cas contraire pour que Qgis utilise le nom du
 fichier originel pour nommer le nouveau fichier.
 </div></div></div>
-<figure><img alt="" decoding="async" height="481" loading="lazy" src="/cours/qgis/chapitre-3/image52.webp" style="max-width:min(100%, 492px)" width="1000"/></figure>
+<figure><img alt="" decoding="async" height="481" loading="lazy" src="/qgis-systel-2026/chapitre-3/image52.webp" style="max-width:min(100%, 492px)" width="1000"/></figure>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">13</span><div class="etape-texte">
 Après avoir coché <span class="ui">Charger
 les couches</span> en bas à gauche Enfin cliquer sur <span class="ui">Exécuter</span>
@@ -260,10 +260,10 @@ Vous pouvez à présent charger les couches de pluviométries mensuelles
 pour votre zone d’étude en faisant un glisser-déposer avec tous les
 nouveaux fichiers créés.
 </div></div></div>
-<figure><img alt="" decoding="async" height="1227" loading="lazy" src="/cours/qgis/chapitre-3/image53.webp" style="max-width:min(100%, 354px)" width="1000"/><img alt="" decoding="async" height="520" loading="lazy" src="/cours/qgis/chapitre-3/image17.webp" style="max-width:min(100%, 265px)" width="460"/><img alt="" decoding="async" height="972" loading="lazy" src="/cours/qgis/chapitre-3/image54.webp" style="max-width:min(100%, 178px)" width="626"/></figure>
+<figure><img alt="" decoding="async" height="1227" loading="lazy" src="/qgis-systel-2026/chapitre-3/image53.webp" style="max-width:min(100%, 354px)" width="1000"/><img alt="" decoding="async" height="520" loading="lazy" src="/qgis-systel-2026/chapitre-3/image17.webp" style="max-width:min(100%, 265px)" width="460"/><img alt="" decoding="async" height="972" loading="lazy" src="/qgis-systel-2026/chapitre-3/image54.webp" style="max-width:min(100%, 178px)" width="626"/></figure>
 <p>Les couches vont bien s’ouvrir dans Qgis, mais elles vont également
 toutes afficher leur légende (valeur max et minimum de chaque mois sur
-la zone d’étude en mm). Vous pouvez cliquer sur l’icône <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-3/image55.webp" width="72"/> pour fermer toutes les
+la zone d’étude en mm). Vous pouvez cliquer sur l’icône <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-3/image55.webp" width="72"/> pour fermer toutes les
 légendes d’un coup. N’hésitez pas à supprimer les couches dont vous
 n’avez plus besoin.</p>
 <h4 id="realiser-des-calculs-sur-les-rasters-calculer-la-pluviometrie-annuelle">Réaliser des calculs sur les rasters : calculer la pluviométrie annuelle.</h4>
@@ -312,18 +312,18 @@ Assurez-vous de sélectionner un format de fichier approprié (comme
 Une fois que l’expression est correctement entrée et que
 l’emplacement du fichier de sortie est défini, cliquez sur <span class="ui">OK</span> ou <span class="ui">Exécuter</span>.
 </div></div></div>
-<figure><img alt="" decoding="async" height="990" loading="lazy" src="/cours/qgis/chapitre-3/image56.webp" style="max-width:min(100%, 587px)" width="1600"/></figure>
+<figure><img alt="" decoding="async" height="990" loading="lazy" src="/qgis-systel-2026/chapitre-3/image56.webp" style="max-width:min(100%, 587px)" width="1600"/></figure>
 <p>QGIS va maintenant additionner les rasters mensuels pour générer le
 raster annuel. Cela peut prendre quelques instants selon la taille des
 fichiers. Chez moi il a mis deux minutes.</p>
-<figure><img alt="" decoding="async" height="476" loading="lazy" src="/cours/qgis/chapitre-3/image21.webp" style="max-width:min(100%, 340px)" width="642"/></figure>
+<figure><img alt="" decoding="async" height="476" loading="lazy" src="/qgis-systel-2026/chapitre-3/image21.webp" style="max-width:min(100%, 340px)" width="642"/></figure>
 <p>Une fois le traitement terminé, le nouveau raster représentant la
 pluviométrie annuelle de la zone d’étude apparaîtra dans le panneau
 <span class="ui">Couches</span>. Si ça n’a pas
 marché, vous pouvez charger le résultat final que je vous donne sur la
 clé USB : <span class="ui">Pluviometrie_Annuelle_ZOI.tif</span></p>
 <h4 id="mettre-en-forme-le-raster-de-pluviometrie-annuelle">Mettre en forme le raster de pluviométrie annuelle</h4>
-<figure><img alt="" decoding="async" height="1227" loading="lazy" src="/cours/qgis/chapitre-3/image57.webp" style="max-width:min(100%, 403px)" width="1000"/></figure>
+<figure><img alt="" decoding="async" height="1227" loading="lazy" src="/qgis-systel-2026/chapitre-3/image57.webp" style="max-width:min(100%, 403px)" width="1000"/></figure>
 <p>Le nouveau raster ressemble à ça pour le moment. Dans un premier
 temps vous pouvez le redécouper avec la forme de votre zone d’étude pour
 supprimer les pixels noirs autour de la zone en cochant bien, <span class="ui">créer une bande de
@@ -361,14 +361,14 @@ Définir le <span class="ui">Mode</span> en
 Définir le nombre de <span class="ui">classes</span> pour avoir des
 intervalles arrondis (j’en ai mis <span class="ui">10</span>)
 </div></div></div>
-<figure><img alt="" decoding="async" height="1433" loading="lazy" src="/cours/qgis/chapitre-3/image58.webp" style="max-width:min(100%, 606px)" width="1600"/></figure>
+<figure><img alt="" decoding="async" height="1433" loading="lazy" src="/qgis-systel-2026/chapitre-3/image58.webp" style="max-width:min(100%, 606px)" width="1600"/></figure>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">10</span><div class="etape-texte">
 Cliquez sur le bouton <span class="ui">Classifier</span> pour appliquer une
 gamme de couleurs et des classes d’altitude.
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">11</span><div class="etape-texte">
 Cliquer sur <span class="ui">OK</span>
 </div></div></div>
-<figure><img alt="" decoding="async" height="1029" loading="lazy" src="/cours/qgis/chapitre-3/image59.webp" style="max-width:min(100%, 607px)" width="1600"/></figure>
+<figure><img alt="" decoding="async" height="1029" loading="lazy" src="/qgis-systel-2026/chapitre-3/image59.webp" style="max-width:min(100%, 607px)" width="1600"/></figure>
 <h4 id="calculer-les-isohyetes">Calculer les isohyètes</h4>
 <p>Les <strong>isohyètes</strong> sont des lignes qui suivent des
 niveaux de précipitations équivalents. Un peu comme les courbes de
@@ -408,7 +408,7 @@ exemple un fichier <span class="ui">isohyetes_50mm.shp</span>).
 Changez bien le format pour enregistrer en <span class="ui">.shp</span> ou <span class="ui">.geojson</span>, nous apprendrons à
 utiliser le super format de geopackage une prochaine fois.
 </div></div></div></div></div></div>
-<figure><img alt="" decoding="async" height="1046" loading="lazy" src="/cours/qgis/chapitre-3/image60.webp" style="max-width:min(100%, 693px)" width="1454"/></figure>
+<figure><img alt="" decoding="async" height="1046" loading="lazy" src="/qgis-systel-2026/chapitre-3/image60.webp" style="max-width:min(100%, 693px)" width="1454"/></figure>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
 Une fois les paramètres configurés, cliquez sur <span class="ui">Run (Exécuter)</span>.
 </div></div></div>
@@ -417,7 +417,7 @@ pluviométrie et les sauvegarder dans un fichier vectoriel. Une fois le
 processus terminé, les isohyètes seront ajoutées à votre projet QGIS en
 tant que nouvelle couche vectorielle. Vous pouvez maintenant voir les
 isohyètes superposées à votre raster.</p>
-<figure><img alt="" decoding="async" height="1504" loading="lazy" src="/cours/qgis/chapitre-3/image61.webp" style="max-width:min(100%, 693px)" width="1226"/></figure>
+<figure><img alt="" decoding="async" height="1504" loading="lazy" src="/qgis-systel-2026/chapitre-3/image61.webp" style="max-width:min(100%, 693px)" width="1226"/></figure>
 <p>Exemple avec isohyètes à 50mm.</p>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
 Faites un clic droit sur la couche des isohyètes dans le panneau
@@ -443,7 +443,7 @@ carte pour vérifier que les isohyètes sont bien générées et qu'elles
 correspondent à vos attentes. Si vous trouvez que les isohyètes sont
 trop rapprochées ou trop espacées, vous pouvez revenir en arrière et
 modifier l'intervalle lors du calcul des contours.</p>
-<figure><img alt="" decoding="async" height="1504" loading="lazy" src="/cours/qgis/chapitre-3/image62.webp" style="max-width:min(100%, 693px)" width="1226"/></figure>
+<figure><img alt="" decoding="async" height="1504" loading="lazy" src="/qgis-systel-2026/chapitre-3/image62.webp" style="max-width:min(100%, 693px)" width="1226"/></figure>
 <p>A titre personnel, j’aime bien faire les cartes de pluviométrie sur
 une zone plus large que ma zone d’étude, pour voir dans quel contexte
 elle s’insère. Mais on peut déjà voir qu’il y a des différences
@@ -473,7 +473,7 @@ la zone d’étude. Après avoir chargé toutes ces images, on peut voir
 qu’elles forment un damier qui n’est pas homogène et continu. L’objectif
 est de construire un seul raster à partir de tous ces rasters. Pour cela
 nous allons construire un <span class="ui">Raster virtuel</span></p>
-<figure><img alt="" decoding="async" height="1227" loading="lazy" src="/cours/qgis/chapitre-3/image63.webp" style="max-width:min(100%, 531px)" width="1000"/></figure>
+<figure><img alt="" decoding="async" height="1227" loading="lazy" src="/qgis-systel-2026/chapitre-3/image63.webp" style="max-width:min(100%, 531px)" width="1000"/></figure>
 <p>Il est possible que Qgis n’ait pas trouvé le système de projection de
 vos couches. Dans ce cas, il faut les sélectionner, et faire clic-droit,
 <span class="ui">SCR de la Couche</span> et
@@ -497,7 +497,7 @@ différents de l’image ci-dessous). Cliquer sur <span class="ui">Sélectionner
 du temps et retirer ce que vous ne voulez pas.
 </div></div></div>
 
-<figure><img alt="" decoding="async" height="1046" loading="lazy" src="/cours/qgis/chapitre-3/image64.webp" style="max-width:min(100%, 693px)" width="1454"/></figure>
+<figure><img alt="" decoding="async" height="1046" loading="lazy" src="/qgis-systel-2026/chapitre-3/image64.webp" style="max-width:min(100%, 693px)" width="1454"/></figure>
 
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
 <span class="ui">"Place each input file into
@@ -518,7 +518,7 @@ Vous devriez maintenant voir une seule couche couvrant la zone
 combinée de vos différents rasters d’altitude. On reconnaît bien le
 bassin de Gap, la vallée du Drac et le Valgaudemar ;)
 </div></div></div></div></div></div>
-<figure><img alt="" decoding="async" height="1504" loading="lazy" src="/cours/qgis/chapitre-3/image65.webp" style="max-width:min(100%, 671px)" width="1226"/></figure>
+<figure><img alt="" decoding="async" height="1504" loading="lazy" src="/qgis-systel-2026/chapitre-3/image65.webp" style="max-width:min(100%, 671px)" width="1226"/></figure>
 <p>Vous avez maintenant fusionné vos rasters en un seul raster virtuel
 dans QGIS. Cela vous permet de travailler avec un ensemble de données
 d'altitude plus large sans créer de fichiers lourds. Si nécessaire, vous
@@ -532,7 +532,7 @@ de découpe de raster.</p>
 <p>Il est possible que vous ayez à préciser le système de coordonnées de
 référence de votre raster pour que ça fonctionne. Si vous rencontrez un
 problème, appelez-moi.</p>
-<figure><img alt="" decoding="async" height="1504" loading="lazy" src="/cours/qgis/chapitre-3/image66.webp" style="max-width:min(100%, 693px)" width="1226"/></figure>
+<figure><img alt="" decoding="async" height="1504" loading="lazy" src="/qgis-systel-2026/chapitre-3/image66.webp" style="max-width:min(100%, 693px)" width="1226"/></figure>
 <h4 id="ameliorer-lapparence-du-mnt">Améliorer l’apparence du MNT </h4>
 <p>L’altitude en nuances de gris n’est pas forcément la meilleure
 représentation de l’altitude que l’on puisse avoir. Améliorons-cela tout
@@ -567,9 +567,9 @@ gamme de couleurs et des classes d’altitude.
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">10</span><div class="etape-texte">
 Cliquer sur <span class="ui">OK</span>
 </div></div></div>
-<figure><img alt="" decoding="async" height="1433" loading="lazy" src="/cours/qgis/chapitre-3/image67.webp" style="max-width:min(100%, 587px)" width="1600"/></figure>
-<figure><img alt="" decoding="async" height="1227" loading="lazy" src="/cours/qgis/chapitre-3/image68.webp" style="max-width:min(100%, 318px)" width="1000"/></figure>
-<figure><img alt="" decoding="async" height="1029" loading="lazy" src="/cours/qgis/chapitre-3/image69.webp" style="max-width:min(100%, 693px)" width="1600"/></figure>
+<figure><img alt="" decoding="async" height="1433" loading="lazy" src="/qgis-systel-2026/chapitre-3/image67.webp" style="max-width:min(100%, 587px)" width="1600"/></figure>
+<figure><img alt="" decoding="async" height="1227" loading="lazy" src="/qgis-systel-2026/chapitre-3/image68.webp" style="max-width:min(100%, 318px)" width="1000"/></figure>
+<figure><img alt="" decoding="async" height="1029" loading="lazy" src="/qgis-systel-2026/chapitre-3/image69.webp" style="max-width:min(100%, 693px)" width="1600"/></figure>
 <h4 id="appliquer-un-ombrage-pour-ameliorer-la-carte">Appliquer un ombrage pour améliorer la carte</h4>
 <p>L’ombrage ajoute une dimension réaliste au MNT en simulant
 l'éclairage du terrain.</p>
@@ -581,7 +581,7 @@ d’analyse</span>, puis <span class="ui">Ombrage
 …</span>
 </div></div></div>
 
-<figure><img alt="" decoding="async" height="789" loading="lazy" src="/cours/qgis/chapitre-3/image70.webp" style="max-width:min(100%, 435px)" width="1000"/></figure>
+<figure><img alt="" decoding="async" height="789" loading="lazy" src="/qgis-systel-2026/chapitre-3/image70.webp" style="max-width:min(100%, 435px)" width="1000"/></figure>
 
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
 Dans la fenêtre qui s'ouvre, configurez les options suivantes :
@@ -604,7 +604,7 @@ Cliquez sur <span class="ui">Exécuter</span>.
 Une nouvelle couche d’ombrage sera générée et ajoutée à votre
 projet.
 </div></div></div>
-<figure><img alt="" decoding="async" height="1227" loading="lazy" src="/cours/qgis/chapitre-3/image71.webp" style="max-width:min(100%, 371px)" width="1000"/></figure>
+<figure><img alt="" decoding="async" height="1227" loading="lazy" src="/qgis-systel-2026/chapitre-3/image71.webp" style="max-width:min(100%, 371px)" width="1000"/></figure>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
 Allez dans l’onglet <span class="ui">Propriétés</span> de la couche
 d’ombrage.
@@ -613,13 +613,13 @@ Dans l'onglet <span class="ui">Symbologie</span>, changez le <span class="ui">mo
 combiner les détails de l’ombrage avec la couleur du MNT.
 </div></div></div>
 
-<figure><img alt="" decoding="async" height="1433" loading="lazy" src="/cours/qgis/chapitre-3/image72.webp" style="max-width:min(100%, 576px)" width="1600"/></figure>
+<figure><img alt="" decoding="async" height="1433" loading="lazy" src="/qgis-systel-2026/chapitre-3/image72.webp" style="max-width:min(100%, 576px)" width="1600"/></figure>
 
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">8</span><div class="etape-texte">
 Vous pouvez ajuster l'opacité pour affiner l'effet dans l’onglet
 <span class="ui">Transparence</span> ou <span class="ui">Luminosité</span>
 </div></div></div>
-<figure><img alt="" decoding="async" height="1227" loading="lazy" src="/cours/qgis/chapitre-3/image73.webp" style="max-width:min(100%, 509px)" width="1000"/></figure>
+<figure><img alt="" decoding="async" height="1227" loading="lazy" src="/qgis-systel-2026/chapitre-3/image73.webp" style="max-width:min(100%, 509px)" width="1000"/></figure>
 <h4 id="ajouter-les-courbes-de-niveaux">Ajouter les courbes de niveaux</h4>
 <p>La procédure est la même que pour les isohyètes tout à l’heure.</p>
 <p><span class="ui">Raster &gt; Extraction
@@ -661,7 +661,7 @@ avant et arrière.</p>
 gauche de la souris pour tourner la vue.</p>
 <p><strong>Déplacement</strong> : Maintenez le bouton droit de la souris
 enfoncé et déplacez pour ajuster la position de la caméra.</p>
-<figure><img alt="[grand]" decoding="async" height="803" loading="lazy" src="/cours/qgis/chapitre-3/image40.webp" style="max-width:min(100%, 488px)" width="977"/></figure>
+<figure><img alt="[grand]" decoding="async" height="803" loading="lazy" src="/qgis-systel-2026/chapitre-3/image40.webp" style="max-width:min(100%, 488px)" width="977"/></figure>
 <p>Si vous souhaitez capturer votre vue 3D pour l'utiliser dans des
 rapports ou des présentations :</p>
 <div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Faites un clic droit dans la fenêtre 3D.</div></div>
@@ -692,7 +692,7 @@ barre d'outils.
 </div></div></div>
 <p>Vous allez maintenant utiliser QuickOSM pour télécharger les
 principales villes, villages, rivières et routes.</p>
-<p><img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/cours/qgis/chapitre-3/image75.webp" width="72"/></p>
+<p><img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-3/image75.webp" width="72"/></p>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
 Cliquez sur l’icône QuickOSM dans la barre d'outils ou allez dans le
 menu <span class="ui">Extensions</span>, puis
@@ -732,7 +732,7 @@ secondaires.</p>
 Sélectionnez la même zone géographique.</p>
 <p>- Cliquez sur <span class="ui">Exécuter</span> pour télécharger les
 données des routes principales.</p>
-<figure><img alt="[grand] Carte du relief de la zone avec routes et villages" decoding="async" height="1504" loading="lazy" src="/cours/qgis/chapitre-3/image76.webp" style="max-width:min(100%, 693px)" width="1226"/></figure>
+<figure><img alt="[grand] Carte du relief de la zone avec routes et villages" decoding="async" height="1504" loading="lazy" src="/qgis-systel-2026/chapitre-3/image76.webp" style="max-width:min(100%, 693px)" width="1226"/></figure>
 <p>Il existe également un site qui vous permet de télécharger pas mal de
 données du projet OpenStreetMap d’un coup. C’est <a href="https://download.geofabrik.de/" rel="noopener" target="_blank">https://download.geofabrik.de/</a></p>
 <p>Très utile quand on doit travailler à l’étranger et qu’il y a peu de

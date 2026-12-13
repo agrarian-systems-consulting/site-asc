@@ -1,7 +1,7 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import '../../../styles/cours.css';
-import { chapitres } from '../../../cours/qgis/chapitres';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/cours.css';
+import { chapitres } from '../../cours/qgis/chapitres';
 ---
 
 <BaseLayout title="Cours QGIS | Option Systel" description="Support de formation à la cartographie numérique avec QGIS pour l'option Systel de l'Institut Agro Montpellier.">
@@ -20,7 +20,7 @@ import { chapitres } from '../../../cours/qgis/chapitres';
             <li>
               <span class="pastille-ch">{c.numero}</span>
               <div>
-                {c.publie ? <a href={`/cours/qgis/${c.slug}/`}>{c.titre}</a> : <span class="a-venir">{c.titre}</span>}
+                {c.publie ? <a href={`/qgis-systel-2026/${c.slug}/`}>{c.titre}</a> : <span class="a-venir">{c.titre}</span>}
                 {c.publie && c.resume && <p>{c.resume}</p>}
                 {!c.publie && <p class="a-venir">Bientôt en ligne</p>}
               </div>
