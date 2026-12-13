@@ -60,3 +60,40 @@ const suiv = publies[i + 1];
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  // Surligne dans le sommaire la section en cours de lecture
+  const liens = [...document.querySelectorAll<HTMLAnchorElement>('.cours-sommaire a')];
+  const titres = liens
+    .map((l) => document.getElementById(decodeURIComponent(l.hash.slice(1))))
+    .filter((t): t is HTMLElement => t !== null);
+  const nav = document.querySelector<HTMLElement>('.cours-sommaire nav');
+  let actif: HTMLAnchorElement | null = null;
+  function majActif() {
+    const seuil = window.innerHeight * 0.3;
+    let courant = titres[0];
+    for (const t of titres) {
+      if (t.getBoundingClientRect().top <= seuil) courant = t; else break;
+    }
+    const lien = liens.find((l) => decodeURIComponent(l.hash.slice(1)) === courant?.id) ?? null;
+    if (lien === actif) return;
+    actif?.classList.remove('actif');
+    actif?.removeAttribute('aria-current');
+    actif = lien;
+    if (!lien) return;
+    lien.classList.add('actif');
+    lien.setAttribute('aria-current', 'location');
+    // garde le lien actif visible dans le sommaire, sans faire défiler la page
+    if (nav && nav.scrollHeight > nav.clientHeight) {
+      const r = lien.getBoundingClientRect(), n = nav.getBoundingClientRect();
+      if (r.top < n.top || r.bottom > n.bottom) nav.scrollTop += r.top - n.top - n.height / 3;
+    }
+  }
+  let attente = false;
+  window.addEventListener('scroll', () => {
+    if (attente) return;
+    attente = true;
+    requestAnimationFrame(() => { majActif(); attente = false; });
+  }, { passive: true });
+  majActif();
+</script>
