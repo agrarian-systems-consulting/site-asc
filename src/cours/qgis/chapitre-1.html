@@ -1,0 +1,761 @@
+<h2 id="comprendre-les-systemes-de-coordonnees-et-les-projections">Comprendre
+les systèmes de coordonnées et les projections</h2>
+<p>Les cartographes ont initialement cherché à résoudre deux problèmes :
+celui de réussir à <strong>positionner une information géographique sur
+le globe terrestre</strong>, et celui de <strong>représenter cette
+information sur une feuille de papier à plat</strong>.</p>
+<p>Pour pouvoir résoudre le premier problème, il a été nécessaire de
+développer un <strong>système de coordonnées géographiques</strong>.
+Puis pour le second, il a fallu envisager de reporter ces coordonnées
+sur une surface plane : c’est ce qui a fait naître les
+<strong>projections</strong>.</p>
+<h3 id="systeme-de-coordonnees-geographiques">Système de coordonnées
+géographiques</h3>
+<p>Un système de coordonnées géographiques  fait appel à une surface
+sphérique en trois dimensions pour définir des emplacements sur la
+Terre. Un <strong>système de coordonnées géographiques</strong> inclut
+une unité de <strong>mesure angulaire</strong>, un premier méridien et
+un <em>datum</em> (basé sur un sphéroïde).</p>
+<p>Un point est référencé par ses valeurs de <strong>longitude</strong>
+et de <strong>latitude</strong>. La longitude et la latitude sont les
+angles mesurés à partir du centre de la Terre vers un point à la surface
+de la Terre. Les angles sont mesurés en degrés. L’illustration suivante
+montre le monde sous forme de globe avec des valeurs de longitude et de
+latitude.</p>
+<figure><img alt="" decoding="async" height="1069" loading="lazy" src="/cours/qgis/chapitre-1/image1.webp" style="max-width:min(100%, 463px)" width="1000"/></figure>
+<p>Dans le système sphérique, les lignes horizontales, ou lignes
+est-ouest, sont des lignes d’égale latitude, appelées
+<strong>parallèles</strong>. Les lignes verticales, ou lignes nord-sud,
+sont des lignes d’égale longitude, appelées <strong>méridiens</strong>.
+Ces lignes entourent le globe et constituent un réseau quadrillé nommé
+<strong>graticule</strong>.</p>
+<figure><img alt="Illustration des parallèles et méridiens qui constituent un graticule" decoding="async" height="151" loading="lazy" src="/cours/qgis/chapitre-1/image2.webp" style="max-width:min(100%, 693px)" width="558"/></figure>
+<p>La ligne de latitude à mi-chemin entre les pôles se nomme
+<strong>l’équateur</strong>. Elle définit la ligne de latitude zéro. La
+ligne de longitude zéro se nomme le premier méridien. Pour la plupart
+des systèmes de coordonnées géographiques, le <strong>premier
+méridien</strong> est la longitude qui passe par
+<strong>Greenwich</strong>, en Angleterre. L’origine du graticule (0,0)
+est définie par le point d’intersection de l’équateur et du premier
+méridien. Le globe est ensuite divisé en <strong>quatre
+quadrants</strong> géographiques basés sur des relèvements au compas à
+partir de l’origine. Le <strong>nord</strong> et le <strong>sud</strong>
+se situent au-dessus et au-dessous de l’équateur, et
+l’<strong>ouest</strong> et l’<strong>est</strong> se trouvent à gauche
+et à droite du premier méridien.</p>
+<p>Les valeurs de latitude et longitude sont généralement mesurées en
+<strong>degrés décimaux</strong> ou en <strong>degrés, minutes et
+secondes (DMS)</strong>. Les valeurs de latitude sont mesurées par
+rapport à l’équateur et à une plage comprise entre -90° au pôle Sud et
++90° au pôle Nord. Les valeurs de longitude sont mesurées par rapport au
+premier méridien. Elles sont comprises entre -180° en allant vers
+l’ouest et 180° vers l’est. </p>
+<aside class="encadre exercice"><p class="encadre-titre">Exercice 1</p>
+<p>Regardez à quoi ressemble votre localisation actuelle :</p>
+<p><a href="https://www.gps-coordinates.net/my-location" rel="noopener" target="_blank">https://www.gps-coordinates.net/my-location</a></p>
+
+<p>Latitude : <span class="ligne-reponse"></span></p>
+
+
+<p>Longitude : <span class="ligne-reponse"></span></p>
+</aside>
+<p>Bien que la longitude et la latitude permettent de localiser des
+positions exactes à la surface du globe, ces <strong>unités de mesure ne
+sont pas uniformes</strong>. Sur le sphéroïde de Clarke 1866, un degré
+de longitude à l’équateur est égal à 111 km, tandis qu’à 60° de
+latitude, il n’équivaut qu’à 55 km.</p>
+<p>Le système de coordonnées géographiques le plus couramment utilisé
+dans le monde pour positionner les coordonnées géographiques s’appelle
+le <strong>WGS 1984</strong>. C’est celui qui est utilisé dans tous les
+GPS par défaut.</p>
+<h3 id="comprendre-les-projections-cartographiques">Comprendre les
+projections cartographiques</h3>
+<p>Le second problème auquel sont confrontés les cartographes, est celui
+de <strong>déplier le globe</strong>, pour le <strong>mettre à
+plat</strong> sur une feuille (ou sur un écran d’ordinateur).</p>
+<p>Un <strong>sphéroïde</strong> ne peut pas être aplati sur un plan, à
+l’instar d’une <a href="https://www.esri.com/arcgis-blog/products/arcgis-pro/education/earth-peel/?srsltid=AfmBOoobPzjgENxW6ZBqUoxBayCPY2Cb47QpNlgtR0oOKJ32jYaBMjVc" rel="noopener" target="_blank">peau d‘orange</a>, qui va se <a href="https://youtu.be/wkK_HsY7S_4?si=KYn-HMNzfxGFOBXX&amp;t=103" rel="noopener" target="_blank">déchirer</a>. La représentation de
+la surface de la terre en deux dimensions provoque une distorsion de la
+forme, de la surface, de la distance et de la direction des données.</p>
+<p>La <strong>projection cartographique</strong> est un ensemble de
+techniques géodésiques permettant de représenter une surface non plane
+(surface de la Terre ou d’un autre corps céleste) dans son ensemble ou
+en partie sur la surface plane d’une carte. Si on part du principe que
+la terre n’est pas plate, la projection cartographique sert donc à
+aplanir une partie de la surface terrestre.</p>
+<p>Les différentes projections provoquent différents types de
+distorsions. Certaines projections sont conçues pour <strong>minimiser
+la distorsion</strong> d'une ou deux caractéristiques des données. Une
+projection peut ainsi conserver la surface d’une entité mais en modifier
+sa forme.</p>
+<p>Les cartes étant plates, certaines des  projections  les plus simples
+sont faites sur des formes géométriques qui peuvent être aplaties sans
+étirement de la surface. Elles sont appelées <strong>surfaces
+développables</strong>. Les exemples les plus courants sont les cônes,
+les cylindres et les plans. Une projection cartographique projette
+systématiquement des emplacements de la surface d'un sphéroïde vers des
+positions représentatives sur une surface plane à l'aide d'algorithmes
+mathématiques. Après projection, les coordonnées planes ainsi obtenues
+permettent des mesures directes sur la carte (angles, surfaces) mais
+toutes représentations planes engendrent des déformations. Il existe de
+nombreux systèmes de projections qui se regroupent en trois
+catégories :</p>
+<figure><img alt="" decoding="async" height="830" loading="lazy" src="/cours/qgis/chapitre-1/image3.webp" style="max-width:min(100%, 692px)" width="1398"/></figure>
+<aside class="encadre exercice"><p class="encadre-titre">Exercice 2</p>
+<p>Tester l’effet de différentes projections cartographiques sur notre
+représentation du monde.</p>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
+Rendez-vous sur <a href="https://www.sciencespo.fr/cartographie/graticule/" rel="noopener" target="_blank">https://www.sciencespo.fr/cartographie/graticule/</a>
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
+Cliquer sur <span class="ui">Créer votre
+fond de carte</span>
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
+Sur la page suivante, laisser la carte à l’échelle du monde et
+cliquer sur <span class="ui">Continuer</span>
+en bas de page
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
+Cliquer dans la colonne de gauche sur <span class="ui">Indicateur de Tissot</span> (en bas)
+pour mieux visualiser l’effet des déformations pour chacune des
+projections que vous allez réaliser.
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
+Dans le menu déroulant <span class="ui">Projections</span>, tester les
+différentes projections proposées.
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
+Pour chacune d’entre elle, vous pouvez cliquer sur <span class="ui">En savoir plus</span> pour
+comprendre la raison qui a poussé les cartographes à créer cette
+projection.
+</div></div></div>
+<p>Comment s’appelle la projection à laquelle vous êtes la plus
+habitué.e ?</p></aside>
+<figure><img alt="" decoding="async" height="945" loading="lazy" src="/cours/qgis/chapitre-1/image4.webp" style="max-width:min(100%, 457px)" width="920"/></figure>
+<p>Le système de projection auquel nous sommes le plus souvent exposé
+s’appelle en réalité le <strong>WGS84 / Pseudo-Mercator</strong>. Cette
+projection est utilisée pour les cartes marines car elle conserve la
+forme des continents et permet la conservation des angles, pratique pour
+la navigation avec un compas. La projection de Mercator est ainsi connue
+pour ses méridiens et ses parallèles qui se coupent à angle droit. Mais
+elle modifie les distances et les surfaces. Ce système a été largement
+popularisé par l’application Google Maps et est devenu le standard pour
+la cartographie web. Son numéro d’identifiant unique est le <span class="ui">EPSG:3857</span><strong>.</strong>
+La précision maximale de cette projection est de 2m.</p>
+<p>L’armée française a choisi d’adopter un système plus précis pour ses
+tirs d’artillerie durant la première guerre mondiale. Depuis lors, la
+France utilise officiellement le <strong>Lambert 93</strong>, qui est
+une projection conique conforme, c’est-à-dire qu’elle conserve les
+angles de façon précise. Cette projection utilise la même ellipsoïde que
+le WGS84 et permet donc d’utiliser de façon précise les données GPS. Son
+numéro d’identifiant unique est le <span class="ui">EPSG:2154</span> ou le <span class="ui">EPSG:9794</span> (nouvelle
+version).</p>
+<h3 id="auto-evaluation">Auto-évaluation</h3>
+<div class="table-defile"><table class="autoeval">
+
+<thead>
+<tr>
+<th></th>
+<th>Question</th>
+<th>Réponse</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Comme s’appellent ces lignes ?
+<img alt="" class="icone" decoding="async" height="217" loading="lazy" src="/cours/qgis/chapitre-1/image5.webp" width="229"/></td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Et celles-ci ?
+<img alt="" class="icone" decoding="async" height="236" loading="lazy" src="/cours/qgis/chapitre-1/image6.webp" width="248"/></td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Comment s’appelle l’ensemble de toutes ces lignes ?</td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Quel est l’autre nom de la latitude 0° ?</td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Quel est le nom du premier méridien le plus couramment
+utilisé ?</td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Comment s’appelle le système de coordonnées géographiques le plus
+utilisé au monde ?</td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Quels sont les trois grands types de projections cartographiques qui
+existent ?</td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Comment s’appelle la projection cartographique la plus utilisée dans
+le monde ?</td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Comment s’appelle la projection cartographique officielle utilisée
+en France ?</td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr class="note">
+<td></td>
+<td></td>
+<td></td>
+<td><span class="ligne-reponse"></span> / 9</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="quelques-ressources-supplementaires">Quelques ressources
+supplémentaires</h3>
+<ul>
+<li>
+<p>Détail sur les différents types de projection : <a href="https://desktop.arcgis.com/fr/arcmap/latest/map/projections/projection-types.htm" rel="noopener" target="_blank">https://desktop.arcgis.com/fr/arcmap/latest/map/projections/projection-types.htm</a></p>
+</li>
+<li>
+<p>Comprendre les déformations des projections : <a href="https://desktop.arcgis.com/fr/arcmap/latest/map/projections/about-map-projections.htm" rel="noopener" target="_blank">https://desktop.arcgis.com/fr/arcmap/latest/map/projections/about-map-projections.htm</a></p>
+</li>
+<li>
+<p>Peler le monde comme une orange : <a href="https://www.esri.com/arcgis-blog/products/arcgis-pro/education/earth-peel/?srsltid=AfmBOoobPzjgENxW6ZBqUoxBayCPY2Cb47QpNlgtR0oOKJ32jYaBMjVc" rel="noopener" target="_blank">https://www.esri.com/arcgis-blog/products/arcgis-pro/education/earth-peel/?srsltid=AfmBOoobPzjgENxW6ZBqUoxBayCPY2Cb47QpNlgtR0oOKJ32jYaBMjVc</a></p>
+</li>
+</ul>
+<h2 id="premiere-prise-en-main-de-qgis">Première prise en main de
+Qgis</h2>
+<h3 id="presentation-du-projet-qgis">Présentation du projet Qgis</h3>
+<p>QGIS est un logiciel SIG libre et Open Source (distribué sous la
+licence GNU GPL (General Public License)) dont le développement a
+commencé en mai 2002. A l’origine, il a pour objectif le simple
+affichage de données géographiques. Aujourd’hui, le logiciel implémente
+de nombreuses fonctionnalités en lien avec la plupart des formats de
+données géographiques. La communauté d’utilisateurs est relativement
+importante dans le monde entier. QGIS utilise la bibliothèque logicielle
+Qt et le langage C++, ce qui se traduit par une interface graphique
+simple et réactive.</p>
+<p>QGIS présente de nombreux avantages listés ci-dessous :</p>
+<ul>
+<li>
+<p>Il est disponible sur la majorité des systèmes d’exploitation Unix,
+macOS et Windows ;</p>
+</li>
+<li>
+<p>QGIS permet de travailler à partir de nombreux <strong>types de
+données</strong> (vecteur, raster, WMS, WFS, base de données, etc);</p>
+</li>
+<li>
+<p>De nombreux <strong>traitements géographiques</strong> sont possibles
+(édition, fusion, calcul, etc);</p>
+</li>
+<li>
+<p>Le logiciel possède une importante <strong>communauté
+d’utilisateurs</strong> et on peut se documenter sur les forums et les
+sites spécialisés : https://<a href="http://www.qgis.org/fr/docs/" rel="noopener" target="_blank">www.qgis.org/fr/docs/;</a></p>
+</li>
+<li>
+<p>QGIS évolue très rapidement grâce au <strong>dynamisme des
+développeurs</strong> dédiés au projet;</p>
+</li>
+<li>
+<p>Les utilisateurs peuvent implémenter de nombreuses extensions Python
+mises à disposition par la communauté. On peut développer nos propres
+<strong>plugins / extensions</strong> et ainsi personnaliser le
+logiciel;</p>
+</li>
+<li>
+<p>Une <strong>console Python</strong> est disponible et permet aux
+utilisateurs de réaliser certaines routines ou des traitements
+spécifiques;</p>
+</li>
+<li>
+<p>QGIS est <strong>gratuit</strong> et il est possible de soutenir le
+projet financièrement ou par différentes contributions (traduction,
+développement, remarques, etc);</p>
+</li>
+</ul>
+
+
+<h3 id="installation">Installation</h3>
+<p>Le téléchargement des dernières versions de QGIS est disponible sur
+le lien suivant : <a href="https://www.qgis.org/download/" rel="noopener" target="_blank">https://www.qgis.org/download/</a>
+Les versions « Long Term Release (LTR) » sont stables et maintenues à
+long terme par le projet ».</p>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
+Descendre et cliquer sur <span class="ui">Skip it and go to download</span>
+pour télécharger la version <span class="ui">LTR (Long Term Release)ou Latest
+Version</span>
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
+Lancer l’installateur et finaliser l’installation (voir page suivante
+si problème)
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
+Ouvrir Qgis.
+</div></div></div>
+
+<figure><img alt="" decoding="async" height="854" loading="lazy" src="/cours/qgis/chapitre-1/image7.webp" style="max-width:min(100%, 658px)" width="1318"/></figure>
+
+
+<figure><img alt="" decoding="async" height="766" loading="lazy" src="/cours/qgis/chapitre-1/image34.webp" style="max-width:min(100%, 569px)" width="1600"/></figure>
+
+<p>Il est possible que votre ordinateur n’installe pas le logiciel lors
+du premier essai, comme celui-ci a été téléchargé sur internet et ne
+provient pas de l’App Store ou de Microsoft Apps.</p>
+<p>Après un premier essai, pour Mac, il est parfois nécessaire de se
+rendre dans <span class="ui">Réglages</span>,
+puis dans l’onglet <span class="ui">Sécurité et
+Confidentialité</span>, et en bas Cliquer sur <span class="ui">Ouvrir quand même</span></p>
+
+<figure><img alt="" decoding="async" height="782" loading="lazy" src="/cours/qgis/chapitre-1/image9.webp" style="max-width:min(100%, 519px)" width="1000"/></figure>
+
+
+<figure><img alt="" decoding="async" height="625" loading="lazy" src="/cours/qgis/chapitre-1/image10.webp" style="max-width:min(100%, 501px)" width="1000"/></figure>
+
+<h3 id="creer-un-nouveau-projet">Créer un nouveau projet</h3>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
+Dans la barre de menu, cliquer sur <span class="ui">Projet</span> puis <span class="ui">Nouveau</span>
+</div></div></div>
+
+<figure><img alt="" decoding="async" height="1036" loading="lazy" src="/cours/qgis/chapitre-1/image35.webp" style="max-width:min(100%, 339px)" width="506"/></figure>
+
+<h3 id="decouverte-rapide-de-linterface">Découverte rapide de
+l’interface</h3>
+<p>L’interface principale de QGIS est divisée en plusieurs zones. Les
+voici, numérotées sur la capture ci-dessous :</p>
+<figure><img alt="Les zones de l’interface de QGIS 4.4" class="large" decoding="async" height="1008" loading="lazy" src="/cours/qgis/chapitre-1/image53.webp" style="max-width:min(100%, 736px)" width="1600"/></figure>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte"><strong>Barre de menus</strong> : tous les outils de QGIS, rangés
+par thème (Projet, Couche, Vecteur, Raster…). Sur Mac, elle est tout en
+haut de l’écran ; sous Windows, en haut de la fenêtre.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte"><strong>Barres d’outils</strong> : les raccourcis vers les outils
+les plus utilisés : nouveau projet, enregistrer, se déplacer, zoomer,
+sélectionner…</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte"><strong>Explorateur</strong> : pour parcourir les dossiers de
+l’ordinateur et les sources de données (WMS, tuiles XYZ…), puis glisser
+une couche dans la carte.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte"><strong>Couches</strong> : la liste des couches du projet : cocher
+pour afficher, glisser pour changer l’ordre d’empilement, double-cliquer
+pour ouvrir les propriétés.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte"><strong>Affichage de la carte</strong> : le canevas, où la carte
+se dessine. On s’y déplace et on y zoome avec la souris.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte"><strong>Barre de recherche</strong> : pour trouver rapidement un
+outil, une couche ou une commande en tapant son nom.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte"><strong>Barre d’état</strong> : les coordonnées du curseur,
+l’échelle, la rotation et, tout à droite, le système de coordonnées
+(SCR) du projet.</div></div>
+<p>Les différents éléments de l’interface sont agençables. Il est
+nécessaire de redémarrer QGIS pour fixer et sauvegarder la
+configuration.</p>
+<p>Il est possible d’afficher ou de masquer des barres d’outils, en
+effectuant un clic droit dans une zone grise de la barre de navigation
+et d’outils.</p>
+<h3 id="creer-notre-premiere-carte">Créer notre première carte</h3>
+
+<p>Pour ce premier exercice sur Qgis, nous allons réaliser une carte du
+monde, sur laquelle nous allons superposer des
+<strong>graticules</strong> et allons <strong>modifier le système de
+projection</strong>.</p>
+
+
+
+<p>Pour ce faire, nous allons mobiliser des données de type
+<strong>vecteur</strong>. Dans la grande famille des données vecteur,
+nous allons trouver essentiellement :</p>
+
+
+<ul>
+<li>
+
+<p>des points ;</p>
+
+</li>
+<li>
+
+<p>des lignes ;</p>
+
+</li>
+<li>
+
+<p>des polygones.</p>
+
+</li>
+</ul>
+
+
+<p>Les graticules seront des vecteurs de type ligne, alors que les
+continents seront représentés par des polygones. Nous reviendrons sur
+ces concepts plus loin. Allons-y !</p>
+
+
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Télécharger les silhouettes des continents sur le site
+Natural Earth Data : <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/" rel="noopener" target="_blank">https://www.naturalearthdata.com/downloads/50m-physical-vectors/</a></div></div>
+
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Cliquer sur <span class="ui">Download land</span></div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Décompresser le fichier <span class="ui">ne_50m_land.zip</span></div></div>
+
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Vous pouvez constater que ce dossier contient plusieurs
+fichiers, avec des extensions peu communes. L’un des formats les plus
+couramment utilisés pour stocker des données de type vecteur, est le
+format <span class="ui">shapefile</span> dont
+l’extension est le <span class="ui">.shp</span></div></div>
+
+
+
+
+<figure><img alt="" decoding="async" height="320" loading="lazy" src="/cours/qgis/chapitre-1/image16.webp" style="max-width:min(100%, 352px)" width="518"/></figure>
+
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Vous pouvez faire un glisser-déposer du fichier <span class="ui">ne_50m_land.shp</span> directement
+dans l’espace d’affichage de la carte dans Qgis</div></div>
+<p>Notez qu’il est aussi possible d’ajouter une couche vecteur en
+passant par la barre de menu principal de Qgis en cliquant sur <span class="ui">Couche &gt; Ajouter une couche &gt;
+Ajouter une couche vecteur…</span> puis en allant chercher le fichier
+que vous souhaitez ouvrir.</p>
+
+
+<figure><img alt="" decoding="async" height="643" loading="lazy" src="/cours/qgis/chapitre-1/image37.webp" style="max-width:min(100%, 370px)" width="1000"/></figure>
+
+<p>Votre couche s’est ajoutée dans le panneau <span class="ui">Couches</span>, à gauche.</p>
+<h3 id="commencer-a-manipuler-les-donnees">Commencer à manipuler les
+données</h3>
+
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la barre d’outils, <strong>cliquer sur l’outil</strong> <span class="ui">Sélection</span> qui permet de
+sélectionner les <strong>entités</strong> d’une couche vecteur <img alt="" class="icone" decoding="async" height="62" loading="lazy" src="/cours/qgis/chapitre-1/image38.webp" width="88"/></div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Après avoir activé cet outil, cliquer sur une zone du
+monde</div></div>
+
+
+<figure><img alt="" decoding="async" height="1152" loading="lazy" src="/cours/qgis/chapitre-1/image39.webp" style="max-width:min(100%, 722px)" width="1600"/></figure>
+
+
+<p>Vous pouvez constater l’étendue de l’un des
+<strong>polygones</strong> qui est utilisé pour représenter le monde.
+Cet outil de sélection vous sera très précieux par la suite.</p>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Retirer votre sélection en cliquant sur l’outil suivant : <img alt="" class="icone" decoding="async" height="62" loading="lazy" src="/cours/qgis/chapitre-1/image40.webp" width="88"/></div></div>
+<p>Pour vous déplacer sur cette carte, vous pouvez utiliser les outils
+suivants :</p>
+
+
+<figure><img alt="" decoding="async" height="62" loading="lazy" src="/cours/qgis/chapitre-1/image41.webp" style="max-width:min(100%, 257px)" width="320"/></figure>
+
+
+<p>Si jamais vous êtes complètement perdu.e à force de zoomer, dézoomer,
+déplacer, l’outil le plus à droite vous permet en un clic de recentrer
+votre carte sur vos données.</p>
+
+<h3 id="ajouter-le-graticule-et-modifier-la-projection-cartographique">Ajouter
+le graticule et modifier la projection cartographique</h3>
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Rendez-vous à nouveau sur le site Natural Earth Data pour
+télécharger les graticules <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/" rel="noopener" target="_blank">https://www.naturalearthdata.com/downloads/50m-physical-vectors/</a></div></div>
+
+
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">En bas de la page, télécharger les graticules 5° et 20° :
+cliquer sur <span class="ui">Download 5</span>,
+puis sur <span class="ui">Download
+20</span>.</div></div>
+
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Décompresser les dossiers téléchargés et ajouter les
+fichiers <span class="ui">shapefile
+(.shp)</span> à votre projet Qgis (par un <span class="ui">glisser-déposer</span>, ou en
+passant par le menu <span class="ui">Couches
+&gt; Ajouter une couche vecteur…</span>).</div></div>
+
+
+<figure><img alt="" decoding="async" height="1152" loading="lazy" src="/cours/qgis/chapitre-1/image42.webp" style="max-width:min(100%, 737px)" width="1600"/></figure>
+
+
+<p>Si vous ne voyez pas le “quadrillage à grands carreaux”, c’est
+probablement que le graticule 5° se trouve au-dessus du graticule 20°.
+Pour changer cela, vous pouvez modifier l’ordre
+<strong>d’empilement</strong> des couches de données dans le panneau des
+couches de données, par glisser-déposer.</p>
+
+
+<figure><img alt="" decoding="async" height="854" loading="lazy" src="/cours/qgis/chapitre-1/image43.webp" style="max-width:min(100%, 505px)" width="588"/></figure>
+
+
+<p>Notre carte est affichée en deux dimensions mais n’utilise pas encore
+de système de projection, qui permette notamment d’utiliser les unités
+de mesure tels que le mètre. Pour cela nous allons modifier le
+<strong>système de coordonnées de référence</strong> (SCR) de notre
+projet.</p>
+
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Cliquer sur <span class="ui">EPSG:4326</span> dans la barre
+d’état, tout en bas à droite.</div></div>
+
+
+
+<p><img alt="" class="icone" decoding="async" height="50" loading="lazy" src="/cours/qgis/chapitre-1/image44.webp" width="190"/></p>
+<p>Dans la fenêtre qui s’affiche, dans la barre de recherche <span class="ui">Filtre</span>, faites une recherche
+du système de projection azimutal qui s’appelle <span class="ui">The_World_From_space</span> ou <span class="ui">South_Pole_Orthographic</span> en
+tapant les premières lettres</p>
+
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Sélectionner ce système de projection et cliquer en bas à
+droite sur <span class="ui">OK</span></div></div>
+
+
+
+<figure><img alt="" decoding="async" height="958" loading="lazy" src="/cours/qgis/chapitre-1/image45.webp" style="max-width:min(100%, 739px)" width="1464"/></figure>
+
+
+<figure><img alt="" decoding="async" height="720" loading="lazy" src="/cours/qgis/chapitre-1/image46.webp" style="max-width:min(100%, 449px)" width="1000"/></figure>
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Pour terminer ce premier exercice, modifier le SCR pour
+mettre le SCR le plus utilisé au monde <span class="ui">EPSG 3857 – WGS 84 /
+Pseudo-Mercator.</span></div></div>
+
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">Enregistrer votre projet en cliquant dans le menu principal
+sur <span class="ui">Projet &gt;
+Enregistrer</span> </div></div>
+
+
+
+
+<figure><img alt="" decoding="async" height="753" loading="lazy" src="/cours/qgis/chapitre-1/image27.webp" style="max-width:min(100%, 750px)" width="1486"/></figure><p>Vous
+constaterez qu’un projet Qgis s’enregistre au format <span class="ui">.qgz</span> qui est une version
+zippée de l’ancien format <span class="ui">.qgs</span></p>
+
+
+
+<p><strong>Bravo !</strong> Vous avez réussi à réaliser votre première
+carte du monde, et vous maîtrisez les concepts principaux des systèmes
+de coordonnées ! Nous allons pouvoir commencer à réaliser de belles
+cartes pleines d’informations très utiles.</p>
+
+<aside class="encadre astuce"><p class="encadre-titre"><svg aria-hidden="true" class="ampoule" viewbox="0 0 24 24"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"></path></svg>Astuce - Plugin Project Packager</p>
+<p>Quand vous enregistrez un projet Qgis et que vous voulez le partager,
+il faut également envoyer tous les fichiers utilisés par votre projet
+Qgis. Pas forcément évident quand vous avez des dizaines de fichiers
+dans votre projet (parfois éparpillés dans plein de dossiers…). Mais
+comme vous n’êtes pas seul.e à faire face à ce problème, des
+développeurs ont créé le plugin <span class="ui">Project packager</span> qui vous
+aide à rassembler tous vos fichiers à un seul endroit. Pour ça, vous
+pouvez aller explorer le menu <span class="ui">Extensions</span>.</p></aside>
+<h2 id="auto-evaluation-2">Auto-évaluation</h2>
+<div class="table-defile"><table class="autoeval">
+
+<thead>
+<tr>
+<th></th>
+<th>
+
+<strong>Question</strong>
+
+</th>
+<th>
+
+<strong>Réponse</strong>
+
+</th>
+<th>
+
+<strong>Correction</strong>
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<strong>1</strong>
+</td>
+<td>
+
+Quels sont les trois grands types de données vecteurs ?
+
+</td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr>
+<td>
+<strong>2</strong>
+</td>
+<td>
+
+Quel est le format de données vecteur que nous avons utilisé pour le
+moment ?
+
+</td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr>
+<td>
+<strong>3</strong>
+</td>
+<td>
+
+Comment s’écrit l’extension des fichiers de ce type ?
+
+</td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr>
+<td>
+<strong>4</strong>
+</td>
+<td>
+
+Sous quel format enregistre-t- on un projet Qgis ?
+
+</td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr>
+<td>
+<strong>5</strong>
+</td>
+<td>
+
+Quel est le nom de l’extension qui vous permet de faciliter le
+regroupement de toutes vos données Qgis avant de partager un projet
+?
+
+</td>
+<td><span class="ligne-reponse"></span></td>
+<td></td>
+</tr>
+<tr class="note">
+<td></td>
+<td>
+
+/ 5
+
+</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ajouter-un-fond-de-carte-facilement">Ajouter un fond de carte
+facilement</h2>
+<h3 id="ajouter-un-fond-de-carte-openstreetmap-xyz">Ajouter un fond de
+carte OpenStreetMap XYZ</h3>
+
+
+<p>Afin de se repérer rapidement sur la carte, il est possible
+d’afficher des fonds de carte qui proviennent d’internet. Il existe
+plusieurs protocoles qui permettent d’afficher des données provenant
+d’internet. Nous allons utiliser le protocole <strong>XYZ</strong>, mais
+vous trouverez beaucoup de <strong>flux de données WMS</strong> (nous en
+utiliserons certains dans la partie suivante).</p>
+
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Aller dans le Panneau <span class="ui">Explorateur de couches</span> à
+gauche de votre écran. Si vous ne le voyez pas, il faut l’ouvrir en
+suivant le chemin suivant menu principal <span class="ui">Vue &gt; Panneaux &gt;
+Explorateur</span></div></div>
+
+
+<figure><img alt="" decoding="async" height="604" loading="lazy" src="/cours/qgis/chapitre-1/image47.webp" style="max-width:min(100%, 356px)" width="588"/></figure>
+
+
+
+<p>Cet explorateur permet de voir qu’il y a plein de sources de données
+potentielles. Il est possible d’utiliser des données de vos propres base
+données telles que PostgreSQL, Spatialite et autres serveurs SQL. Il
+existe également des outils formidables comme GeoNode et QfieldCloud.
+Les protocoles les plus simples à utiliser sont le WMS / WMTS et les XYZ
+Tiles. Dans notre exemple, nous allons afficher le fond de carte du
+projet OpenStreetMap.</p>
+
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Dans l’<span class="ui">explorateur
+de couches</span>, aller à l’onglet <span class="ui">Tuiles XYZ</span></div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Faire un double-clic sur <span class="ui">OpenStreetMap</span></div></div>
+
+
+
+<p>Si vous êtes connecté.e à internet, vous devriez voir apparaître
+rapidement un fond de carte basique qui permet de vous repérer sur le
+globe.</p>
+
+
+
+
+<figure><img alt="" decoding="async" height="1029" loading="lazy" src="/cours/qgis/chapitre-1/image48.webp" style="max-width:min(100%, 683px)" width="1600"/></figure>
+
+
+<h3 id="afficher-un-fonds-de-carte-satellite-avec-les-flux-wms">Afficher
+un fonds de carte satellite avec les flux WMS</h3>
+<p>Un Web Mapping Service (<strong>WMS</strong>, qui signifie Service de
+cartographie sur internet en anglais) est un service hébergé sur un
+serveur distant. Semblable à un site web, vous pouvez y accéder tant que
+vous avez une connexion au serveur. En utilisant QGIS, vous pouvez
+charger un répertoire WMS directement dans votre carte existante.</p>
+<p>Vous pouvez soit utiliser une extension comme
+<strong>QuickMapServices</strong> ou vous connecter à vos propres flux
+WMS. Cette extension permet d’afficher des fonds de carte tels que
+Google Maps très facilement, si on a accès à internet. Pour l’installer,
+rien de plus simple :</p>
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Tout en haut de votre écran, ouvrir le menu <span class="ui">Extensions</span> ;</div></div>
+
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Cliquer sur <span class="ui">Installer/Gérer les
+extensions</span>, ce qui devrait ouvrir une nouvelle fenêtre ;</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans la barre de recherche de cette nouvelle fenêtre,
+<em><strong>chercher</strong></em> <span class="ui">QuickMapServices</span>
+<em><strong>(elle s’appelle désormais</strong></em> <span class="ui">NextGIS
+QuickMapServices</span><em><strong>).</strong></em></div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Cliquer dessus, puis cliquer sur <span class="ui">Installer l’extension</span>.</div></div>
+<figure><img alt="" decoding="async" height="835" loading="lazy" src="/cours/qgis/chapitre-1/image49.webp" style="max-width:min(100%, 541px)" width="1000"/></figure>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Fermer cette fenêtre.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Tout en haut de votre écran, ouvrez le menu <span class="ui">Internet</span> ;</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">Cliquer sur <span class="ui">QuickMapServices</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">8</span><div class="etape-texte">La liste des fonds de carte s’affiche directement : les
+services supplémentaires sont désormais inclus dans l’extension.</div></div>
+
+
+<figure><img alt="" decoding="async" height="758" loading="lazy" src="/cours/qgis/chapitre-1/image50.webp" style="max-width:min(100%, 436px)" width="1000"/><img alt="" decoding="async" height="695" loading="lazy" src="/cours/qgis/chapitre-1/image51.webp" style="max-width:min(100%, 188px)" width="1000"/></figure>
+
+
+<div class="etape"><span aria-hidden="true" class="pastille">9</span><div class="etape-texte">Cliquer par exemple sur <span class="ui">ESRI</span> puis <span class="ui">ESRI Satellite</span>.</div></div>
+
+
+<figure><img alt="" decoding="async" height="1029" loading="lazy" src="/cours/qgis/chapitre-1/image52.webp" style="max-width:min(100%, 693px)" width="1600"/></figure>
+
+
+<p>Et voilà, vous avez toutes les bases pour attaquer la suite !</p>
+

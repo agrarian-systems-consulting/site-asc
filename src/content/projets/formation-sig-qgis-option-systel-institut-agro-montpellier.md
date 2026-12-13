@@ -14,6 +14,10 @@ draft: false
 is_projet: false
 experts:
   - hugo-lehoux
+ressources:
+  - titre: "Cours QGIS en ligne (chapitre 1 : systèmes de coordonnées et projections)"
+    url: https://agrarian-systems.org/cours/qgis/
+    type: lien
 chiffres:
   - { valeur: "5", label: "chapitres de support de formation" }
   - { valeur: "10", label: "analyses guidées de dynamiques agricoles (2025)" }
