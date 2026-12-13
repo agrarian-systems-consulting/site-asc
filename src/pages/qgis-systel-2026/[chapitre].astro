@@ -1,16 +1,16 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import '../../../styles/cours.css';
-import { chapitres } from '../../../cours/qgis/chapitres';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/cours.css';
+import { chapitres } from '../../cours/qgis/chapitres';
 
-const fragments = import.meta.glob('../../../cours/qgis/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const fragments = import.meta.glob('../../cours/qgis/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 export function getStaticPaths() {
   return chapitres.filter((c) => c.publie).map((c) => ({ params: { chapitre: c.slug }, props: { c } }));
 }
 
 const { c } = Astro.props;
-const html = fragments[`../../../cours/qgis/${c.slug}.html`];
+const html = fragments[`../../cours/qgis/${c.slug}.html`];
 // Sommaire à partir des titres h2/h3 du fragment
 const sommaire = [...html.matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)]
   .map((m) => ({ niveau: Number(m[1]), id: m[2], texte: m[3].replace(/<[^>]+>/g, '').trim() }));
@@ -24,7 +24,7 @@ const suiv = publies[i + 1];
   <div class="cours">
     <section class="section section--soft cours-head">
       <div class="container">
-        <p class="fil"><a href="/cours/qgis/">Cours QGIS</a></p>
+        <p class="fil"><a href="/qgis-systel-2026/">Cours QGIS</a></p>
         <p class="surtitre">Systel 2026 · Cartographie numérique · Chapitre {c.numero}</p>
         <h1>{c.titre}</h1>
       </div>
@@ -43,18 +43,18 @@ const suiv = publies[i + 1];
         <Fragment set:html={html} />
         <nav class="cours-pied" aria-label="Chapitres">
           {prec && (
-            <a class="bouton-ch precedent" href={`/cours/qgis/${prec.slug}/`}>
+            <a class="bouton-ch precedent" href={`/qgis-systel-2026/${prec.slug}/`}>
               <small>← Chapitre précédent</small>
               <span>{prec.numero}. {prec.titre}</span>
             </a>
           )}
           {suiv && (
-            <a class="bouton-ch suivant" href={`/cours/qgis/${suiv.slug}/`}>
+            <a class="bouton-ch suivant" href={`/qgis-systel-2026/${suiv.slug}/`}>
               <small>Chapitre suivant →</small>
               <span>{suiv.numero}. {suiv.titre}</span>
             </a>
           )}
-          <a class="tous" href="/cours/qgis/">Tous les chapitres</a>
+          <a class="tous" href="/qgis-systel-2026/">Tous les chapitres</a>
         </nav>
       </article>
     </div>

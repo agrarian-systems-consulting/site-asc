@@ -16,7 +16,7 @@ experts:
   - hugo-lehoux
 ressources:
   - titre: "Cours QGIS en ligne (chapitres 1 à 4)"
-    url: https://agrarian-systems.org/cours/qgis/
+    url: https://agrarian-systems.org/qgis-systel-2026/
     type: lien
 chiffres:
   - { valeur: "5", label: "chapitres de support de formation" }

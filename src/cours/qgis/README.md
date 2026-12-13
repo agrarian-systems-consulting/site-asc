@@ -1,7 +1,7 @@
 # Cours QGIS en HTML
 
 Chaque chapitre publié = un fragment HTML (`chapitre-N.html`) généré depuis le .docx
-de référence, plus ses images dans `public/cours/qgis/chapitre-N/`.
+de référence, plus ses images dans `public/qgis-systel-2026/chapitre-N/`.
 
 Conventions reprises du .docx :
 - style Word « Emphase pâle » (Subtle Emphasis) → badge `.ui` (texte d'interface, code) ;
