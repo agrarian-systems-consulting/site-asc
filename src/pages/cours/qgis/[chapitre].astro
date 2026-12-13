@@ -42,9 +42,19 @@ const suiv = publies[i + 1];
       <article class="cours-texte">
         <Fragment set:html={html} />
         <nav class="cours-pied" aria-label="Chapitres">
-          <span>{prec && <a href={`/cours/qgis/${prec.slug}/`}>← Chapitre {prec.numero}</a>}</span>
-          <a href="/cours/qgis/">Tous les chapitres</a>
-          <span>{suiv && <a href={`/cours/qgis/${suiv.slug}/`}>Chapitre {suiv.numero} →</a>}</span>
+          {prec && (
+            <a class="bouton-ch precedent" href={`/cours/qgis/${prec.slug}/`}>
+              <small>← Chapitre précédent</small>
+              <span>{prec.numero}. {prec.titre}</span>
+            </a>
+          )}
+          {suiv && (
+            <a class="bouton-ch suivant" href={`/cours/qgis/${suiv.slug}/`}>
+              <small>Chapitre suivant →</small>
+              <span>{suiv.numero}. {suiv.titre}</span>
+            </a>
+          )}
+          <a class="tous" href="/cours/qgis/">Tous les chapitres</a>
         </nav>
       </article>
     </div>
