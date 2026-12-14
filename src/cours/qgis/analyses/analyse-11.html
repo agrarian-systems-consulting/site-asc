@@ -1,44 +1,24 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Cette analyse compare le climat actuel de la zone d’étude avec des
 projections pour 2041-2060 et 2061-2080, selon deux scénarios
 d’émissions. Elle mesure les écarts de température et de précipitations
 par commune et compare les diagrammes ombrothermiques de Gap.</p>
-
-
 <p>• Quelles communes se réchauffent le plus et perdent le plus de pluie
 ?</p>
-
-
 <p>• Quelles conséquences pour les prairies, les alpages et l’irrigation
 ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• WorldClim, version 2.1, climat historique (moyennes 1970-2000,
 monde entier, 2.5 minutes) : variables bioclimatiques 1 et 12,
 températures et précipitations mensuelles. <a href="https://www.worldclim.org/data/worldclim21.html" rel="noopener" target="_blank">https://www.worldclim.org/data/worldclim21.html</a></p>
-
-
 <p>• WorldClim 2.1, projections CMIP6, modèle MPI-ESM1-2-HR (SSP2-4.5 et
 SSP5-8.5, 2041-2060 et 2061-2080, monde entier, 2.5 minutes) : variables
 bioclimatiques, tmin, tmax et précipitations mensuelles. <a href="https://www.worldclim.org/data/cmip6/cmip6climate.html" rel="noopener" target="_blank">https://www.worldclim.org/data/cmip6/cmip6climate.html</a></p>
-
-
 <p>• Météo-France et partenaires, DRIAS, projections climatiques pour la
 France (France métropolitaine, environ 8 km) : compte gratuit nécessaire
 (pour aller plus loin). <a href="https://www.drias-climat.fr" rel="noopener" target="_blank">https://www.drias-climat.fr</a></p>
 
-
-<p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_11_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 272 ko ; voir son LISEZMOI). Les rasters WorldClim n’y sont pas, car leur licence n’autorise pas leur redistribution : téléchargez-les sur <a href="https://www.worldclim.org/data/worldclim21.html" target="_blank" rel="noopener">worldclim.org</a>.</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
 
 <p>Le climat de la zone d’étude est en train de changer : hivers plus
 doux, étés plus chauds et plus secs, pluies plus irrégulières. Pour
@@ -50,7 +30,7 @@ touchées.</p>
 <p>Vous allez réutiliser ce que vous avez appris au chapitre 3 :
 découper un raster, utiliser la calculatrice raster et mettre en forme
 une carte en pseudocouleur.</p>
-<h3 id="les-donnees-worldclim-et-les-projections-cmip6">Les données : WorldClim et les projections CMIP6</h3>
+</section><h3 id="les-donnees-worldclim-et-les-projections-cmip6">Les données : WorldClim et les projections CMIP6</h3>
 <p>Au chapitre 3, vous avez utilisé WorldClim pour le climat passé
 (moyennes 1970-2000). Le même site propose aussi des projections du
 climat futur, issues des modèles climatiques mondiaux utilisés par le
@@ -114,9 +94,7 @@ les précipitations.</p>
 Calculatrice Raster</span>.</div></div>
 <div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Dans le champ d’expression, saisir l’écart de température moyenne
 annuelle entre 2041-2060 (scénario SSP2-4.5) et aujourd’hui :</div></div>
-
 <pre><code>"Bioc_245_2050@1" - "Actuel_T@1"</code></pre>
-
 <div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte"><span class="ui">Couche de sortie</span>
 : <span class="ui">Ecart_T_245_2050.tif</span>,
 puis <span class="ui">OK</span>.</div></div>
@@ -128,9 +106,7 @@ puis <span class="ui">OK</span>.</div></div>
 <div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Raster &gt;
 Calculatrice Raster</span>.</div></div>
 <div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Saisir l’expression :</div></div>
-
 <pre><code>( "Bioc_245_2050@12" - "Actuel_P@1" ) / "Actuel_P@1" * 100</code></pre>
-
 <div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte"><span class="ui">Couche de sortie</span>
 : <span class="ui">Ecart_P_245_2050.tif</span>,
 puis <span class="ui">OK</span>. Recommencer
@@ -268,3 +244,7 @@ projections (descente d’échelle). C’est prometteur, mais cela reste
 aujourd’hui surtout du domaine de la recherche : il n’existe pas encore
 de jeu de données prêt à l’emploi pour une zone comme le Champsaur et le
 Valgaudemar. À suivre !</p>
+<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_11_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 272 ko ; voir son LISEZMOI). Les rasters WorldClim n’y sont pas, car leur licence n’autorise pas leur redistribution : téléchargez-les sur <a href="https://www.worldclim.org/data/worldclim21.html" rel="noopener" target="_blank">worldclim.org</a>.</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

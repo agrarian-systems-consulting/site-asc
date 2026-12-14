@@ -1,66 +1,34 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>L’agriculture est souvent mise en cause dans la pollution de l’eau.
 Vous allez cartographier la qualité de l’eau du robinet, des rivières et
 des nappes de la zone, puis la croiser avec les zonages de protection de
 l’eau et les achats de pesticides.</p>
-
-
 <p>• L’eau du robinet de la zone respecte-t-elle les normes pour les
 nitrates, les pesticides et les PFAS ?</p>
-
-
 <p>• Les teneurs mesurées dans les rivières et les nappes sont-elles
 liées à certains systèmes de production ?</p>
-
-
 <p>• Qu’est-ce qui distingue la zone des secteurs voisins où des
 captages sont menacés ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• Hub’Eau, qualité de l’eau potable (contrôle sanitaire des ARS,
 2015-2026, France entière) : nitrates, total des pesticides, PFAS par
 commune. <a href="https://hubeau.eaufrance.fr/page/api-qualite-eau-potable" rel="noopener" target="_blank">https://hubeau.eaufrance.fr/page/api-qualite-eau-potable</a></p>
-
-
 <p>• Hub’Eau, qualité des cours d’eau (depuis 2010, France entière) :
 stations et analyses de nitrates. <a href="https://hubeau.eaufrance.fr/page/api-qualite-cours-deau" rel="noopener" target="_blank">https://hubeau.eaufrance.fr/page/api-qualite-cours-deau</a></p>
-
-
 <p>• Hub’Eau, qualité des nappes d’eau souterraine (ADES, depuis 2010,
 France entière) : nitrates et total des pesticides. <a href="https://hubeau.eaufrance.fr/page/api-qualite-nappes" rel="noopener" target="_blank">https://hubeau.eaufrance.fr/page/api-qualite-nappes</a></p>
-
-
 <p>• Sandre, zones vulnérables aux nitrates (zonage 2021, bassin
 Rhône-Méditerranée). <a href="https://www.data.gouv.fr/datasets/aermc-zones-vulnerables-aux-nitrates-2021-sur-le-bassin-rhone-mediterranee" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/aermc-zones-vulnerables-aux-nitrates-2021-sur-le-bassin-rhone-mediterranee</a></p>
-
-
 <p>• Agence de l’eau Rhône-Méditerranée-Corse, captages prioritaires du
 SDAGE 2022-2027 (bassin Rhône-Méditerranée). <a href="https://www.rhone-mediterranee.eaufrance.fr/captages-prioritaires" rel="noopener" target="_blank">https://www.rhone-mediterranee.eaufrance.fr/captages-prioritaires</a></p>
-
-
 <p>• Sandre, aires d’alimentation de captages (France entière). <a href="https://www.data.gouv.fr/datasets/aires-dalimentation-de-captages-france-entiere-1" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/aires-dalimentation-de-captages-france-entiere-1</a></p>
-
-
 <p>• Office français de la biodiversité, BNV-D Traçabilité : achats de
 pesticides par code postal de l’acheteur et par substance (dernière
 année disponible, France entière). <a href="https://ventes-produits-phytopharmaceutiques.eaufrance.fr" rel="noopener" target="_blank">https://ventes-produits-phytopharmaceutiques.eaufrance.fr</a></p>
-
-
 <p>• IGN, Registre parcellaire graphique (RPG, analyse 9 ; par région).
 <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
 
-
-<p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_13_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 8 Mo ; voir son LISEZMOI).</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
 
 <p>Nitrates, pesticides, polluants « éternels » (PFAS) : la qualité de
 l’eau est devenue un sujet de débat public, et l’agriculture y est
@@ -68,7 +36,7 @@ souvent mise en cause. Qu’en est-il dans notre zone d’étude ? Dans cette
 analyse, nous allons cartographier la qualité de l’eau du robinet, des
 rivières et des nappes, et la croiser avec les zonages de protection de
 l’eau et les achats de pesticides.</p>
-<h3 id="les-donnees">Les données</h3>
+</section><h3 id="les-donnees">Les données</h3>
 <p>• <strong>Hub’Eau</strong> (https://hubeau.eaufrance.fr) : le portail
 des données publiques sur l’eau. Il donne accès, sans inscription, aux
 résultats du contrôle sanitaire de l’eau du robinet (fait par les
@@ -192,3 +160,7 @@ actions peut-on proposer aux agriculteurs ?</p>
 <p>• Ce qu’on ne mesure pas, on ne le voit pas : tous les pesticides et
 tous les PFAS ne sont pas recherchés partout. Quelles précautions
 faut-il prendre avant de conclure qu’une eau est « propre » ?</p>
+<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_13_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 8 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

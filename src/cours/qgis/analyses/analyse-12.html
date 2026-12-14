@@ -1,45 +1,25 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Cette analyse cartographie les établissements agricoles et
 agroalimentaires de la zone d’étude par filière, identifie les abattoirs
 agréés, puis rapproche les aides de la PAC des exploitations pour les
 placer sur la carte.</p>
-
-
 <p>• Où se trouvent l’amont et l’aval de la filière par rapport aux
 exploitations ?</p>
-
-
 <p>• Quelles exploitations et quelles filières reçoivent le plus d’aides
 ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• INSEE, base SIRENE des entreprises et de leurs établissements, avec
 sa géolocalisation (stock de décembre 2026, France entière) : extrait
 <span class="ui">sirene_agri_zoi_2026.csv</span>. <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/</a></p>
-
-
 <p>• ASP, liste des bénéficiaires des aides de la PAC (exercices 2022 à
 2025, France entière) : <span class="ui">pac_beneficiaires_zoi.csv</span>,
 déjà utilisé à l’analyse 7. <a href="https://agriculture.gouv.fr/les-beneficiaires-des-aides-de-la-pac" rel="noopener" target="_blank">https://agriculture.gouv.fr/les-beneficiaires-des-aides-de-la-pac</a></p>
-
-
 <p>• Ministère de l’Agriculture (DGAL), liste officielle SSA1 des
 établissements agréés pour les viandes d’ongulés domestiques (9 décembre
 2026, France entière) : extrait <span class="ui">abattoirs_decoupe_agrees_04_05_26_84.csv</span>.
 <a href="https://fichiers-publics.agriculture.gouv.fr/dgal/ListesOfficielles/SSA1_VIAN_ONG_DOM.pdf" rel="noopener" target="_blank">https://fichiers-publics.agriculture.gouv.fr/dgal/ListesOfficielles/SSA1_VIAN_ONG_DOM.pdf</a></p>
 
-
-<p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_12_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 370 ko ; voir son LISEZMOI).</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
 
 <p>Qui produit quoi, où, et avec quels outils autour ? Les abattoirs,
 les coopératives, les entreprises de travaux agricoles ou les négociants
@@ -47,7 +27,7 @@ structurent un territoire agricole autant que les exploitations
 elles-mêmes. Dans cette analyse, nous allons cartographier tous ces
 établissements à partir de la base SIRENE de l’INSEE, puis les
 rapprocher des aides de la PAC.</p>
-<h3 id="les-donnees">Les données</h3>
+</section><h3 id="les-donnees">Les données</h3>
 <p>• <strong>SIRENE</strong> : le répertoire de toutes les entreprises
 et de leurs établissements, tenu par l’INSEE. Chaque établissement a un
 numéro SIRET, une activité (code NAF), une forme juridique et, pour la
@@ -143,13 +123,9 @@ deux fichiers par le nom et la commune.</p>
 <div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir la calculatrice de champs de la table PAC et créer un champ
 texte <span class="ui">cle</span> avec
 l’expression :</div></div>
-
 <pre><code>"code_insee" || '_' || upper("beneficiaire")</code></pre>
-
 <div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire de même dans la couche SIRENE :</div></div>
-
 <pre><code>"code_insee" || '_' || upper("nom")</code></pre>
-
 <div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Joindre la table PAC à la couche SIRENE sur ce champ <span class="ui">cle</span> (<span class="ui">Propriétés &gt; Jointures</span>,
 comme plus haut).</div></div>
 <div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Ouvrir la table attributaire et compter les établissements qui ont
@@ -204,3 +180,7 @@ qu’apporte la carte par exploitation ?</p>
 <p>• <strong>Les limites</strong> : quelle part des montants PAC
 avez-vous réussi à placer sur la carte ? Qu’est-ce qui manque, et en
 quoi cela peut-il biaiser votre lecture du territoire ?</p>
+<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_12_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 370 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

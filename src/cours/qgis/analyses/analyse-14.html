@@ -1,53 +1,27 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Plusieurs maladies animales transmises par des insectes (FCO, MHE,
 DNC) touchent les élevages depuis 2023. Faute de fichier ouvert des
 foyers par commune, vous allez reconstituer une carte à partir de
 documents officiels, puis la croiser avec le cheptel.</p>
-
-
 <p>• La zone d’étude a-t-elle été touchée par ces maladies, et à quelle
 période ?</p>
-
-
 <p>• Combien d’animaux se trouvent dans les communes en zone réglementée
 ?</p>
-
-
 <p>• Peut-on se fier à un tableau extrait d’un PDF par une IA ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• Ministère de l’Agriculture, situation de la fièvre catarrhale ovine
 (FCO) en France (mise à jour régulière, France entière) : foyers par
 département. <a href="https://agriculture.gouv.fr/la-situation-de-la-fievre-catarrhale-ovine-fco-en-france" rel="noopener" target="_blank">https://agriculture.gouv.fr/la-situation-de-la-fievre-catarrhale-ovine-fco-en-france</a></p>
-
-
 <p>• Ministère de l’Agriculture, liste des communes en zone réglementée
 MHE (octobre 2026-mai 2027, France entière), tableau Excel. <a href="https://agriculture.gouv.fr/mhe-la-maladie-hemorragique-epizootique" rel="noopener" target="_blank">https://agriculture.gouv.fr/mhe-la-maladie-hemorragique-epizootique</a></p>
-
-
 <p>• DRAAF Provence-Alpes-Côte d’Azur, bulletin « maladies vectorielles
 » FCO, MHE, DNC (situation au 2 juillet 2026, région PACA), en PDF. <a href="https://draaf.paca.agriculture.gouv.fr/maladies-vectorielles-dnc-fco-mhe-a4260.html" rel="noopener" target="_blank">https://draaf.paca.agriculture.gouv.fr/maladies-vectorielles-dnc-fco-mhe-a4260.html</a></p>
-
-
 <p>• DRAAF Auvergne-Rhône-Alpes, communes en zone vaccinale DNC
 (situation au 30 novembre 2025, dont la Drôme). <a href="https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/dermatose-nodulaire-contagieuse-bovine-a6240.html" rel="noopener" target="_blank">https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/dermatose-nodulaire-contagieuse-bovine-a6240.html</a></p>
-
-
 <p>• Agreste, recensement agricole 2020 par commune (France entière) :
 brebis, vaches laitières et allaitantes (analyse 4). <a href="https://stats.agriculture.gouv.fr/cartostat/" rel="noopener" target="_blank">https://stats.agriculture.gouv.fr/cartostat/</a></p>
 
-
-<p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_14_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 3 Mo ; voir son LISEZMOI).</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
 
 <p>Depuis 2023, plusieurs maladies animales transmises par des insectes
 ont frappé les élevages français : la fièvre catarrhale ovine (FCO,
@@ -61,7 +35,7 @@ fichier ouvert des foyers par commune. L’information est dispersée dans
 des pages web, des tableaux et des bulletins en PDF. Vous allez donc
 apprendre à reconstituer une couche géographique à partir de documents
 officiels.</p>
-<h3 id="les-donnees">Les données</h3>
+</section><h3 id="les-donnees">Les données</h3>
 <p>• <strong>La situation de la FCO en France</strong>, sur le site du
 ministère de l’Agriculture :
 https://agriculture.gouv.fr/la-situation-de-la-fievre-catarrhale-ovine-fco-en-france
@@ -145,3 +119,7 @@ l’IA ? Dans quels cas l’utiliseriez-vous, et avec quelles précautions
 ?</p>
 <p>• Qu’en disent les éleveurs et les vétérinaires rencontrés sur le
 terrain ?</p>
+<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_14_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 3 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

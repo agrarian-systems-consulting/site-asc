@@ -1,59 +1,32 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Cette analyse mesure l’enfrichement des terres agricoles à plusieurs
 échelles de temps : depuis 1850 avec la carte d’État-major, depuis 1950
 avec les photos aériennes, depuis 1990 avec Corine Land Cover et depuis
 2015 avec le RPG. Vous cartographiez aussi le linéaire de haies.</p>
-
-
 <p>• Que sont devenues les terres cultivées vers 1850, et où
 l’enfrichement a-t-il été le plus fort ?</p>
-
-
 <p>• L’enfrichement se poursuit-il depuis 1990 et 2015 ?</p>
-
-
 <p>• Les haies de la zone sont-elles plantées ou des lisières de friches
 ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• IGN, BD CARTO État-major, niveau 4 (occupation du sol vers 1850,
 d’après les cartes au 1/40 000 ; diffusée par département) : champ <span class="ui">theme</span> ; aussi en flux WFS
 <span class="ui">BDCARTO_ETAT-MAJOR.NIVEAU4</span>.
 <a href="https://geoservices.ign.fr/bdcarto-em" rel="noopener" target="_blank">https://geoservices.ign.fr/bdcarto-em</a></p>
-
-
 <p>• IGN, carte d’État-major et photos aériennes de 1950-1965 à
 aujourd’hui, en flux WMS de la Géoplateforme (France entière) ;
 comparaison possible sur le site Remonter le temps. <a href="https://data.geopf.fr/wms-r/wms" rel="noopener" target="_blank">https://data.geopf.fr/wms-r/wms</a></p>
-
-
 <p>• Corine Land Cover, millésimes 1990, 2000, 2012 et 2018 (Copernicus,
 Europe ; diffusé en France par le SDES) : l’occupation du sol, surface
 minimale 25 ha. <a href="https://www.statistiques.developpement-durable.gouv.fr/corine-land-cover-0" rel="noopener" target="_blank">https://www.statistiques.developpement-durable.gouv.fr/corine-land-cover-0</a></p>
-
-
 <p>• IGN, Registre parcellaire graphique (RPG), millésimes 2015 et 2024
 (France, téléchargeable par région) : les parcelles déclarées à la PAC
 et leur groupe de cultures. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
-
-
 <p>• IGN, BD HAIE, haies du Dispositif national de suivi des bocages
 (saisies de 2021 à 2024, France métropolitaine) : le linéaire de haies.
 <a href="https://geoservices.ign.fr/bdhaie" rel="noopener" target="_blank">https://geoservices.ign.fr/bdhaie</a></p>
 
-
-<p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_23_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 24 Mo ; voir son LISEZMOI) ; les
-cartes et photos anciennes restent à afficher en flux.</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
 
 <p>Quand une parcelle n’est plus fauchée, pâturée ou cultivée, les
 buissons s’y installent, puis les arbres : c’est l’enfrichement, puis le
@@ -66,7 +39,7 @@ d’État-major, depuis 1950 avec les photos aériennes, et depuis 1990 et
 <p>L’analyse 10 (forêt et haies) est un bon point de départ : elle
 montre déjà comment cartographier la forêt et les haies et comment
 afficher les photos aériennes des années 1950.</p>
-<h3 id="les-donnees">Les données</h3>
+</section><h3 id="les-donnees">Les données</h3>
 <p>• <strong>La BD CARTO État-major</strong> (IGN) : l’occupation du sol
 vers 1850, numérisée à partir des cartes d’État-major au 1/40 000
 (fichier <span class="ui">occupation_sol_etat_major_1850_zoi.gpkg</span>
@@ -185,3 +158,8 @@ plantées ou des lisières de friches ?</p>
 biodiversité des milieux ouverts, au risque d’incendie (analyse 16), au
 paysage, à l’installation de nouveaux agriculteurs et au pastoralisme
 (analyse 15).</p>
+<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_23_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 24 Mo ; voir son LISEZMOI) ; les
+cartes et photos anciennes restent à afficher en flux.</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

@@ -1,48 +1,28 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Cette analyse décrit le sous-sol et les sols de la zone d’étude :
 d’abord la roche, avec la carte géologique harmonisée au 1/50 000, puis
 les sols qui se sont formés dessus, avec la carte des sols dominants au
 1/1 000 000. Les surfaces de chaque type éclairent les conditions de
 l’agriculture.</p>
-
-
 <p>• Quelles formations géologiques occupent la zone, et sur quelles
 surfaces ?</p>
-
-
 <p>• Quels sols dominent, et où se trouvent les sols les plus profonds
 ?</p>
-
-
 <p>• Comment la roche et les sols se répartissent-ils entre le bassin de
 Gap, le Champsaur et le Valgaudemar ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• BRGM, cartes géologiques vectorisées et harmonisées à 1/50 000, BD
 Charm-50 (version 2019 ; par département, ici Hautes-Alpes 05 et Isère
 38) : formations géologiques, fichier <span class="ui">GEO050K_HARM_005_S_FGEOL_2154.shp</span>
 et son équivalent 038. <a href="https://www.data.gouv.fr/fr/datasets/cartes-geologiques-vectorisees-et-harmonisees-a-1-50-000-du-brgm/" rel="noopener" target="_blank">https://www.data.gouv.fr/fr/datasets/cartes-geologiques-vectorisees-et-harmonisees-a-1-50-000-du-brgm/</a></p>
-
-
 <p>• INRAE et GIS Sol, carte des sols dominants de France métropolitaine
 au 1/1 000 000 (BDGSF, France métropolitaine), en flux WFS sur la
 Géoplateforme (couche <span class="ui">INRAE_CARTE-SOLS:sols_dominants_france_metropolitaine</span>).
 <a href="https://www.gissol.fr/donnees/cartes/les-sols-dominants-de-france-metropolitaine-1491" rel="noopener" target="_blank">https://www.gissol.fr/donnees/cartes/les-sols-dominants-de-france-metropolitaine-1491</a></p>
 
 
-<p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_5_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 15 Mo ; voir son LISEZMOI).</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
-
-<h3 id="charger-la-geologie-de-la-zone">Charger la géologie de la zone</h3>
+</section><h3 id="charger-la-geologie-de-la-zone">Charger la géologie de la zone</h3>
 <p>Les données proviennent d’ici : <a href="https://www.data.gouv.fr/fr/datasets/cartes-geologiques-vectorisees-et-harmonisees-a-1-50-000-du-brgm/" rel="noopener" target="_blank">https://www.data.gouv.fr/fr/datasets/cartes-geologiques-vectorisees-et-harmonisees-a-1-50-000-du-brgm/</a></p>
 <figure><img alt="" decoding="async" height="763" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-5/image1.webp" style="max-width:min(100%, 693px)" width="1386"/></figure>
 <p>Vous pouvez charger <span class="ui">GEO050K_HARM_005_S_FGEOL_2154.shp</span>
@@ -85,66 +65,48 @@ chaque type de substrat géologique.</p>
 <figure><img alt="" decoding="async" height="754" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-5/image9.webp" style="max-width:min(100%, 611px)" width="800"/></figure>
 <figure><img alt="" decoding="async" height="768" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-5/image10.webp" style="max-width:min(100%, 693px)" width="1384"/></figure>
 <h3 id="cartographier-les-sols-dominants">Cartographier les sols dominants</h3>
-
 <p>La carte géologique décrit la roche. Pour l’agriculture, ce qui
 compte aussi, c’est le sol qui s’est formé dessus : son épaisseur, sa
 teneur en cailloux, son calcaire. La carte des sols de France au
 1/1 000 000 de l’INRAE et du GIS Sol découpe le territoire en unités de
 paysage et donne pour chacune son sol dominant.</p>
-
-
 <div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Zoomez sur la zone d’étude, puis menu <span class="ui">Couche &gt; Ajouter une couche &gt;
 Ajouter une couche WFS / OGC API - Entités…</span>.</div></div>
-
-
 <div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Cliquez sur <span class="ui">Nouveau</span>. <span class="ui">Nom</span> : <span class="ui">Géoplateforme</span>. <span class="ui">URL</span> : <span class="ui">https://data.geopf.fr/wfs/ows</span>.
 Cliquez sur <span class="ui">OK</span>, puis
 sur <span class="ui">Connexion</span>.</div></div>
-
-
 <div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans le champ de recherche, tapez <span class="ui">sols_dominants</span> et
 sélectionnez la couche <span class="ui">INRAE_CARTE-SOLS:sols_dominants_france_metropolitaine</span>.
 En bas de la fenêtre, cochez l’option qui ne charge que les entités de
 l’emprise de la vue, puis cliquez sur <span class="ui">Ajouter</span>.</div></div>
-
-
 <div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">La couche vient d’un flux : enregistrez-la sur votre ordinateur.
 Clic droit sur la couche &gt; <span class="ui">Exporter &gt; Sauvegarder les
 entités sous…</span>, format <span class="ui">GeoPackage</span>, SCR <span class="ui">EPSG:2154 - RGF93 v1 /
 Lambert-93</span>, nom <span class="ui">sols_dominants.gpkg</span>.</div></div>
-
-
 <div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Découpez-la avec la zone d’étude, comme pour la géologie : <span class="ui">Vecteur &gt; Outils de géotraitement
 &gt; Couper</span>.</div></div>
-
-
 <div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Ouvrez la table attributaire. Le champ <span class="ui">nom_sol_dominant</span> donne le sol
 dominant de chaque unité, <span class="ui">pourcent_sol_dominant</span> la part
 qu’il occupe dans l’unité, et <span class="ui">nom_ucs</span> décrit l’unité de
 paysage (relief, roche, végétation).</div></div>
-
-
 <div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte"><span class="ui">Propriétés &gt;
 Symbologie</span> : choisissez <span class="ui">Catégorisé</span>, <span class="ui">Valeur</span> : <span class="ui">nom_sol_dominant</span>, puis <span class="ui">Classer</span>. Choisissez vos
 couleurs pour que la carte se lise : par exemple des gris et des bruns
 pour les sols minces ou caillouteux, des verts pour les sols plus épais,
 du bleu clair pour les sols alluviaux. Le Référentiel pédologique décrit
 chaque type de sol (lithosol, rendosol, brunisol…).</div></div>
-
-
 <div class="etape"><span aria-hidden="true" class="pastille">8</span><div class="etape-texte">Pour lire le relief sous les sols, ajoutez l’ombrage du chapitre 3
 au-dessus de la couche des sols, en mode de fusion <span class="ui">Multiplier</span>.</div></div>
-
-
 <div class="etape"><span aria-hidden="true" class="pastille">9</span><div class="etape-texte">Calculez la surface de chaque type de sol avec <span class="ui">GroupStats</span>, comme pour la
 géologie : ajoutez d’abord un champ de surface en hectares avec la
 calculatrice de champs (<span class="ui">$area
 / 10000</span>).</div></div>
-
-
 <p>Pour interpréter : quels sols dominent la zone ? Où sont les sols les
 plus épais, et que porte le sol à ces endroits (comparez avec la
 géologie et, si vous l’avez, avec le RPG de l’analyse 9) ? Attention à
 l’échelle : au 1/1 000 000, chaque unité regroupe plusieurs sols et seul
 le dominant est représenté.</p>
-
+<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_5_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 15 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

@@ -13,8 +13,9 @@ interface Props {
   html?: string;
   prec?: Lien;
   suiv?: Lien;
+  retour?: { href: string; label: string };
 }
-const { titrePage, description, fil, surtitre, titre, html = '', prec, suiv } = Astro.props;
+const { titrePage, description, fil, surtitre, titre, html = '', prec, suiv, retour } = Astro.props;
 const sommaire = [...html.matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)]
   .map((m) => ({ niveau: Number(m[1]), id: m[2], texte: m[3].replace(/<[^>]+>/g, '').trim() }));
 ---
@@ -57,6 +58,7 @@ const sommaire = [...html.matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)]
               <span>{suiv.titre}</span>
             </a>
           )}
+          {retour && <a class="bouton-ch retour" href={retour.href}><small>↑ Retour</small><span>{retour.label}</span></a>}
           <a class="tous" href="/qgis-systel-2026/">Tous les chapitres</a>
         </nav>
       </article>

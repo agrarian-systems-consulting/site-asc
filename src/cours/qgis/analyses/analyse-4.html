@@ -1,42 +1,24 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Cette analyse cartographie les élevages de la zone en 2010 : nombre
 d’exploitations, nombre de têtes et UGB par type d’animaux, commune par
 commune. Une deuxième source répartit le cheptel selon la taille des
 troupeaux.</p>
-
-
 <p>• Quels types d’élevage sont présents dans la zone, et dans quelles
 communes ?</p>
-
-
 <p>• Comment le cheptel se répartit-il selon la taille des troupeaux
 ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• Agreste (ministère de l’Agriculture), tableau interactif « Cheptels
 et unités gros bétail par commune », code G_2141 (recensement agricole
 2010 ; France entière, par commune) : exploitations, têtes et UGB par
 type d’animaux. <a href="https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_2141/detail/" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_2141/detail/</a></p>
-
-
 <p>• Agreste, tableau interactif « Cheptels selon la taille du troupeau
 par commune », code G_1010 (recensement agricole 2010, aussi 1988 et
 2000 ; France entière, par commune). <a href="https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_1010/detail/" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_1010/detail/</a></p>
 
 
-<p>Si le site Agreste ne répond pas ou si l’export échoue, les données
-de la zone sont dans le fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_4_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 294 ko ; voir son LISEZMOI).</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
-
-<h3 id="faire-la-carte-des-populations-animales">Faire la carte des populations animales</h3>
+</section><h3 id="faire-la-carte-des-populations-animales">Faire la carte des populations animales</h3>
 <p>Il faut avoir fait au moins l’analyse 1 ou 2 pour réussir à faire
 celle-ci.</p>
 <p>Voici la page où trouver les données de 2010 :</p>
@@ -55,7 +37,6 @@ aujourd’hui dans Aubessagne) : additionnez leurs valeurs à celles de
 leur commune nouvelle avant la jointure. Saint-Maurice-en-Valgodemard
 n’existe pas dans ce tableau : la requête porte donc sur 29 des 30
 communes de la zone.</p>
-
 <pre><code>WITH
 SET [~COLUMNS_Indicateur] AS
     {[Indicateur].[Indicateur].[001]}
@@ -82,32 +63,6 @@ FROM [g_2141]
 
 WHERE
 ([Champ des exploitations].[Champ des exploitations].[001])</code></pre>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p>Je vous ai mis les données au format Excel dans le dossier, mais il
 faut d’abord les nettoyer comme vu précédemment.</p>
 <h3 id="cheptel-en-fonction-de-la-taille-du-troupeau">Cheptel en fonction de la taille du troupeau</h3>
@@ -127,7 +82,6 @@ Saint-Eusèbe-en-Champsaur, aujourd’hui dans Aubessagne) : dans la
 première, elles sont déjà comptées dans le total de la zone ; dans le
 détail par commune, additionnez leurs valeurs à celles de leur commune
 nouvelle avant la jointure.</p>
-
 <pre><code>WITH
 SET [~Géographie_Géographie_Commune] AS
           {[Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05004], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05009], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05017], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05025], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05029], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05032], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05039], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05040], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05054], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05056], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05061], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05062], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05064], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05072], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05090], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05095], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05096], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05104], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05112], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05124], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05132], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05142], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05144], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05145], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05147], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05148], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05149], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05152], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05153], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05182], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05020], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05043], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05067], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05141]}
@@ -141,21 +95,7 @@ SELECT
 [~ROWS] ON ROWS
 FROM [g_1010]
 WHERE ([~Géographie_Géographie_Commune]  *  {[Champ des exploitations].[Champ des exploitations].[001]}  *  {[Indicateur].[Indicateur].[001]}  *  {[Année de référence].[Année de référence].[2010]})</code></pre>
-
-
-
-
-
-
-
-
-
-
-
-
-
 <h3 id="detail-par-commune">Détail par commune</h3>
-
 <pre><code>WITH
 -- Ensemble des communes
 SET [~Géographie_Géographie_Commune] AS
@@ -183,30 +123,7 @@ WHERE
     [Indicateur].[Indicateur].[001],
     [Année de référence].[Année de référence].[2010]
 )</code></pre>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si le site Agreste ne répond pas ou si l’export échoue, les données
+de la zone sont dans le fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_4_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 294 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>
