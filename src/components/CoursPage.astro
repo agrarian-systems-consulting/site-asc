@@ -78,6 +78,7 @@ const sommaire = [...html.matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)]
     const seuil = window.innerHeight * 0.3;
     let courant = titres[0];
     for (const t of titres) {
+      if (t.offsetParent === null) continue; // titre dans un pas à pas replié
       if (t.getBoundingClientRect().top <= seuil) courant = t; else break;
     }
     const lien = liens.find((l) => decodeURIComponent(l.hash.slice(1)) === courant?.id) ?? null;
@@ -94,6 +95,16 @@ const sommaire = [...html.matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)]
       if (r.top < n.top || r.bottom > n.bottom) nav.scrollTop += r.top - n.top - n.height / 3;
     }
   }
+  // Un lien vers un titre du pas à pas replié ouvre d'abord le pas à pas
+  function ouvrirPour(id: string) {
+    const d = document.getElementById(id)?.closest('details');
+    if (d && !d.open) d.open = true;
+  }
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (a) ouvrirPour(decodeURIComponent(a.hash.slice(1)));
+  });
+  if (location.hash) { ouvrirPour(decodeURIComponent(location.hash.slice(1))); document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); }
   let attente = false;
   window.addEventListener('scroll', () => {
     if (attente) return;

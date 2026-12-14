@@ -15,24 +15,38 @@ d’exploitations, SAU, UTA et PBS par tranche de SAU », code G_2003
 par commune) : exploitations par classe de SAU. <a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2003#query/open/G_2003" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2003#query/open/G_2003</a></p>
 
 
-<p>Sur le site d’Agreste, il est possible de trouver plein de
-données</p>
-<p><a href="https://agreste.agriculture.gouv.fr/agreste-web/disaron/!searchurl/cda8b080-3e9e-4368-b41d-7a29c1da0be6!09facbca-808a-4f4a-b5c0-bec9618b88da/search/" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-web/disaron/!searchurl/cda8b080-3e9e-4368-b41d-7a29c1da0be6!09facbca-808a-4f4a-b5c0-bec9618b88da/search/</a></p>
-<figure><img alt="" decoding="async" height="1171" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image1.webp" style="max-width:min(100%, 664px)" width="1386"/></figure>
-<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</section><p>Sur le site d’Agreste, il est possible de trouver plein de
+données</p><p><a href="https://agreste.agriculture.gouv.fr/agreste-web/disaron/!searchurl/cda8b080-3e9e-4368-b41d-7a29c1da0be6!09facbca-808a-4f4a-b5c0-bec9618b88da/search/" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-web/disaron/!searchurl/cda8b080-3e9e-4368-b41d-7a29c1da0be6!09facbca-808a-4f4a-b5c0-bec9618b88da/search/</a></p><figure><img alt="" decoding="async" height="1171" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image1.webp" style="max-width:min(100%, 664px)" width="1386"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
 Ouvrir le <span class="ui">tableau
 interactif</span> des tranches de SAU par commune :
-</div></div></div>
-<p>Il est possible de télécharger les données pour connaître le nombre
+</div></div></div><p>Il est possible de télécharger les données pour connaître le nombre
 d’exploitations dans chaque classe de SAU (&lt;20, 20-50, 50-100,
-100-200, 200+)</p>
-<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
+100-200, 200+)</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
 <a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2003#query/open/G_2003" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2003#query/open/G_2003</a>
-</div></div></div>
-<figure><img alt="" decoding="async" height="924" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image2.webp" style="max-width:min(100%, 447px)" width="899"/></figure>
-<p>On va extraire les données dont on a besoin depuis ce tableau, mais
-la procédure n’est pas hyper intuitive.</p>
-<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
+</div></div></div><figure><img alt="" decoding="async" height="924" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image2.webp" style="max-width:min(100%, 447px)" width="899"/></figure><div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Essayez d’abord de faire l’analyse par vous-même à partir des données ci-dessus. Si vous bloquez, ouvrez le pas à pas détaillé.</p></div><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><p>On va extraire les données dont on a besoin depuis ce tableau, mais
+la procédure n’est pas hyper intuitive.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
 Décocher l’exécution automatique <img alt="" class="icone" decoding="async" height="74" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image3.webp" width="90"/>
 sinon il va lancer une requête à la base de données dès que vous allez
 changer un paramètre.
@@ -42,40 +56,30 @@ dans la partie de gauche, ce qui aura pour effet de rajouter la variable
 <span class="ui">Commune</span> dans la partie
 <span class="ui">Géographie</span> de votre
 requête.
-</div></div></div>
-<figure><img alt="" decoding="async" height="295" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image4.webp" style="max-width:min(100%, 205px)" width="416"/></figure>
-<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
+</div></div></div><figure><img alt="" decoding="async" height="295" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image4.webp" style="max-width:min(100%, 205px)" width="416"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
 Cliquer sur le mot <span class="ui">Commune</span> qui est apparu pour
 pouvoir choisir vos communes. Ceci va ouvrir une fenêtre pour choisir
 vos communes.
-</div></div></div>
-<figure><img alt="" decoding="async" height="711" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image5.webp" style="max-width:min(100%, 693px)" width="1388"/></figure>
-<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
+</div></div></div><figure><img alt="" decoding="async" height="711" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image5.webp" style="max-width:min(100%, 693px)" width="1388"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
 Saisir <span class="ui">Gap</span> dans la
 barre de recherche. Et là vous allez voir que la commune n’apparaît pas…
 En fait il n’affiche pas toutes les communes de France pour le moment
 dans la liste, il faut lui demander d’aller chercher spécifiquement
 notre commune en cliquant sur <span class="ui">Pré-filtrer sur le
 serveur</span>.
-</div></div></div>
-<p>Vous pourriez donc cocher ensuite <span class="ui">Gap</span>, cliquer sur la
+</div></div></div><p>Vous pourriez donc cocher ensuite <span class="ui">Gap</span>, cliquer sur la
 flèche<img alt="" class="icone" decoding="async" height="50" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image6.webp" width="56"/> pour que ça passe dans
 l’autre colonne, qui contiendra la liste des communes d’intérêt. Soit
 vous le faites une à une comme moi la première fois, soit vous prenez le
-raccourci comme moi la deuxième fois.</p>
-<ul class="liste-colonnes"><li>Ancelle</li><li>Aspres-lès-Corps</li><li>Aubessagne</li><li>Buissard</li><li>Chabottes</li><li>Champoléon</li><li>Chorges</li><li>Forest-Saint-Julien</li><li>Gap</li><li>La Bâtie-Neuve</li><li>La Chapelle-en-Valgaudémar</li><li>La Fare-en-Champsaur</li><li>La Motte-en-Champsaur</li><li>La Rochette</li><li>Laye</li><li>Le Glaizil</li><li>Le Noyer</li><li>Orcières</li><li>Poligny</li><li>Rabou</li><li>Saint-Bonnet-en-Champsaur</li><li>Saint-Firmin</li><li>Saint-Jacques-en-Valgodemard</li><li>Saint-Jean-Saint-Nicolas</li><li>Saint-Julien-en-Champsaur</li><li>Saint-Laurent-du-Cros</li><li>Saint-Léger-les-Mélèzes</li><li>Saint-Maurice-en-Valgodemard</li><li>Saint-Michel-de-Chaillol</li><li>Villar-Loubière</li></ul>
-<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">
+raccourci comme moi la deuxième fois.</p><ul class="liste-colonnes"><li>Ancelle</li><li>Aspres-lès-Corps</li><li>Aubessagne</li><li>Buissard</li><li>Chabottes</li><li>Champoléon</li><li>Chorges</li><li>Forest-Saint-Julien</li><li>Gap</li><li>La Bâtie-Neuve</li><li>La Chapelle-en-Valgaudémar</li><li>La Fare-en-Champsaur</li><li>La Motte-en-Champsaur</li><li>La Rochette</li><li>Laye</li><li>Le Glaizil</li><li>Le Noyer</li><li>Orcières</li><li>Poligny</li><li>Rabou</li><li>Saint-Bonnet-en-Champsaur</li><li>Saint-Firmin</li><li>Saint-Jacques-en-Valgodemard</li><li>Saint-Jean-Saint-Nicolas</li><li>Saint-Julien-en-Champsaur</li><li>Saint-Laurent-du-Cros</li><li>Saint-Léger-les-Mélèzes</li><li>Saint-Maurice-en-Valgodemard</li><li>Saint-Michel-de-Chaillol</li><li>Villar-Loubière</li></ul><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">
 Fermer cette fenêtre de recherche et cliquer sur <img alt="" class="icone" decoding="async" height="54" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image7.webp" width="58"/> pour modifier directement la
 requête qui est faite à la base de données.
-</div></div></div>
-<p>Voici la requête complète à copier-coller. La requête contient aussi
+</div></div></div><p>Voici la requête complète à copier-coller. La requête contient aussi
 les anciennes communes qui ont fusionné depuis (Bénévent-et-Charbillac
 et Les Infournas, aujourd’hui dans Saint-Bonnet-en-Champsaur ; Les
 Costes et Saint-Eusèbe-en-Champsaur, aujourd’hui dans Aubessagne) :
 additionnez leurs valeurs à celles de leur commune nouvelle avant la
-jointure.</p>
-<h4 id="nombre-dexploitations-selon-la-classe-de-sau">Nombre d’exploitations selon la classe de SAU</h4>
-<pre><code>WITH
+jointure.</p><h4 id="nombre-dexploitations-selon-la-classe-de-sau">Nombre d’exploitations selon la classe de SAU</h4><pre><code>WITH
 SET [~COLUMNS_Indicateur] AS
     {[Indicateur].[Indicateur].[001]}
 
@@ -101,26 +105,21 @@ CrossJoin(
 FROM [g_2003]
 
 WHERE
-([Champ des exploitations].[Champ des exploitations].[001])</code></pre>
-<p><img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image8.webp" width="140"/>
+([Champ des exploitations].[Champ des exploitations].[001])</code></pre><p><img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image8.webp" width="140"/>
 En cliquant sur ces boutons vous pouvez exporter le tableau de
-données.</p>
-<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">8</span><div class="etape-texte">
+données.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">8</span><div class="etape-texte">
 Ouvrir ce fichier de données avec Excel ou LibreOffice.
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">9</span><div class="etape-texte">
 Remplacer les <span class="ui">S</span> qui
 sont liés au secret statistique quand il y a trop peu d’exploitants par
 la valeur <span class="ui">1</span>
-</div></div></div>
-<p>Après avoir observé ces données, vous pouvez déjà essayer de calculer
+</div></div></div><p>Après avoir observé ces données, vous pouvez déjà essayer de calculer
 le nombre total d’exploitations par tranche de SAU pour toute la zone
-d’étude <span class="ui">=SOMME()</span></p>
-<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
+d’étude <span class="ui">=SOMME()</span></p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
 Faire les graphes d’évolution directement dans votre feuille de
 calcul Excel ou LibreOffice. Dans ce cas-là, un graphique vaut mieux
 qu’une carte.
-</div></div></div>
-<p>Vous pouvez aussi faire ces graphiques directement dans QGIS.
+</div></div></div><p>Vous pouvez aussi faire ces graphiques directement dans QGIS.
 Préparez dans le tableur un petit tableau des totaux de la zone, avec
 une ligne par année et une colonne par indicateur (par exemple annee,
 exploitations, actifs), enregistrez-le au format CSV et ajoutez-le dans
@@ -133,8 +132,7 @@ indicateur, <span class="ui">Type de
 marker</span> : <span class="ui">Lignes</span>,
 puis <span class="ui">Créer le
 graphique</span>. Recommencez avec les autres indicateurs sans effacer
-le graphique : chaque courbe s’ajoute aux précédentes.</p>
-</section><aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si le site Agreste ne répond pas ou si l’export échoue, les données
-de la zone sont dans le fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_3_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 274 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+le graphique : chaque courbe s’ajoute aux précédentes.</p></div></details><aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si le site Agreste ne répond pas ou si l’export échoue, les données
+de la zone sont dans le fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_3_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 274 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

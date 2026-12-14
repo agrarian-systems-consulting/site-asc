@@ -16,8 +16,6 @@ commune, d’où <span class="ui">pac_beneficiaires_zoi.csv</span> et
 <a href="https://agriculture.gouv.fr/les-beneficiaires-des-aides-de-la-pac" rel="noopener" target="_blank">https://agriculture.gouv.fr/les-beneficiaires-des-aides-de-la-pac</a></p>
 <p>• Agreste, recensement agricole 2020, indicateurs communaux (2020,
 France entière, par commune) : SAU utilisée pour la carte 3. <a href="https://stats.agriculture.gouv.fr/cartostat/" rel="noopener" target="_blank">https://stats.agriculture.gouv.fr/cartostat/</a></p>
-
-
 </section><h3 id="dou-viennent-les-donnees">D’où viennent les données</h3>
 <p>Depuis 2014, l’Union européenne impose la publication de la liste des
 bénéficiaires des aides de la PAC, avec le montant reçu par chacun. La
@@ -37,33 +35,33 @@ commune de leur siège, pas à celle de leurs parcelles. Une exploitation
 dont le siège est à Gap peut avoir des terres et des estives dans
 plusieurs autres communes. Il faut garder ça en tête au moment
 d’interpréter les cartes.</p>
-<h3 id="joindre-les-montants-aux-communes">Joindre les montants aux communes</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger <span class="ui">pac_communes_zoi.csv</span> dans
-QGIS.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Le fichier contient plusieurs années : pour ne garder qu’une
-année, clic droit sur la couche CSV &gt; <span class="ui">Filtrer…</span> et saisir <span class="ui">"annee" = 2024</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Faire une jointure entre la couche Zone d’étude (champ
+<div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Essayez d’abord de faire l’analyse par vous-même à partir des données ci-dessus. Si vous bloquez, ouvrez le pas à pas détaillé.</p></div><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><h3 id="joindre-les-montants-aux-communes">Joindre les montants aux communes</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger <span class="ui">pac_communes_zoi.csv</span> dans
+QGIS.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Le fichier contient plusieurs années : pour ne garder qu’une
+année, clic droit sur la couche CSV &gt; <span class="ui">Filtrer…</span> et saisir <span class="ui">"annee" = 2024</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Faire une jointure entre la couche Zone d’étude (champ
 INSEE_COM) et le CSV
 (champ <span class="ui">code_insee</span>),
-comme dans l’analyse 6.</div></div>
-<h3 id="cartographier-les-aides">Cartographier les aides</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Carte 1, le montant total des aides par commune : cercles
+comme dans l’analyse 6.</div></div><h3 id="cartographier-les-aides">Cartographier les aides</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Carte 1, le montant total des aides par commune : cercles
 proportionnels sur <span class="ui">total_eur</span> (<span class="ui">Remplissage par centroïde</span>,
 puis <span class="ui">Assistant</span> de
-taille).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Carte 2, le montant médian par bénéficiaire : symbologie <span class="ui">Graduée</span> sur <span class="ui">mediane_eur</span>, en mode <span class="ui">Jolies ruptures</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Carte 3, les aides rapportées à la surface : joindre la SAU du RA
+taille).</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Carte 2, le montant médian par bénéficiaire : symbologie <span class="ui">Graduée</span> sur <span class="ui">mediane_eur</span>, en mode <span class="ui">Jolies ruptures</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Carte 3, les aides rapportées à la surface : joindre la SAU du RA
 2020 et calculer <span class="ui">total_eur /
-SAU</span> dans la calculatrice de champs.</div></div>
-<h3 id="explorer-les-plus-gros-beneficiaires">Explorer les plus gros bénéficiaires</h3>
-<p>Ouvrir <span class="ui">pac_beneficiaires_zoi.csv</span>
+SAU</span> dans la calculatrice de champs.</div></div><h3 id="explorer-les-plus-gros-beneficiaires">Explorer les plus gros bénéficiaires</h3><p>Ouvrir <span class="ui">pac_beneficiaires_zoi.csv</span>
 dans un tableur et trier par montant décroissant. Vous trouverez des
 exploitations individuelles, mais aussi des GAEC, des groupements
 pastoraux, des collectivités ou des coopératives. Le champ <span class="ui">type</span> permet de séparer les
-exploitations des autres bénéficiaires.</p>
-<p>Avec un tableau croisé dynamique (ou le plugin <span class="ui">GroupStats</span> vu à l’analyse 5),
+exploitations des autres bénéficiaires.</p><p>Avec un tableau croisé dynamique (ou le plugin <span class="ui">GroupStats</span> vu à l’analyse 5),
 calculez la part des 10 % de bénéficiaires qui reçoivent le plus d’aides
-dans le montant total.</p>
+dans le montant total.</p></div></details>
+
+
+
+
+
+
+
+
+
+
 <h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
 <p>Les aides sont-elles plus élevées dans les communes d’élevage ovin
 (aides couplées, ICHN, MAEC pastorales) ou dans les communes de cultures
@@ -71,6 +69,6 @@ du bassin de Gap ? Comment expliquer les écarts entre le montant total
 et le montant médian ? Qu’est-ce que la concentration des aides vous dit
 sur la structure des exploitations ?</p>
 <aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_7_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 296 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_7_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 296 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

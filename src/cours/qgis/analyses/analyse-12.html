@@ -20,14 +20,12 @@ déjà utilisé à l’analyse 7. <a href="https://agriculture.gouv.fr/les-benef
 2026, France entière) : extrait <span class="ui">abattoirs_decoupe_agrees_04_05_26_84.csv</span>.
 <a href="https://fichiers-publics.agriculture.gouv.fr/dgal/ListesOfficielles/SSA1_VIAN_ONG_DOM.pdf" rel="noopener" target="_blank">https://fichiers-publics.agriculture.gouv.fr/dgal/ListesOfficielles/SSA1_VIAN_ONG_DOM.pdf</a></p>
 
-
-<p>Qui produit quoi, où, et avec quels outils autour ? Les abattoirs,
+</section><p>Qui produit quoi, où, et avec quels outils autour ? Les abattoirs,
 les coopératives, les entreprises de travaux agricoles ou les négociants
 structurent un territoire agricole autant que les exploitations
 elles-mêmes. Dans cette analyse, nous allons cartographier tous ces
 établissements à partir de la base SIRENE de l’INSEE, puis les
-rapprocher des aides de la PAC.</p>
-</section><h3 id="les-donnees">Les données</h3>
+rapprocher des aides de la PAC.</p><h3 id="les-donnees">Les données</h3>
 <p>• <strong>SIRENE</strong> : le répertoire de toutes les entreprises
 et de leurs établissements, tenu par l’INSEE. Chaque établissement a un
 numéro SIRET, une activité (code NAF), une forme juridique et, pour la
@@ -46,121 +44,121 @@ codes NAF en grandes filières : production végétale, élevage, services à
 l’agriculture, machines agricoles, transformation, commerce de gros,
 coopératives… Une colonne <span class="ui">forme</span> donne la forme
 juridique des sociétés (GAEC, EARL, SCEA, CUMA, coopérative).</p>
-<h3 id="charger-les-etablissements-sirene-comme-une-couche-de-points">Charger les établissements SIRENE comme une couche de points</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
-une couche &gt; Ajouter une couche de texte délimité</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte"><span class="ui">Nom de fichier</span> :
+<div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Essayez d’abord de faire l’analyse par vous-même à partir des données ci-dessus. Si vous bloquez, ouvrez le pas à pas détaillé.</p></div><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><h3 id="charger-les-etablissements-sirene-comme-une-couche-de-points">Charger les établissements SIRENE comme une couche de points</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
+une couche &gt; Ajouter une couche de texte délimité</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte"><span class="ui">Nom de fichier</span> :
 <span class="ui">sirene_agri_zoi_2026.csv</span>.
 <span class="ui">Format de fichier</span> :
 <span class="ui">Délimiteur
-personnalisé</span>, cocher <span class="ui">Point-virgule</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans <span class="ui">Définition de la
+personnalisé</span>, cocher <span class="ui">Point-virgule</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans <span class="ui">Définition de la
 géométrie</span>, choisir <span class="ui">Point</span>, <span class="ui">champ X</span> : <span class="ui">X_L93</span>, <span class="ui">champ Y</span> : <span class="ui">Y_L93</span>, et <span class="ui">SCR de la géométrie</span> : <span class="ui">EPSG:2154 - RGF93 v1 /
-Lambert-93</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Dans <span class="ui">Types de
+Lambert-93</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Dans <span class="ui">Types de
 champs</span>, vérifier que les colonnes <span class="ui">siret</span> et <span class="ui">code_insee</span> sont bien en texte
-(sinon les zéros du début disparaissent).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Cliquer sur <span class="ui">Ajouter</span>. Quelques
+(sinon les zéros du début disparaissent).</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Cliquer sur <span class="ui">Ajouter</span>. Quelques
 établissements n’ont pas de coordonnées : QGIS les ignore, c’est
-normal.</div></div>
-<h3 id="cartographier-les-etablissements-par-filiere">Cartographier les établissements par filière</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Clic droit sur la couche &gt; <span class="ui">Propriétés &gt;
-Symbologie</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Choisir <span class="ui">Catégorisé</span>, <span class="ui">valeur</span> : <span class="ui">famille</span>, puis <span class="ui">Classer</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Donnez des couleurs qui parlent : vert pour la production
+normal.</div></div><h3 id="cartographier-les-etablissements-par-filiere">Cartographier les établissements par filière</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Clic droit sur la couche &gt; <span class="ui">Propriétés &gt;
+Symbologie</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Choisir <span class="ui">Catégorisé</span>, <span class="ui">valeur</span> : <span class="ui">famille</span>, puis <span class="ui">Classer</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Donnez des couleurs qui parlent : vert pour la production
 végétale, marron pour l’élevage, et des symboles plus gros et bien
 visibles pour les établissements moins nombreux (transformation,
-coopératives, commerce de gros).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Avec environ 1 000 points, la carte des exploitations est vite
+coopératives, commerce de gros).</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Avec environ 1 000 points, la carte des exploitations est vite
 illisible. Décochez les familles <span class="ui">Production végétale</span> et <span class="ui">Élevage</span> pour ne garder que
-l’amont et l’aval de l’agriculture : qu’est-ce qui apparaît ?</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Pour une carte à part, filtrez la couche sur les abattoirs et
-ateliers de découpe : clic droit &gt; <span class="ui">Filtrer…</span> et saisir <span class="ui">"naf" = '10.11Z'</span>.</div></div>
-<h3 id="trier-les-abattoirs-avec-la-liste-officielle">Trier les abattoirs avec la liste officielle</h3>
-<p>Le code NAF 10.11Z (transformation et conservation de la viande de
+l’amont et l’aval de l’agriculture : qu’est-ce qui apparaît ?</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Pour une carte à part, filtrez la couche sur les abattoirs et
+ateliers de découpe : clic droit &gt; <span class="ui">Filtrer…</span> et saisir <span class="ui">"naf" = '10.11Z'</span>.</div></div><h3 id="trier-les-abattoirs-avec-la-liste-officielle">Trier les abattoirs avec la liste officielle</h3><p>Le code NAF 10.11Z (transformation et conservation de la viande de
 boucherie) regroupe des choses très différentes : de vrais abattoirs,
 mais aussi des ateliers de découpe, des boucheries ou des sociétés de
 gestion. Pour savoir lesquels sont vraiment des abattoirs, on va
-utiliser la liste officielle des établissements agréés.</p>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger <span class="ui">abattoirs_decoupe_agrees_04_05_26_84.csv</span>
-dans QGIS (comme une table sans géométrie), en mettant la colonne <span class="ui">siret</span> au format texte.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Clic droit sur la couche SIRENE &gt; <span class="ui">Propriétés &gt; Jointures</span>,
-puis cliquer sur le <span class="ui">+</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte"><span class="ui">Couche à joindre</span>
-: la liste des établissements agréés. <span class="ui">Champ de jointure</span> : <span class="ui">siret</span>. <span class="ui">Champ cible</span> : <span class="ui">siret</span>. Cliquer sur <span class="ui">OK</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Dans la table attributaire, les établissements agréés ont
+utiliser la liste officielle des établissements agréés.</p><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger <span class="ui">abattoirs_decoupe_agrees_04_05_26_84.csv</span>
+dans QGIS (comme une table sans géométrie), en mettant la colonne <span class="ui">siret</span> au format texte.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Clic droit sur la couche SIRENE &gt; <span class="ui">Propriétés &gt; Jointures</span>,
+puis cliquer sur le <span class="ui">+</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte"><span class="ui">Couche à joindre</span>
+: la liste des établissements agréés. <span class="ui">Champ de jointure</span> : <span class="ui">siret</span>. <span class="ui">Champ cible</span> : <span class="ui">siret</span>. Cliquer sur <span class="ui">OK</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Dans la table attributaire, les établissements agréés ont
 maintenant une valeur dans les colonnes de la liste officielle. La
 colonne <span class="ui">categorie</span> vaut
-SH pour un abattoir et CP pour un atelier de découpe.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Faire une carte des abattoirs (<span class="ui">categorie = 'SH'</span>) de la zone
+SH pour un abattoir et CP pour un atelier de découpe.</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Faire une carte des abattoirs (<span class="ui">categorie = 'SH'</span>) de la zone
 et des départements voisins. Combien de kilomètres un éleveur de la zone
 doit-il faire pour emmener ses bêtes à l’abattoir ? Utilisez l’outil de
-mesure de QGIS.</div></div>
-<h3 id="calculer-la-densite-detablissements-par-commune">Calculer la densité d’établissements par commune</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la boîte à outils de traitements, rechercher <span class="ui">Compter les points dans les
-polygones</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte"><span class="ui">Polygones</span> : Zone
+mesure de QGIS.</div></div><h3 id="calculer-la-densite-detablissements-par-commune">Calculer la densité d’établissements par commune</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la boîte à outils de traitements, rechercher <span class="ui">Compter les points dans les
+polygones</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte"><span class="ui">Polygones</span> : Zone
 d’étude (vos communes). <span class="ui">Points</span> : la couche SIRENE.
 <span class="ui">Nom du champ de
-dénombrement</span> : <span class="ui">nb_etab</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte"><span class="ui">Exécuter</span>. Pour ne
+dénombrement</span> : <span class="ui">nb_etab</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte"><span class="ui">Exécuter</span>. Pour ne
 compter que les exploitations, filtrez d’abord la couche SIRENE sur la
 production végétale et l’élevage, puis recommencez avec le nom de champ
-<span class="ui">nb_expl</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Faire une carte en symboles proportionnels au centre des communes
+<span class="ui">nb_expl</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Faire une carte en symboles proportionnels au centre des communes
 (comme à l’analyse 1), ou une carte de densité en rapportant <span class="ui">nb_expl</span> à la surface de la
-commune ou à sa SAU.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Comparez avec le nombre d’exploitations du recensement agricole
+commune ou à sa SAU.</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Comparez avec le nombre d’exploitations du recensement agricole
 2020 (analyse 1) : retrouvez-vous les mêmes chiffres ? Pourquoi pas tout
 à fait ? Pensez aux exploitations qui ont plusieurs établissements, aux
 sociétés qui ne sont plus actives, aux retraités qui gardent quelques
-parcelles…</div></div>
-<h3 id="rapprocher-la-pac-et-sirene">Rapprocher la PAC et SIRENE</h3>
-<p>La liste des bénéficiaires de la PAC donne un nom, une commune et un
+parcelles…</div></div><h3 id="rapprocher-la-pac-et-sirene">Rapprocher la PAC et SIRENE</h3><p>La liste des bénéficiaires de la PAC donne un nom, une commune et un
 montant, mais pas de numéro SIRET ni de coordonnées. Pour placer les
 aides sur la carte exploitation par exploitation, il faut rapprocher les
-deux fichiers par le nom et la commune.</p>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir la calculatrice de champs de la table PAC et créer un champ
+deux fichiers par le nom et la commune.</p><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir la calculatrice de champs de la table PAC et créer un champ
 texte <span class="ui">cle</span> avec
-l’expression :</div></div>
-<pre><code>"code_insee" || '_' || upper("beneficiaire")</code></pre>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire de même dans la couche SIRENE :</div></div>
-<pre><code>"code_insee" || '_' || upper("nom")</code></pre>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Joindre la table PAC à la couche SIRENE sur ce champ <span class="ui">cle</span> (<span class="ui">Propriétés &gt; Jointures</span>,
-comme plus haut).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Ouvrir la table attributaire et compter les établissements qui ont
-trouvé leur montant PAC (filtrez sur les valeurs non nulles).</div></div>
-<p>Vous allez vite voir les limites de cette méthode : un accent, un
+l’expression :</div></div><pre><code>"code_insee" || '_' || upper("beneficiaire")</code></pre><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire de même dans la couche SIRENE :</div></div><pre><code>"code_insee" || '_' || upper("nom")</code></pre><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Joindre la table PAC à la couche SIRENE sur ce champ <span class="ui">cle</span> (<span class="ui">Propriétés &gt; Jointures</span>,
+comme plus haut).</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Ouvrir la table attributaire et compter les établissements qui ont
+trouvé leur montant PAC (filtrez sur les valeurs non nulles).</div></div><p>Vous allez vite voir les limites de cette méthode : un accent, un
 tiret ou un « GAEC » écrit différemment, et le rapprochement échoue. Le
 travail a été fait plus finement pour vous (suppression des accents et
 des formes juridiques dans les noms, tolérance aux petites différences
 d’écriture) : chargez la couche <span class="ui">pac_sirene_zoi.gpkg</span> de la clé
 USB. Elle contient un point par bénéficiaire retrouvé, avec les montants
-reçus de 2022 à 2025.</p>
-<p>Gardez en tête ce que ce rapprochement ne voit pas :</p>
-<p>• les exploitants individuels qui ont demandé que leurs informations
-ne soient pas diffusées dans SIRENE ;</p>
-<p>• les bénéficiaires dont le nom est écrit trop différemment dans les
-deux bases, ou dont le siège est dans une autre commune ;</p>
-<p>• les collectifs pastoraux et les organismes publics, qui ne sont pas
-toujours classés comme agricoles dans SIRENE ;</p>
-<p>• le point SIRENE est l’adresse de l’établissement (souvent le corps
+reçus de 2022 à 2025.</p><p>Gardez en tête ce que ce rapprochement ne voit pas :</p><p>• les exploitants individuels qui ont demandé que leurs informations
+ne soient pas diffusées dans SIRENE ;</p><p>• les bénéficiaires dont le nom est écrit trop différemment dans les
+deux bases, ou dont le siège est dans une autre commune ;</p><p>• les collectifs pastoraux et les organismes publics, qui ne sont pas
+toujours classés comme agricoles dans SIRENE ;</p><p>• le point SIRENE est l’adresse de l’établissement (souvent le corps
 de ferme ou le domicile), pas l’emplacement des parcelles qui touchent
-les aides.</p>
-<h3 id="cartographier-les-aides-pac-par-exploitation">Cartographier les aides PAC par exploitation</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Symbologie de la couche pac_sirene : <span class="ui">Symbole gradué</span>, en
+les aides.</p><h3 id="cartographier-les-aides-pac-par-exploitation">Cartographier les aides PAC par exploitation</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Symbologie de la couche pac_sirene : <span class="ui">Symbole gradué</span>, en
 choisissant comme méthode <span class="ui">Taille</span> pour obtenir des
-cercles proportionnels au montant (champ <span class="ui">pac_2025</span>).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Colorez les cercles selon la famille (production végétale ou
+cercles proportionnels au montant (champ <span class="ui">pac_2025</span>).</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Colorez les cercles selon la famille (production végétale ou
 élevage) ou selon la forme juridique, pour voir qui touche les montants
-les plus importants.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Les noms des bénéficiaires sont publics, mais ce sont souvent ceux
+les plus importants.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Les noms des bénéficiaires sont publics, mais ce sont souvent ceux
 de personnes : on ne les affiche pas en étiquette sur la carte. Préférez
 les cartes et les tableaux agrégés (par commune, par forme juridique,
-par filière).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Avec <span class="ui">GroupStats</span>,
+par filière).</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Avec <span class="ui">GroupStats</span>,
 calculez la somme et la moyenne des aides par forme juridique et par
-famille.</div></div>
+famille.</div></div></div></details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
 <p>• <strong>Organisation des filières</strong> : où se trouvent les
 abattoirs, les coopératives et les négociants par rapport aux zones
@@ -181,6 +179,6 @@ qu’apporte la carte par exploitation ?</p>
 avez-vous réussi à placer sur la carte ? Qu’est-ce qui manque, et en
 quoi cela peut-il biaiser votre lecture du territoire ?</p>
 <aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_12_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 370 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_12_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 370 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

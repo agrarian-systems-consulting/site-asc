@@ -22,7 +22,12 @@ champs <span class="ui">code_cultu</span> et
 <span class="ui">code_group</span>. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
 
 
-<p>Sur le site d’Agreste, il est possible de trouver des données sur le
+
+
+
+
+
+</section><p>Sur le site d’Agreste, il est possible de trouver des données sur le
 nombre d’exploitants et le nombre d’exploitations au fil du temps depuis
 1970 par commune. Les deux requêtes ci-dessous contiennent aussi les
 anciennes communes qui ont fusionné depuis (Bénévent-et-Charbillac et
@@ -31,10 +36,7 @@ et Saint-Eusèbe-en-Champsaur, aujourd’hui dans Aubessagne) : additionnez
 leurs valeurs à celles de leur commune nouvelle avant la jointure.
 Saint-Maurice-en-Valgodemard n’existe pas dans le tableau des pratiques
 agroécologiques (G_2026) : la deuxième requête porte donc sur 29 des 30
-communes de la zone.</p>
-<p><a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2012#query/open/G_2012" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2012#query/open/G_2012</a></p>
-<h4 id="surfaces-par-categorie-de-cultures">Surfaces par catégorie de cultures</h4>
-<pre><code>WITH
+communes de la zone.</p><p><a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2012#query/open/G_2012" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2012#query/open/G_2012</a></p><h4 id="surfaces-par-categorie-de-cultures">Surfaces par catégorie de cultures</h4><pre><code>WITH
 SET [COLONNES] AS
     CrossJoin(
         [Indicateur].[Indicateur].[Indicateur].[002],
@@ -51,10 +53,7 @@ SET [GEO] AS
 SELECT
     [COLONNES] ON COLUMNS,
     [GEO] ON ROWS
-FROM [g_2012]</code></pre>
-<h4 id="pratiques-agroecologiques">Pratiques agroécologiques</h4>
-<p><a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2026#query/open/G_2026" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2026#query/open/G_2026</a></p>
-<pre><code>WITH
+FROM [g_2012]</code></pre><h4 id="pratiques-agroecologiques">Pratiques agroécologiques</h4><p><a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2026#query/open/G_2026" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2026#query/open/G_2026</a></p><pre><code>WITH
 SET [COLONNES] AS
     {[Indicateur].[Indicateur].[Indicateur].[002]}
   * {[Méthode de culture].[Méthode de culture].[Méthode de culture].Members}
@@ -68,8 +67,7 @@ SELECT
 FROM [g_2026]
 WHERE (
     [Champ des exploitations].[Champ des exploitations].[001]
-)</code></pre>
-</section><h2 id="donnees-rpg">Données RPG</h2>
+)</code></pre><h2 id="donnees-rpg">Données RPG</h2>
 <p>Le Registre parcellaire graphique (RPG) contient toutes les parcelles
 déclarées à la PAC, avec leur culture principale. C’est la donnée la
 plus précise pour voir où sont les céréales, les prairies temporaires et
@@ -77,28 +75,28 @@ permanentes ou les estives. Elle se télécharge par région sur :
 https://geoservices.ign.fr/rpg</p>
 <div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Télécharger le RPG de la région Provence-Alpes-Côte d’Azur (93).
 Choisir le format <span class="ui">GeoPackage</span> en Lambert 93.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Charger la couche RPG_Parcelles et la découper avec la Zone
+<div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Essayez d’abord de faire l’analyse par vous-même à partir des données ci-dessus. Si vous bloquez, ouvrez le pas à pas détaillé.</p></div><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Charger la couche RPG_Parcelles et la découper avec la Zone
 d’étude (<span class="ui">Vecteur &gt; Outils
 de géotraitement &gt; Couper</span>). Le fichier régional est lourd :
-patientez.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Le champ code_cultu donne la culture en code (par
+patientez.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Le champ code_cultu donne la culture en code (par
 exemple BTH pour le blé tendre, PPH pour les prairies permanentes). Le
 champ code_group regroupe ces cultures en une
 trentaine de grandes familles : c’est lui qu’il faut utiliser en
-premier.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Symbologie <span class="ui">Catégorisée
+premier.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Symbologie <span class="ui">Catégorisée
 sur code_group.</span> Pour avoir les noms en clair, joindre la table
 des groupes de cultures fournie avec le RPG (fichier de
-documentation).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Calculer la surface de chaque parcelle avec <span class="ui">$area / 10000</span>, puis utiliser
+documentation).</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Calculer la surface de chaque parcelle avec <span class="ui">$area / 10000</span>, puis utiliser
 <span class="ui">GroupStats</span> pour obtenir
-la surface de chaque groupe de cultures par commune.</div></div>
+la surface de chaque groupe de cultures par commune.</div></div></div></details>
+
+
+
 <p>À vous d’interpréter : où se trouvent les prairies et les cultures
 irriguées par rapport au Drac, à la Séveraisse et aux canaux (voir le
 dossier Irrigation) ? Quelle place occupent les prairies et les surfaces
 pastorales ? Comparez avec les chiffres du RA 2010 et 2020 obtenus plus
 haut.</p>
 <aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_9_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 7 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_9_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 7 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>
