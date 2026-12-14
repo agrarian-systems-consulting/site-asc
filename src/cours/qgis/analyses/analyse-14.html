@@ -1,0 +1,147 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>Plusieurs maladies animales transmises par des insectes (FCO, MHE,
+DNC) touchent les élevages depuis 2023. Faute de fichier ouvert des
+foyers par commune, vous allez reconstituer une carte à partir de
+documents officiels, puis la croiser avec le cheptel.</p>
+
+
+<p>• La zone d’étude a-t-elle été touchée par ces maladies, et à quelle
+période ?</p>
+
+
+<p>• Combien d’animaux se trouvent dans les communes en zone réglementée
+?</p>
+
+
+<p>• Peut-on se fier à un tableau extrait d’un PDF par une IA ?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• Ministère de l’Agriculture, situation de la fièvre catarrhale ovine
+(FCO) en France (mise à jour régulière, France entière) : foyers par
+département. <a href="https://agriculture.gouv.fr/la-situation-de-la-fievre-catarrhale-ovine-fco-en-france" rel="noopener" target="_blank">https://agriculture.gouv.fr/la-situation-de-la-fievre-catarrhale-ovine-fco-en-france</a></p>
+
+
+<p>• Ministère de l’Agriculture, liste des communes en zone réglementée
+MHE (octobre 2026-mai 2027, France entière), tableau Excel. <a href="https://agriculture.gouv.fr/mhe-la-maladie-hemorragique-epizootique" rel="noopener" target="_blank">https://agriculture.gouv.fr/mhe-la-maladie-hemorragique-epizootique</a></p>
+
+
+<p>• DRAAF Provence-Alpes-Côte d’Azur, bulletin « maladies vectorielles
+» FCO, MHE, DNC (situation au 2 juillet 2026, région PACA), en PDF. <a href="https://draaf.paca.agriculture.gouv.fr/maladies-vectorielles-dnc-fco-mhe-a4260.html" rel="noopener" target="_blank">https://draaf.paca.agriculture.gouv.fr/maladies-vectorielles-dnc-fco-mhe-a4260.html</a></p>
+
+
+<p>• DRAAF Auvergne-Rhône-Alpes, communes en zone vaccinale DNC
+(situation au 30 novembre 2025, dont la Drôme). <a href="https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/dermatose-nodulaire-contagieuse-bovine-a6240.html" rel="noopener" target="_blank">https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/dermatose-nodulaire-contagieuse-bovine-a6240.html</a></p>
+
+
+<p>• Agreste, recensement agricole 2020 par commune (France entière) :
+brebis, vaches laitières et allaitantes (analyse 4). <a href="https://stats.agriculture.gouv.fr/cartostat/" rel="noopener" target="_blank">https://stats.agriculture.gouv.fr/cartostat/</a></p>
+
+
+<p>Si un téléchargement échoue, les données de la zone sont dans le
+dossier Données de secours de cette analyse (voir son LISEZMOI).</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<p>Depuis 2023, plusieurs maladies animales transmises par des insectes
+ont frappé les élevages français : la fièvre catarrhale ovine (FCO,
+sérotypes 3 et 8), la maladie hémorragique épizootique (MHE) des bovins,
+et en 2025 la dermatose nodulaire contagieuse (DNC) des bovins. Pour un
+territoire d’élevage ovin comme le Champsaur et le Valgaudemar, ce n’est
+pas un sujet lointain : mortalité, baisse de fertilité, vaccinations,
+restrictions de mouvements des animaux et donc de commercialisation.</p>
+<p>La difficulté de cette analyse est la donnée : il n’existe pas de
+fichier ouvert des foyers par commune. L’information est dispersée dans
+des pages web, des tableaux et des bulletins en PDF. Vous allez donc
+apprendre à reconstituer une couche géographique à partir de documents
+officiels.</p>
+<h3 id="les-donnees">Les données</h3>
+<p>• <strong>La situation de la FCO en France</strong>, sur le site du
+ministère de l’Agriculture :
+https://agriculture.gouv.fr/la-situation-de-la-fievre-catarrhale-ovine-fco-en-france
+(nombre de foyers par département).</p>
+<p>• <strong>La MHE</strong> :
+https://agriculture.gouv.fr/mhe-la-maladie-hemorragique-epizootique . Le
+ministère publie la liste des communes en zone réglementée sous forme de
+tableau Excel.</p>
+<p>• <strong>Le bulletin « maladies vectorielles » de la DRAAF
+PACA</strong> (FCO, MHE, DNC) :
+https://draaf.paca.agriculture.gouv.fr/maladies-vectorielles-dnc-fco-mhe-a4260.html</p>
+<p>• <strong>La DNC</strong> : la liste des communes en zone vaccinale
+publiée par la DRAAF Auvergne-Rhône-Alpes (pour la Drôme).</p>
+<p>• Le cheptel par commune du recensement agricole 2020 (analyse 4),
+pour savoir combien d’animaux sont concernés.</p>
+<p>Les documents téléchargés le 9 décembre 2026 sont sur la clé USB,
+dans le dossier Santé animale. Les situations évoluent vite : vérifiez
+toujours la date du document que vous utilisez.</p>
+<h3 id="cartographier-une-zone-reglementee-a-partir-dun-tableau-officiel-la-mhe">Cartographier une zone réglementée à partir d’un tableau officiel : la MHE</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir le tableau Excel des communes en zone réglementée MHE.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">La colonne <span class="ui">insee</span>
+contient le code INSEE de la commune, mais Excel a supprimé le zéro du
+début (5061 au lieu de 05061). Filtrer sur le département de la zone
+(05, et 38 si vous voulez les communes voisines du Valgaudemar), puis
+créer une colonne de code sur 5 caractères, par exemple avec la formule
+<span class="ui">=TEXTE(A2;"00000")</span>, et
+enregistrer en CSV.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans QGIS, joindre ce CSV à la couche Zone d’étude (<span class="ui">Propriétés &gt; Jointures</span>),
+et colorier les communes en zone réglementée.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Chargez aussi la couche des départements : la zone réglementée
+concerne-t-elle notre zone d’étude, ou s’arrête-t-elle à côté ?</div></div>
+<h3 id="extraire-des-donnees-dun-pdf-avec-lia">Extraire des données d’un PDF avec l’IA</h3>
+<p>Le bulletin de la DRAAF PACA donne des chiffres et des listes, mais
+dans un PDF. Recopier à la main est long et source d’erreurs. Les outils
+d’IA conversationnelle (Claude, ChatGPT, Le Chat de Mistral…) savent
+lire un PDF et en extraire un tableau. Mais ils peuvent aussi se tromper
+ou inventer : il faut vérifier.</p>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir le bulletin de la DRAAF PACA et repérer les informations
+utiles : nombre de foyers par maladie et par département, communes en
+zone réglementée, dates.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Donner le PDF à un outil d’IA, avec une consigne précise, par
+exemple : « Extrais de ce document, sous forme de tableau CSV avec un
+point-virgule comme séparateur, le nombre de foyers de FCO et de MHE par
+département de la région PACA, avec la date de la situation. N’invente
+aucune valeur : si une information n’est pas dans le document, laisse la
+case vide. »</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Copier le tableau obtenu dans un fichier texte, l’enregistrer en
+.csv et l’ouvrir dans Excel ou LibreOffice.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Vérifiez au moins cinq valeurs au hasard en les retrouvant dans le
+PDF. Notez les erreurs éventuelles : c’est une partie importante de
+l’exercice.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Joindre le tableau à la couche des départements (sur le code du
+département) et faire une carte du nombre de foyers par département en
+symboles proportionnels.</div></div>
+<p>Ne donnez jamais à un outil d’IA des documents confidentiels ou des
+données personnelles (par exemple des données d’élevages nominatives) :
+ce que vous envoyez sort de votre ordinateur.</p>
+<h3 id="croiser-avec-le-cheptel">Croiser avec le cheptel</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger les données du recensement agricole 2020 par commune
+(analyse 4) : nombre de brebis, de vaches allaitantes et laitières.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Pour les communes en zone réglementée, calculer le nombre total de
+brebis et de bovins concernés : sélectionner les communes de la zone
+réglementée (sélection par expression sur la colonne jointe), puis
+regarder la somme dans la table attributaire (clic sur la colonne &gt;
+<span class="ui">Statistiques</span>, ou le
+panneau <span class="ui">Statistiques</span>).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Faire une carte qui superpose la zone réglementée (contour ou
+hachures) et les effectifs d’animaux par commune (symboles
+proportionnels).</div></div>
+<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
+<p>• Notre zone d’étude a-t-elle été touchée par ces maladies ? Par
+lesquelles, et à quelle période ?</p>
+<p>• Pourquoi des maladies transmises par des insectes (culicoïdes,
+moucherons, taons…) progressent-elles vers le nord et en altitude ?
+Faites le lien avec l’analyse 11 sur le changement climatique.</p>
+<p>• Qu’est-ce qu’une zone réglementée change concrètement pour un
+éleveur ovin : vente d’agneaux, transhumance, foires, export,
+vaccination ?</p>
+<p>• Qu’avez-vous appris sur la fiabilité de l’extraction de données par
+l’IA ? Dans quels cas l’utiliseriez-vous, et avec quelles précautions
+?</p>
+<p>• Qu’en disent les éleveurs et les vétérinaires rencontrés sur le
+terrain ?</p>

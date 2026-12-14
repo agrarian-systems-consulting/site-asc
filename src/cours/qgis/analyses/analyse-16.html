@@ -1,0 +1,148 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>La zone d’étude est exposée aux incendies de forêt, et l’agriculture
+y joue un double rôle : coupure dans le paysage, mais parfois origine de
+départs de feu. Vous allez cartographier l’historique des incendies
+depuis 1973 et le relier à l’occupation du sol.</p>
+
+
+<p>• Les incendies ont-ils augmenté ou diminué dans la zone depuis les
+années 1970 ?</p>
+
+
+<p>• Quelles communes sont les plus touchées, et quels paysages les
+couvrent ?</p>
+
+
+<p>• Quel lien peut-on faire entre déprise agricole, embroussaillement
+et risque d’incendie ?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• Ministère de l’Agriculture, BDIFF, base de données sur les
+incendies de forêts (1973-2025 dans nos départements, France entière) :
+un feu par ligne, avec commune, surfaces et cause. <a href="https://bdiff.agriculture.gouv.fr/incendies" rel="noopener" target="_blank">https://bdiff.agriculture.gouv.fr/incendies</a></p>
+
+
+<p>• Copernicus et ministère de la Transition écologique (SDES), Corine
+Land Cover 2018 (France entière). <a href="https://www.statistiques.developpement-durable.gouv.fr/corine-land-cover-0" rel="noopener" target="_blank">https://www.statistiques.developpement-durable.gouv.fr/corine-land-cover-0</a></p>
+
+
+<p>• IGN, BD Forêt v2 (par département, analyse 10). <a href="https://geoservices.ign.fr/bdforet" rel="noopener" target="_blank">https://geoservices.ign.fr/bdforet</a></p>
+
+
+<p>• IGN, Registre parcellaire graphique (RPG, analyse 9 ; par région).
+<a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
+
+
+<p>Si un téléchargement échoue, les données de la zone sont dans le
+dossier Données de secours de cette analyse (voir son LISEZMOI).</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<p>Landes, pelouses sèches, boisements de pins sur les versants bas,
+coteaux embroussaillés : la zone d’étude est exposée aux incendies de
+forêt, et ce risque augmente avec les étés plus chauds et plus secs.
+L’agriculture y joue un double rôle : les parcelles cultivées et
+pâturées font coupure dans le paysage, mais certaines pratiques
+(écobuage, travaux agricoles l’été) peuvent aussi être à l’origine de
+départs de feu. Dans cette analyse, nous allons cartographier
+l’historique des incendies et le relier à l’occupation du sol.</p>
+<h3 id="les-donnees">Les données</h3>
+<p>• <strong>La BDIFF</strong>, base de données sur les incendies de
+forêts en France, tenue par le ministère de l’Agriculture :
+https://bdiff.agriculture.gouv.fr . Pour chaque feu : la date, la
+commune, la surface brûlée par type de végétation et, quand elle est
+connue, la cause. Dans nos départements, les données remontent à 1973
+(elles intègrent l’ancienne base Prométhée de la zone
+méditerranéenne).</p>
+<p>• L’occupation du sol : Corine Land Cover, la BD Forêt (analyse 10)
+et le RPG (analyse 9).</p>
+<p>L’export pour les Hautes-Alpes et les départements voisins est sur la
+clé USB : <span class="ui">bdiff_incendies_04_05_26_84_1973-2025.csv</span>,
+et celui des seules communes de la zone : <span class="ui">bdiff_incendies_zoi_1973-2025.csv</span>.</p>
+<h3 id="telecharger-les-donnees-de-la-bdiff">Télécharger les données de la BDIFF</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Aller sur https://bdiff.agriculture.gouv.fr/incendies</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Choisir la période (par exemple du 01/01/1973 au 31/12/2025) et le
+département (05), puis lancer la recherche.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Cliquer sur le bouton d’export CSV. Le fichier téléchargé est une
+archive .zip : décompressez-la.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Ouvrir le CSV dans Excel ou LibreOffice : séparateur
+point-virgule. Les trois premières lignes rappellent vos critères de
+recherche : supprimez-les pour que la ligne des titres de colonnes soit
+la première. Mettez la colonne <span class="ui">Code INSEE</span> au format texte.
+Les surfaces sont en m² (<span class="ui">Surface parcourue</span>, <span class="ui">Surface forêt</span>, <span class="ui">Surfaces agricoles</span>…).</div></div>
+<h3 id="preparer-le-tableau-par-commune">Préparer le tableau par commune</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger le CSV dans QGIS par <span class="ui">Couche &gt; Ajouter une couche &gt;
+Ajouter une couche de texte délimité</span> : <span class="ui">délimiteurs personnalisés</span>
+<span class="ui">Point-virgule</span>, et <span class="ui">Pas de géométrie</span> dans <span class="ui">Définition de la géométrie</span>.
+Dans <span class="ui">Échantillon de
+données</span>, au-dessus de la colonne <span class="ui">Code INSEE</span>, choisissez le
+type <span class="ui">Texte (chaîne de
+caractères)</span> : sinon QGIS lit 05009 comme le nombre 5009 et la
+jointure avec la <span class="ui">Zone
+d’étude</span> ne trouvera aucune commune.</div></div>
+<figure><img alt="" decoding="async" height="1286" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-16/image12.webp" style="max-width:min(100%, 563px)" width="1460"/></figure>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Créer un champ <span class="ui">surf_ha</span> avec la calculatrice
+de champs : <span class="ui">"Surface parcourue
+(m2)" / 10000</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Lancer <span class="ui">Statistics by
+categories</span> (<span class="ui">Statistiques par catégories</span>)
+: champ à calculer <span class="ui">surf_ha</span>, catégorie le code
+INSEE. Vous obtenez le nombre de feux (<span class="ui">count</span>) et la surface brûlée
+totale (<span class="ui">sum</span>) par
+commune.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Joindre ce tableau à la <span class="ui">Zone d’étude</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Recommencer en filtrant d’abord sur une période récente (par
+exemple depuis 2010) pour comparer avec les décennies précédentes.</div></div>
+<h3 id="cartographier-les-incendies">Cartographier les incendies</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Carte du nombre de feux par commune (symbologie graduée).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Carte de la surface brûlée totale en symboles proportionnels au
+centre des communes.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Rapportez la surface brûlée à la surface de forêt et de landes de
+chaque commune (analyse 10) pour obtenir un taux.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Si la colonne <span class="ui">Nature</span> (la cause présumée)
+est renseignée, faites un tableau des causes (<span class="ui">Statistiques par catégories</span>
+sur la cause) : quelle part est liée à des activités agricoles ou
+forestières ?</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Relancer <span class="ui">Statistiques
+par catégories</span> sur la table des incendies, avec cette fois
+l’<span class="ui">Année</span> comme catégorie
+(champ à calculer <span class="ui">surf_ha</span>) : vous obtenez le
+nombre de feux (<span class="ui">count</span>)
+et la surface brûlée (<span class="ui">sum</span>) de chaque année.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Faire les graphiques directement dans QGIS avec l’extension <span class="ui">DataPlotly</span> (voir le chapitre
+3) : type <span class="ui">Bar Plot</span>,
+couche <span class="ui">Statistics by
+category</span>, <span class="ui">Champ
+X</span> : <span class="ui">Année</span>, <span class="ui">Y field</span> : <span class="ui">count</span> pour le nombre de feux,
+puis <span class="ui">Créer le
+graphique</span>. Cliquez sur <span class="ui">Effacer le graphique</span> et
+recommencez avec <span class="ui">sum</span>
+pour la surface brûlée. Repérez les années exceptionnelles.</div></div>
+<figure><img alt="" decoding="async" height="664" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-16/image11.webp" style="max-width:min(100%, 520px)" width="1000"/></figure>
+<h3 id="relier-aux-paysages-et-a-lagriculture">Relier aux paysages et à l’agriculture</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Superposer la carte des surfaces brûlées avec Corine Land Cover ou
+la BD Forêt : les communes les plus touchées sont-elles boisées,
+couvertes de landes ou de pelouses sèches, en déprise agricole ?</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Superposez les parcelles du RPG et les espaces pastoraux (analyse
+15) : y a-t-il des secteurs où l’agriculture et le pâturage forment des
+coupures entre les massifs ?</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Comparez avec les projections climatiques de l’analyse 11 :
+quelles communes risquent d’être plus exposées demain ?</div></div>
+<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
+<p>• Les incendies ont-ils augmenté ou diminué depuis les années 1970
+dans la zone ? Pensez à l’évolution de la surveillance et de la lutte,
+et pas seulement au climat.</p>
+<p>• Quels liens voyez-vous entre la déprise agricole,
+l’embroussaillement et le risque d’incendie ?</p>
+<p>• Le pastoralisme et le débroussaillement peuvent-ils être une
+solution ? Existe-t-il des dispositifs pour rémunérer les éleveurs qui
+entretiennent des coupures de combustible ?</p>
+<p>• Les données ne disent pas où le feu a brûlé exactement, seulement
+dans quelle commune il a démarré. Quelles limites pour l’analyse ?</p>

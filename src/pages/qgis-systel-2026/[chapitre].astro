@@ -1,127 +1,28 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import '../../styles/cours.css';
+import CoursPage from '../../components/CoursPage.astro';
 import { chapitres } from '../../cours/qgis/chapitres';
 
 const fragments = import.meta.glob('../../cours/qgis/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
+// Le chapitre 5 a ses propres pages (index + une page par analyse)
 export function getStaticPaths() {
-  return chapitres.filter((c) => c.publie).map((c) => ({ params: { chapitre: c.slug }, props: { c } }));
+  return chapitres.filter((c) => c.publie && c.slug !== 'chapitre-5').map((c) => ({ params: { chapitre: c.slug }, props: { c } }));
 }
 
 const { c } = Astro.props;
 const html = fragments[`../../cours/qgis/${c.slug}.html`];
-// Sommaire à partir des titres h2/h3 du fragment
-const sommaire = [...html.matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)]
-  .map((m) => ({ niveau: Number(m[1]), id: m[2], texte: m[3].replace(/<[^>]+>/g, '').trim() }));
 const publies = chapitres.filter((x) => x.publie);
 const i = publies.findIndex((x) => x.slug === c.slug);
-const prec = publies[i - 1];
-const suiv = publies[i + 1];
+const lien = (x?: typeof c, etiquette = '') => x && { href: `/qgis-systel-2026/${x.slug}/`, etiquette, titre: `${x.numero}. ${x.titre}` };
 ---
 
-<BaseLayout title={`Chapitre ${c.numero} - ${c.titre} | Cours QGIS`} description={c.resume}>
-  <div class="cours">
-    <section class="section section--soft cours-head">
-      <div class="container">
-        <p class="fil"><a href="/qgis-systel-2026/">Cours QGIS</a></p>
-        <p class="surtitre">Systel 2026 · Cartographie numérique · Chapitre {c.numero}</p>
-        <h1>{c.titre}</h1>
-      </div>
-    </section>
-
-    <div class="cours-grille">
-      <aside class="cours-sommaire">
-        <nav aria-label="Sommaire du chapitre">
-          <p>Sommaire</p>
-          <ul>
-            {sommaire.map((s) => <li class={`n${s.niveau}`}><a href={`#${s.id}`}>{s.texte}</a></li>)}
-          </ul>
-        </nav>
-      </aside>
-      <article class="cours-texte">
-        <Fragment set:html={html} />
-        <nav class="cours-pied" aria-label="Chapitres">
-          {prec && (
-            <a class="bouton-ch precedent" href={`/qgis-systel-2026/${prec.slug}/`}>
-              <small>← Chapitre précédent</small>
-              <span>{prec.numero}. {prec.titre}</span>
-            </a>
-          )}
-          {suiv && (
-            <a class="bouton-ch suivant" href={`/qgis-systel-2026/${suiv.slug}/`}>
-              <small>Chapitre suivant →</small>
-              <span>{suiv.numero}. {suiv.titre}</span>
-            </a>
-          )}
-          <a class="tous" href="/qgis-systel-2026/">Tous les chapitres</a>
-        </nav>
-      </article>
-    </div>
-  </div>
-</BaseLayout>
-
-<script>
-  // Surligne dans le sommaire la section en cours de lecture
-  const liens = [...document.querySelectorAll<HTMLAnchorElement>('.cours-sommaire a')];
-  const titres = liens
-    .map((l) => document.getElementById(decodeURIComponent(l.hash.slice(1))))
-    .filter((t): t is HTMLElement => t !== null);
-  const nav = document.querySelector<HTMLElement>('.cours-sommaire nav');
-  let actif: HTMLAnchorElement | null = null;
-  function majActif() {
-    const seuil = window.innerHeight * 0.3;
-    let courant = titres[0];
-    for (const t of titres) {
-      if (t.getBoundingClientRect().top <= seuil) courant = t; else break;
-    }
-    const lien = liens.find((l) => decodeURIComponent(l.hash.slice(1)) === courant?.id) ?? null;
-    if (lien === actif) return;
-    actif?.classList.remove('actif');
-    actif?.removeAttribute('aria-current');
-    actif = lien;
-    if (!lien) return;
-    lien.classList.add('actif');
-    lien.setAttribute('aria-current', 'location');
-    // garde le lien actif visible dans le sommaire, sans faire défiler la page
-    if (nav && nav.scrollHeight > nav.clientHeight) {
-      const r = lien.getBoundingClientRect(), n = nav.getBoundingClientRect();
-      if (r.top < n.top || r.bottom > n.bottom) nav.scrollTop += r.top - n.top - n.height / 3;
-    }
-  }
-  let attente = false;
-  window.addEventListener('scroll', () => {
-    if (attente) return;
-    attente = true;
-    requestAnimationFrame(() => { majActif(); attente = false; });
-  }, { passive: true });
-  majActif();
-
-  // Bouton « Copier » sur chaque bloc de code
-  const ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
-  document.querySelectorAll<HTMLPreElement>('.cours-texte pre').forEach((pre) => {
-    const bloc = document.createElement('div');
-    bloc.className = 'bloc-code';
-    pre.replaceWith(bloc);
-    bloc.append(pre);
-    const bouton = document.createElement('button');
-    bouton.type = 'button';
-    bouton.className = 'copier';
-    bouton.innerHTML = `${ICONE}<span>Copier</span>`;
-    bouton.setAttribute('aria-label', 'Copier le contenu du cadre');
-    bouton.addEventListener('click', async () => {
-      const texte = pre.innerText.trim();
-      try {
-        await navigator.clipboard.writeText(texte);
-      } catch {
-        const zone = document.createElement('textarea');
-        zone.value = texte; document.body.append(zone); zone.select();
-        document.execCommand('copy'); zone.remove();
-      }
-      bouton.classList.add('ok');
-      bouton.querySelector('span')!.textContent = 'Copié';
-      setTimeout(() => { bouton.classList.remove('ok'); bouton.querySelector('span')!.textContent = 'Copier'; }, 1800);
-    });
-    bloc.append(bouton);
-  });
-</script>
+<CoursPage
+  titrePage={`Chapitre ${c.numero} - ${c.titre} | Cours QGIS`}
+  description={c.resume}
+  fil={[{ href: '/qgis-systel-2026/', label: 'Cours QGIS' }]}
+  surtitre={`Systel 2026 · Cartographie numérique · Chapitre ${c.numero}`}
+  titre={c.titre}
+  html={html}
+  prec={lien(publies[i - 1], 'Chapitre précédent')}
+  suiv={lien(publies[i + 1], 'Chapitre suivant')}
+/>

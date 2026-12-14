@@ -1,0 +1,310 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>Cette analyse compare les deux faces des vallées : l’adret, tourné
+vers le sud, et l’ubac, tourné vers le nord. Vous calculez l’exposition
+à partir du relief, construisez une carte complète de l’occupation du
+sol, puis comparez la composition de chaque face, en commençant par le
+Valgaudemar.</p>
+
+
+<p>• Quelles occupations du sol distinguent l’adret de l’ubac ?</p>
+
+
+<p>• L’opposition est-elle la même dans le Valgaudemar, le Champsaur et
+le bassin de Gap ?</p>
+
+
+<p>• Quelle part de l’écart s’explique par l’altitude ?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• IGN, BD ALTI 25 m (Hautes-Alpes 2021 et Isère 2020, diffusée par
+département) : le modèle numérique de terrain, pour calculer la pente et
+l’exposition. <a href="https://geoservices.ign.fr/bdalti" rel="noopener" target="_blank">https://geoservices.ign.fr/bdalti</a></p>
+
+
+<p>• Corine Land Cover, millésime 2018 (Copernicus, Europe ; diffusé en
+France par le SDES) : l’occupation du sol de toute la zone (couche <span class="ui">clc2018</span>). <a href="https://www.statistiques.developpement-durable.gouv.fr/corine-land-cover-0" rel="noopener" target="_blank">https://www.statistiques.developpement-durable.gouv.fr/corine-land-cover-0</a></p>
+
+
+<p>• IGN, Registre parcellaire graphique (RPG), millésime 2024 (France,
+téléchargeable par région) : les surfaces déclarées à la PAC et leur
+groupe de cultures. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
+
+
+<p>• IGN, BD Forêt version 2 (Hautes-Alpes, 2015 ; diffusée par
+département) : les formations boisées et les landes (champ <span class="ui">TFV_G11</span>). <a href="https://geoservices.ign.fr/bdforet" rel="noopener" target="_blank">https://geoservices.ign.fr/bdforet</a></p>
+
+
+<p>• IGN, BD TOPO (2026, diffusée par département) : bâtiments et
+lieux-dits (pour aller plus loin). <a href="https://geoservices.ign.fr/bdtopo" rel="noopener" target="_blank">https://geoservices.ign.fr/bdtopo</a></p>
+
+
+<p>Si un téléchargement échoue, les données de la zone sont dans le
+dossier Données de secours de cette analyse (voir son LISEZMOI), sauf la
+BD TOPO, à télécharger à part.</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<p>En montagne, deux versants d’une même vallée peuvent avoir des
+paysages très différents. L’adret, tourné vers le sud, reçoit beaucoup
+de soleil : il est plus chaud, plus sec, la neige y fond plus tôt.
+L’ubac, tourné vers le nord, est plus frais et plus humide, souvent
+boisé. Depuis des siècles, cette opposition organise l’agriculture,
+l’habitat et la forêt. Dans cette analyse, nous allons calculer
+l’exposition des versants à partir du relief, construire une carte
+complète de l’occupation du sol, puis comparer la composition de chaque
+face : quelle part de l’adret est en prairies, en forêt, en estives, en
+rochers… et de même pour l’ubac.</p>
+<p>Pour bien voir le phénomène, commencez par un secteur où le contraste
+est net : le Valgaudemar, la vallée de la Séveraisse, orientée d’est en
+ouest entre La Chapelle-en-Valgaudémar et Saint-Firmin. Vous comparerez
+ensuite avec le Champsaur, où la vallée du Drac est plus large et change
+d’orientation, et avec le bassin de Gap.</p>
+<h3 id="les-donnees">Les données</h3>
+<p>• <strong>La BD ALTI 25 m</strong> de l’IGN, déjà utilisée au
+chapitre 3 : le MNT de la zone (<span class="ui">mnt25_zoi_l93.tif</span>) et les
+pentes (<span class="ui">pente_zoi_l93.tif</span>) sont dans
+le dossier Relief de la clé USB.</p>
+<p>• <strong>Corine Land Cover 2018</strong> : l’occupation du sol de
+toute la zone, y compris le non agricole (forêts, landes, rochers,
+bâti). Fichier <span class="ui">corine_land_cover_1990-2018_zoi.gpkg</span>,
+couche clc2018, dans le dossier Occupation du sol de la clé USB.</p>
+<p>• <strong>Le RPG 2024</strong> (analyse 9) pour préciser l’agricole,
+et <strong>la BD Forêt</strong> (analyse 10) pour préciser la forêt :
+<span class="ui">rpg_2024_zoi.gpkg</span> et
+<span class="ui">bdforet_v2_zoi.gpkg</span> sur
+la clé USB.</p>
+<p>• <strong>La BD TOPO</strong> de l’IGN pour les bâtiments et les
+lieux-dits, si vous allez plus loin
+(https://geoservices.ign.fr/bdtopo).</p>
+<p>Si vos calculs n’aboutissent pas, vous trouverez aussi sur la clé USB
+<span class="ui">exposition_zoi_l93.tif</span>
+(exposition en degrés) et <span class="ui">exposition_classes_zoi_l93.tif</span>
+(1 adret, 2 ubac, 3 est, 4 ouest, 5 plat).</p>
+<h3 id="calculer-la-pente-et-lexposition">Calculer la pente et l’exposition</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger le MNT de la zone d’étude.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Menu <span class="ui">Raster &gt; Outils
+d'analyse &gt; Pente</span>. <span class="ui">Raster en entrée</span> : le MNT.
+Laissez l’unité en degrés et enregistrez <span class="ui">pente.tif</span> (ou utilisez <span class="ui">pente_zoi_l93.tif</span>).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Menu <span class="ui">Raster &gt; Outils
+d'analyse &gt; Exposition</span> (Aspect en anglais). <span class="ui">Raster en entrée</span> : le MNT.
+Enregistrez <span class="ui">exposition.tif</span>. Chaque pixel
+reçoit la direction vers laquelle le versant est tourné, en degrés : 0
+pour le nord, 90 pour l’est, 180 pour le sud, 270 pour l’ouest.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Pour la symbologie de l’exposition, choisissez <span class="ui">Pseudo-couleur à bande unique</span>
+avec une palette circulaire (par exemple « <span class="ui">Spectral</span> » ou une palette
+personnalisée qui revient à la même couleur à 0 et 360°), avec un mode
+d’interpolation <span class="ui">Discret</span>
+et des classes de 45°.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Superposez l’ombrage du chapitre 3 en mode de fusion <span class="ui">Multiplier</span> : les versants
+deviennent très lisibles.</div></div>
+<h3 id="classer-les-versants-adret-ubac-versants-intermediaires">Classer les versants : adret, ubac, versants intermédiaires</h3>
+<p>Sur un terrain presque plat, l’exposition n’a pas de sens : il faut
+écarter ces zones avec un seuil de pente. Nous prendrons 3° (environ 5
+%).</p>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir la <span class="ui">Calculatrice
+raster</span> (<span class="ui">Raster &gt;
+Calculatrice raster</span>).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Saisir l’expression suivante, en adaptant le nom des couches :</div></div>
+
+<pre><code>("pente@1" &gt;= 3) * ( 1 * ("exposition@1" &gt;= 135 AND "exposition@1" &lt; 225) + 2 * ("exposition@1" &gt;= 315 OR "exposition@1" &lt; 45) + 3 * (("exposition@1" &gt;= 45 AND "exposition@1" &lt; 135) OR ("exposition@1" &gt;= 225 AND "exposition@1" &lt; 315)) )</code></pre>
+
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Le résultat vaut 1 pour l’adret (versants tournés vers le sud, de
+135 à 225°), 2 pour l’ubac (vers le nord, de 315 à 45°), 3 pour les
+versants intermédiaires (est et ouest) et 0 pour les zones plates.
+Enregistrez-le sous <span class="ui">expo_classes.tif</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Symbologie <span class="ui">Valeurs
+uniques (palette)</span> : une couleur chaude pour l’adret, une couleur
+froide pour l’ubac, une couleur neutre pour les versants intermédiaires,
+et pas de couleur pour 0.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Zoomez sur le Valgaudemar, puis sur le Champsaur et le bassin de
+Gap. Que remarquez-vous ?</div></div>
+<h3 id="construire-une-occupation-du-sol-complete">Construire une occupation du sol complète</h3>
+<p>Le RPG ne couvre que les surfaces déclarées à la PAC, la BD Forêt que
+les formations boisées et les landes. Pour comparer la composition des
+deux faces, il faut une carte qui couvre toute la surface. Nous partons
+de Corine Land Cover, qui couvre tout mais ne voit pas les objets de
+moins de 25 ha, et nous la précisons avec la BD Forêt puis le RPG.</p>
+<p>Nous utiliserons les codes d’occupation suivants : 1 bâti et zones
+artificialisées ; 2 cultures ; 3 prairies et fourrages ; 4 estives et
+landes déclarées à la PAC ; 5 landes et pelouses non déclarées ; 6 forêt
+de feuillus ; 7 forêt de résineux ; 8 forêt mixte ; 9 roches, éboulis et
+glaciers ; 10 eau ; 11 autres terres agricoles (vues par Corine, hors
+RPG).</p>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger la couche clc2018. Avec la calculatrice de champs, créer
+un champ entier <span class="ui">OCC</span> à
+partir du code Corine (<span class="ui">code_18</span>) : 1 pour les codes
+commençant par 1, 11 pour ceux commençant par 2, 6 pour 311, 7 pour 312,
+8 pour 313, 5 pour les codes commençant par 32, 9 pour ceux commençant
+par 33, et 10 pour ceux commençant par 4 ou 5. Utilisez une expression
+<span class="ui">CASE WHEN … THEN … END</span>
+avec <span class="ui">left("code_18", 1)</span>
+ou <span class="ui">left("code_18",
+2)</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire de même sur la BD Forêt à partir du champ <span class="ui">TFV_G11</span> : 6 pour les forêts
+de feuillus, 7 pour les conifères, 8 pour les forêts mixtes, 5 pour les
+landes et les formations herbacées.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Faire de même sur le RPG à partir du champ <span class="ui">CODE_GROUP</span> : 4 pour les
+estives et landes (groupe 17), 3 pour les prairies permanentes, les
+prairies temporaires et les fourrages (groupes 16, 18 et 19), 2 pour
+tous les autres groupes.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Transformer chaque couche en raster avec <span class="ui">Raster &gt; Conversion Tools &gt;
+Rasteriser (vecteur vers raster)</span>. <span class="ui">Champ à utiliser</span> : <span class="ui">OCC</span>. <span class="ui">Unités</span> : <span class="ui">géoréférencées</span>, résolution 25
+m en largeur et en hauteur. <span class="ui">Étendue</span> : calculer depuis la
+couche <span class="ui">expo_classes.tif</span>, pour que
+les pixels tombent exactement les uns sur les autres. Dans les
+paramètres avancés, pré-initialiser le raster avec la valeur 0.
+Enregistrez <span class="ui">clc.tif</span>,
+<span class="ui">foret.tif</span> et <span class="ui">rpg.tif</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Dans la calculatrice raster, combiner les trois rasters en donnant
+la priorité au plus précis : le RPG, puis la BD Forêt, puis Corine. Le
+bâti de Corine passe par-dessus tout. Enregistrez <span class="ui">occ.tif</span> :</div></div>
+
+<pre><code>("clc@1" = 1) * 1 + ("clc@1" != 1) * ( ("rpg@1" &gt; 0) * "rpg@1" + ("rpg@1" = 0) * ( ("foret@1" &gt; 0) * "foret@1" + ("foret@1" = 0) * "clc@1" ) )</code></pre>
+
+<div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Symbologie <span class="ui">Valeurs
+uniques (palette)</span> avec une couleur par code, puis comparez <span class="ui">occ.tif</span> avec l’imagerie
+aérienne sur le Valgaudemar : la carte est-elle crédible ?</div></div>
+<h3 id="comparer-la-composition-de-chaque-face">Comparer la composition de chaque face</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Pour la démonstration, découpez <span class="ui">occ.tif</span> et <span class="ui">expo_classes.tif</span> sur le
+Valgaudemar : <span class="ui">Raster &gt;
+Extraction Tools &gt; Découper un raster selon une couche de
+masque</span>, avec les communes de La Chapelle-en-Valgaudémar,
+Villar-Loubière, Saint-Maurice-en-Valgodemard et
+Saint-Jacques-en-Valgodemard. Vous referez ensuite le calcul sur toute
+la zone.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Dans la calculatrice raster, combiner les deux rasters en un seul
+code : <span class="ui">"expo_classes@1" * 100
++ "occ@1"</span>. Le chiffre des centaines donne la face, les deux
+derniers chiffres l’occupation : 107 veut dire adret (1) et forêt de
+résineux (07), 206 ubac (2) et forêt de feuillus (06).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Lancer <span class="ui">Rapport sur les
+valeurs uniques de la couche raster</span> sur ce raster combiné. Pour
+<span class="ui">Table de valeurs
+uniques</span>, choisissez <span class="ui">Enregistrer dans un fichier
+temporaire</span> (sinon la table n’est pas créée). Vous obtenez une
+table sans géométrie avec, pour chaque code (<span class="ui">value</span>), le nombre de pixels
+(<span class="ui">count</span>) et la surface
+en m² (<span class="ui">m2</span>). Tout le
+reste se fait dans QGIS, sans tableur.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Ouvrir la table attributaire, passer en mode édition et, avec la
+calculatrice de champs, créer :</div></div>
+<p>• <span class="ui">face</span> (texte) :
+<span class="ui">CASE WHEN floor("value" / 100)
+= 1 THEN 'Adret' WHEN floor("value" / 100) = 2 THEN 'Ubac' END</span>
+;</p>
+<p>• <span class="ui">occ</span> (nombre
+entier) : <span class="ui">"value" %
+100</span>, le reste de la division par 100, c’est-à-dire le code
+d’occupation ;</p>
+<p>• <span class="ui">occupation</span> (texte)
+: le nom de l’occupation, avec une expression <span class="ui">CASE WHEN "occ" = 1 THEN '…' WHEN
+"occ" = 2 THEN '…' … END</span> reprenant vos codes 1 à 11 ;</p>
+<p>• <span class="ui">couleur</span> (texte) :
+la couleur de chaque occupation sur votre carte, en code hexadécimal,
+par exemple <span class="ui">CASE WHEN "occ" =
+7 THEN '#1b5e20' WHEN … END</span>. Pour connaître le code d’une
+couleur, double-cliquez dessus dans la symbologie de occ : il est écrit
+dans la case <span class="ui">HTML</span>.</p>
+<p>Si vous utilisez <span class="ui">exposition_classes_zoi_l93.tif</span>
+de la clé USB, regardez d’abord dans sa symbologie quels codes
+correspondent à l’adret et à l’ubac, et adaptez l’expression de
+face.</p>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Ne garder que l’adret et l’ubac : clic droit sur la table &gt;
+<span class="ui">Filtrer…</span> et saisir
+<span class="ui">"face" IS NOT NULL</span>.
+Créer ensuite le champ <span class="ui">part</span> (nombre décimal) : <span class="ui">"m2" / sum("m2", group_by := "face")
+* 100</span>. C’est la part de chaque occupation dans sa face : la somme
+des parts fait 100 % pour l’adret, et 100 % pour l’ubac. Enregistrez les
+modifications.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Faire l’histogramme empilé dans QGIS avec l’extension <span class="ui">DataPlotly</span> (voir le chapitre
+3, « Calculer les pentes et faire un graphique dans QGIS ») : type <span class="ui">Bar Plot</span>, couche du rapport,
+<span class="ui">Champ X</span> : <span class="ui">face</span>, <span class="ui">Y field</span> : <span class="ui">part</span>. Pour la couleur,
+cliquez sur le bouton à droite de <span class="ui">Couleur des bâtons</span>, puis
+choisissez le champ <span class="ui">couleur</span> : chaque tranche
+prend la couleur de son occupation, comme sur la carte.</div></div>
+<figure><img alt="" decoding="async" height="664" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-21/image11.webp" style="max-width:min(100%, 520px)" width="1000"/></figure>
+<div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">Dans le deuxième onglet du panneau (engrenages), choisissez <span class="ui">Bar mode</span> : <span class="ui">Empilé</span>, et <span class="ui">Additional hover label</span> :
+<span class="ui">occupation</span>, pour écrire
+le nom de l’occupation dans chaque tranche. Cliquez sur <span class="ui">Créer le graphique</span> : vous
+obtenez deux barres de 100 %, une pour l’adret et une pour l’ubac. Pour
+mettre le graphique à côté de la carte, utilisez <span class="ui">Ajouter un objet &gt; Ajouter Plot
+item</span> dans la mise en page.</div></div>
+<figure><img alt="" decoding="async" height="658" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-21/image12.webp" style="max-width:min(100%, 520px)" width="1000"/></figure>
+<h3 id="controler-leffet-de-laltitude">Contrôler l’effet de l’altitude</h3>
+<p>L’adret et l’ubac ne sont pas forcément à la même altitude : si l’une
+des faces est en moyenne plus haute, elle aura plus de rochers et
+d’estives sans que l’exposition y soit pour quelque chose. Il faut donc
+comparer les deux faces à altitude égale.</p>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la calculatrice raster, découper le MNT en tranches
+d’altitude : 1 sous 1 200 m, 2 de 1 200 à 1 800 m, 3 de 1 800 à 2 400 m,
+4 au-dessus de 2 400 m. Par exemple : <span class="ui">1 + ("mnt25_zoi_l93@1" &gt;= 1200) +
+("mnt25_zoi_l93@1" &gt;= 1800) + ("mnt25_zoi_l93@1" &gt;= 2400)</span>.
+Enregistrez <span class="ui">alt_tranches.tif</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Refaire le code combiné en ajoutant la tranche : <span class="ui">"alt_tranches@1" * 1000 +
+"expo_classes@1" * 100 + "occ@1"</span>, puis le rapport sur les valeurs
+uniques.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans la nouvelle table, refaire les mêmes champs, avec un champ
+<span class="ui">tranche</span> en plus : <span class="ui">floor("value" / 1000)</span>. La
+face devient <span class="ui">CASE WHEN
+floor(("value" % 1000) / 100) = 1 THEN 'Adret' WHEN floor(("value" %
+1000) / 100) = 2 THEN 'Ubac' END</span>, et la part se calcule par
+tranche et par face : <span class="ui">"m2" /
+sum("m2", group_by := "tranche" || "face") * 100</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Dans <span class="ui">DataPlotly</span>,
+gardez les mêmes réglages, mais avec pour <span class="ui">Champ X</span> l’expression <span class="ui">"tranche" || ' ' || "face"</span>
+(bouton <span class="ui">ε</span>) : vous
+obtenez deux barres par tranche d’altitude, côte à côte. Cliquez sur
+<span class="ui">Effacer le graphique</span>
+avant de le refaire.</div></div>
+<h3 id="pour-aller-plus-loin-le-bati-et-les-noms-de-lieux">Pour aller plus loin : le bâti et les noms de lieux</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger les bâtiments de la BD TOPO (couche <span class="ui">BATIMENT</span>) et calculer leur
+centroïde (<span class="ui">Vecteur &gt; Outils
+de géométrie &gt; Centroïdes</span>). Lancer <span class="ui">Prélever des valeurs rasters</span>
+avec <span class="ui">expo_classes.tif</span>,
+puis compter les bâtiments par face avec <span class="ui">Statistiques par
+catégories</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Dans les lieux-dits de la BD TOPO (<span class="ui">LIEU_DIT_NON_HABITE</span> et <span class="ui">ZONE_D_HABITATION</span>), chercher
+les noms qui contiennent Ubac, Adret, Soulane ou Ombrée : filtre <span class="ui">"toponyme" ILIKE '%ubac%'</span> par
+exemple. Sont-ils bien placés sur le bon versant ?</div></div>
+<h3 id="pour-aller-plus-loin-lensoleillement-potentiel">Pour aller plus loin : l’ensoleillement potentiel</h3>
+<p>L’exposition ne dit pas tout : une pente forte tournée vers le sud
+reçoit plus de soleil qu’une pente douce, et les montagnes voisines font
+de l’ombre. QGIS peut calculer l’énergie solaire reçue par chaque
+pixel.</p>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la boîte à outils de traitements, chercher <span class="ui">r.sun.insoltime</span> (outils
+GRASS, installés avec QGIS) ou <span class="ui">Potential incoming solar
+radiation</span> (outils SAGA, à activer dans les extensions).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Lancer le calcul sur le MNT du Valgaudemar (découpez-le d’abord
+pour que le calcul soit rapide), pour le 21 décembre (jour 355) puis
+pour le 21 juin (jour 172).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Comparez les deux cartes, et la durée d’ensoleillement en hiver
+des hameaux de l’adret et de l’ubac.</div></div>
+<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
+<p>• Les deux faces sont-elles radicalement différentes ? Quelles
+occupations font la différence, lesquelles se retrouvent autant d’un
+côté que de l’autre ? Comment pourriez-vous résumer l’écart entre les
+deux compositions en un seul chiffre ?</p>
+<p>• Dans le Valgaudemar, l’opposition est-elle plus ou moins marquée
+que sur l’ensemble de la zone ? Retrouve-t-on la même chose dans le
+Champsaur, où la vallée change d’orientation, et autour de Gap ?</p>
+<p>• Quel est le rôle de l’altitude ? L’écart entre adret et ubac est-il
+le même dans chaque tranche ? Dans quelles tranches l’exposition
+compte-t-elle le plus, et pourquoi ?</p>
+<p>• Que faudrait-il vérifier sur le terrain ? Pensez aux limites des
+données (Corine ne voit pas les objets de moins de 25 ha, le RPG ne
+montre que ce qui est déclaré, la BD Forêt a plusieurs années) et aux
+questions à poser aux éleveurs : où fauchent-ils, où mettent-ils les
+bêtes au printemps et à l’automne, à qui appartiennent les forêts d’ubac
+?</p>
+<p>• Avec le changement climatique (analyse 11), l’avantage de l’adret
+pourrait-il devenir un handicap pour certaines productions (sécheresse,
+coups de chaleur, gel tardif après un démarrage précoce de la
+végétation) ? Les éleveurs et les agriculteurs rencontrés en parlent-ils
+?</p>

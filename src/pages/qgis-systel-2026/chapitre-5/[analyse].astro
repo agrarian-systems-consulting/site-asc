@@ -1,0 +1,26 @@
+---
+import CoursPage from '../../../components/CoursPage.astro';
+import { analyses } from '../../../cours/qgis/analyses';
+
+const fragments = import.meta.glob('../../../cours/qgis/analyses/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+export function getStaticPaths() {
+  return analyses.map((a, i) => ({ params: { analyse: `analyse-${a.numero}` }, props: { a, i } }));
+}
+
+const { a, i } = Astro.props;
+const html = fragments[`../../../cours/qgis/analyses/analyse-${a.numero}.html`];
+const p = analyses[i - 1];
+const s = analyses[i + 1];
+const lien = (x: typeof a | undefined, etiquette: string) => x && { href: `/qgis-systel-2026/chapitre-5/analyse-${x.numero}/`, etiquette, titre: `Analyse ${x.numero}. ${x.titre}` };
+---
+
+<CoursPage
+  titrePage={`Analyse ${a.numero} - ${a.titre} | Cours QGIS`}
+  fil={[{ href: '/qgis-systel-2026/', label: 'Cours QGIS' }, { href: '/qgis-systel-2026/chapitre-5/', label: 'Chapitre 5' }]}
+  surtitre={`Systel 2026 · Chapitre 5 · Analyse ${a.numero}`}
+  titre={a.titre}
+  html={html}
+  prec={lien(p, 'Analyse précédente') ?? { href: '/qgis-systel-2026/chapitre-5/', etiquette: 'Retour', titre: 'Chapitre 5 : toutes les analyses' }}
+  suiv={lien(s, 'Analyse suivante')}
+/>

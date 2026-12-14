@@ -1,0 +1,225 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>Cette analyse retrace l’histoire de l’irrigation dans la zone : les
+canaux gravitaires hérités, gérés par des associations syndicales
+autorisées (ASA), puis l’aspersion, le goutte-à-goutte et les retenues
+collinaires. Vous cartographiez cet héritage et l’évolution des surfaces
+irriguées et des prélèvements.</p>
+
+
+<p>• Où se trouve l’héritage gravitaire dans la zone ?</p>
+
+
+<p>• Comment ont évolué les surfaces irriguées et les volumes prélevés
+?</p>
+
+
+<p>• À quoi servent les retenues collinaires ?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• Agreste, recensement agricole 2020, indicateurs par commune (France
+entière) : SAU et parts de SAU irriguée et irrigable (<span class="ui">partirrig20_</span>, <span class="ui">partirrigab20_</span>). <a href="https://stats.agriculture.gouv.fr/cartostat/" rel="noopener" target="_blank">https://stats.agriculture.gouv.fr/cartostat/</a></p>
+
+
+<p>• Agreste, recensements agricoles 2000 et 2010 : SAU et SAU irriguée
+par commune (communes de 2010, France entière). <a href="https://www.data.gouv.fr/datasets/agreste-donnees-communales-du-recensement-agricole-cartographie-2020-et-tableaux-interactifs-historiques" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/agreste-donnees-communales-du-recensement-agricole-cartographie-2020-et-tableaux-interactifs-historiques</a></p>
+
+
+<p>• DRAAF PACA, Agreste PACA n° 126 (mai 2022) : l’irrigation en
+Provence-Alpes-Côte d’Azur de 1970 à 2020, par région et par
+département. <a href="https://draaf.paca.agriculture.gouv.fr/IMG/pdf/126_paca_irrigation.pdf" rel="noopener" target="_blank">https://draaf.paca.agriculture.gouv.fr/IMG/pdf/126_paca_irrigation.pdf</a></p>
+
+
+<p>• IGN, BD TOPO, thème hydrographie (2026, diffusée par département) :
+tronçons hydrographiques (canaux et fossés) et surfaces hydrographiques
+(retenues, réservoirs et bassins). <a href="https://geoservices.ign.fr/bdtopo" rel="noopener" target="_blank">https://geoservices.ign.fr/bdtopo</a></p>
+
+
+<p>• INSEE, répertoire SIRENE (décembre 2026, France entière) : les
+associations syndicales autorisées (catégorie juridique 7321) et la
+commune de leur siège. <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret</a></p>
+
+
+<p>• OFB, Banque nationale des prélèvements quantitatifs en eau (BNPE),
+via l’API Hub’Eau prélèvements (France entière) : volumes prélevés
+chaque année par ouvrage depuis 2012. <a href="https://hubeau.eaufrance.fr/page/api-prelevements-eau" rel="noopener" target="_blank">https://hubeau.eaufrance.fr/page/api-prelevements-eau</a></p>
+
+
+<p>• IGN, Registre parcellaire graphique (RPG), millésime 2024 (France,
+téléchargeable par région) : les parcelles déclarées à la PAC et leurs
+cultures. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
+
+
+<p>• IGN, carte d’État-major et photos aériennes de 1950-1965 à
+aujourd’hui, en flux WMS de la Géoplateforme (France entière). <a href="https://data.geopf.fr/wms-r/wms" rel="noopener" target="_blank">https://data.geopf.fr/wms-r/wms</a></p>
+
+
+<p>Si un téléchargement échoue, les données de la zone sont dans le
+dossier Données de secours de cette analyse (voir son LISEZMOI) ; les
+cartes et photos anciennes restent à afficher en flux.</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<p>Bien avant les forages et le goutte-à-goutte, les paysans des Alpes
+du Sud ont capté l’eau des torrents et des rivières par des canaux qui
+la conduisaient, par simple gravité, jusqu’aux prés, aux jardins et aux
+cultures : c’est l’irrigation gravitaire. Ces canaux sont souvent gérés
+depuis le XIXe siècle par des associations syndicales autorisées (ASA)
+qui regroupent les propriétaires arrosants. Depuis les années 1960,
+l’aspersion puis l’irrigation localisée (goutte-à-goutte,
+micro-aspersion) se sont développées, souvent à partir de réseaux sous
+pression, et de nombreuses retenues collinaires ont été creusées. Dans
+cette analyse, vous allez cartographier cet héritage et son
+évolution.</p>
+<p>L’analyse 17 (sécheresse et irrigation) est complémentaire : elle
+traite des prélèvements récents et des restrictions d’eau.</p>
+<h3 id="les-donnees">Les données</h3>
+<p>• <strong>Les recensements agricoles</strong> : la part de la SAU
+irriguée par commune en 2010, avec son évolution depuis 2000 (<span class="ui">ra2000_2010_irrigation_communes_geo2010.csv</span>,
+dossier Irrigation de la clé USB), et en 2020 la part de la SAU irriguée
+et irrigable (<span class="ui">partirrig20_</span>, <span class="ui">partirrigab20_</span> dans <span class="ui">ra2020_indicateurs_communes_zoi.csv</span>).</p>
+<p>• <strong>L’étude Agreste sur l’irrigation en Provence-Alpes-Côte
+d’Azur</strong> (Agreste PACA n° 126, mai 2022) : l’évolution des
+surfaces irriguées de 1970 à 2020 et les modes d’irrigation, à l’échelle
+de la région et des départements :
+https://draaf.paca.agriculture.gouv.fr/IMG/pdf/126_paca_irrigation.pdf</p>
+<p>• <strong>La BD TOPO</strong> : les tronçons hydrographiques (canaux
+et fossés) et les surfaces hydrographiques (retenues, réservoirs et
+bassins), dans le dossier Hydrographie (<span class="ui">bdtopo_hydro_zoi.gpkg</span> et
+<span class="ui">surface_hydrographique.geojson</span>).</p>
+<p>• <strong>Les ASA</strong> de la zone, extraites du répertoire SIRENE
+(catégorie juridique 7321, association syndicale autorisée) : <span class="ui">asa_associations_syndicales_zoi.csv</span>,
+avec les coordonnées de leur siège.</p>
+<p>• <strong>La BNPE</strong> (analyse 17) : les volumes prélevés chaque
+année par ouvrage depuis 2012.</p>
+<p>• <strong>Les cartes et photos anciennes</strong> en flux WMS
+(https://data.geopf.fr/wms-r/wms) : carte d’État-major
+(GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40), photos aériennes 1950-1965,
+1965-1980, 1980-1995 et actuelle.</p>
+<h3 id="levolution-des-surfaces-irriguees">L’évolution des surfaces irriguées</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir l’étude Agreste PACA n° 126 et relever, pour la région et
+pour les Hautes-Alpes, l’évolution des surfaces irriguées depuis 1970 et
+la part de chaque mode d’irrigation (gravitaire, aspersion, localisée)
+quand elle est donnée. Faites un graphique. Pour faire ce graphique dans
+QGIS plutôt que dans le tableur : enregistrez le petit tableau des
+résultats (une ligne par année ou par catégorie, une colonne par valeur)
+au format CSV, puis ajoutez-le dans QGIS par <span class="ui">Couche &gt; Ajouter une couche &gt;
+Ajouter une couche de texte délimité</span>, en cochant <span class="ui">Pas de géométrie</span>. Il apparaît
+comme une table dans le panneau des couches, et l’extension <span class="ui">DataPlotly</span> peut en faire un
+graphique (voir le chapitre 3, « Calculer les pentes et faire un
+graphique dans QGIS »).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Dans QGIS, joindre <span class="ui">ra2000_2010_irrigation_communes_geo2010.csv</span>
+à une couche des communes. Les communes sont celles de 2010 : chargez le
+CSV avec la colonne <span class="ui">code_insee_2026</span> en type <span class="ui">Texte</span> (voir l’analyse 16),
+puis sommez d’abord par <span class="ui">code_insee_2026</span> pour les
+communes qui ont fusionné.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Joindre aussi les données 2020. Calculer la SAU irriguée en
+hectares en 2020 : <span class="ui">"partirrig20_" / 100 *
+"sau20"</span>, et faire de même avec la part irrigable.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Faire trois cartes de la SAU irriguée (2000, 2010, 2020) en
+symboles proportionnels à la même échelle, puis une carte de la
+variation 2010-2020 en hectares (symboles proportionnels de deux
+couleurs, hausse et baisse).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Comparer la SAU irrigable et la SAU irriguée en 2020 : où l’écart
+est-il le plus grand ? Une surface irrigable mais non irriguée, c’est
+souvent un canal encore en service sur des terres qui ne sont plus
+arrosées.</div></div>
+<h3 id="les-canaux-et-les-asa">Les canaux et les ASA</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger la couche <span class="ui">troncon_hydrographique</span> de
+<span class="ui">bdtopo_hydro_zoi.gpkg</span>.
+Filtrer les tronçons artificiels : <span class="ui">"origine" = 'Artificielle'</span>.
+Le nom du canal est dans le champ <span class="ui">cpx_toponyme_de_cours_d_eau</span> :
+retrouvez par exemple le canal de Gap et le canal de Saint-Bonnet.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire une carte des canaux par-dessus l’ombrage du MNT : observez
+comment ils suivent les courbes de niveau en pente douce, à partir d’une
+prise d’eau sur un torrent ou une rivière.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Charger le fichier des ASA comme couche de texte délimité (<span class="ui">longitude</span>, <span class="ui">latitude</span>, <span class="ui">EPSG:4326</span>). Toutes les ASA
+n’ont pas de coordonnées : celles qui n’en ont pas restent dans la table
+mais n’apparaissent pas sur la carte. Repérez celles dont le nom évoque
+l’irrigation : filtre <span class="ui">"nom"
+ILIKE '%canal%' OR "nom" ILIKE '%arros%' OR "nom" ILIKE
+'%irrig%'</span>. Les autres ASA peuvent gérer des pistes forestières,
+des digues ou le drainage.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Compter les ASA d’irrigation par commune et comparer avec la carte
+de la SAU irrigable.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Sur la carte d’État-major, cherchez quelques canaux de la BD TOPO
+: existaient-ils déjà vers 1850 ? Numérisez dans une nouvelle couche de
+lignes les canaux visibles sur la carte ancienne qui n’existent plus
+aujourd’hui.</div></div>
+<h3 id="les-retenues-collinaires">Les retenues collinaires</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger <span class="ui">surface_hydrographique.geojson</span>
+et filtrer les retenues et les bassins : <span class="ui">"nature" IN ('Retenue',
+'Réservoir-bassin')</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Calculer leur surface en m² (<span class="ui">$area</span>). Les retenues
+collinaires agricoles font en général de quelques centaines à quelques
+dizaines de milliers de m² : écartez les grands barrages.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Avec <span class="ui">Compter les points
+dans les polygones</span> (sur les centroïdes des retenues) ou une <span class="ui">Intersection</span> suivie de <span class="ui">GroupStats</span> (ou de <span class="ui">Statistics by categories</span>
+(<span class="ui">Statistiques par
+catégories</span>)), calculer le nombre et la surface des retenues par
+commune, et faire une carte.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Toutes les retenues ne servent pas à l’agriculture : certaines
+alimentent la neige de culture des stations de ski, d’autres l’eau
+potable ou la lutte contre l’incendie. Sur la photo aérienne actuelle,
+regardez l’environnement de chaque retenue (prés et cultures, pistes de
+ski, routes, forêt) et ajoutez un champ <span class="ui">usage</span> à votre couche. Les
+retenues agricoles et les autres sont-elles dans les mêmes communes
+?</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Distance aux cultures irriguées : sélectionner dans le RPG les
+parcelles de prairies temporaires, de maïs, de légumes ou de semences,
+puis lancer <span class="ui">Joindre les
+attributs par le plus proche</span> (<span class="ui">couche en entrée</span> : les
+retenues, <span class="ui">couche de
+jointure</span> : les parcelles). Le champ <span class="ui">distance</span> indique la distance
+de chaque retenue à la parcelle la plus proche. Quelle part des retenues
+est à moins de 200 m d’une culture ?</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Repérer des retenues récentes : choisissez un secteur de quelques
+km² dans le Champsaur ou autour de Gap, en dehors des grandes plaines,
+et comparez la photo 1980-1995 avec la photo actuelle. Numérisez les
+retenues qui n’existaient pas, et vérifiez si elles sont bien dans la BD
+TOPO.</div></div>
+<h3 id="les-prelevements-dans-le-temps">Les prélèvements dans le temps</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Reprendre les chroniques BNPE de l’analyse 17 (toutes les
+années).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Avec <span class="ui">Statistics by
+categories</span> (<span class="ui">Statistiques par catégories</span>)
+sur deux champs (<span class="ui">annee</span>
+et <span class="ui">libelle_type_milieu</span>,
+après la jointure avec les ouvrages), calculer le volume prélevé chaque
+année en eau de surface et en eau souterraine.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Faire le graphique des volumes par année directement dans QGIS
+avec l’extension <span class="ui">DataPlotly</span> (voir le chapitre
+3) : type <span class="ui">Bar Plot</span>,
+couche <span class="ui">Statistics by
+category</span>, <span class="ui">Champ
+X</span> : <span class="ui">annee</span>, <span class="ui">Y field</span> : <span class="ui">sum</span>. Pour empiler eau de
+surface et eau souterraine dans la même barre, colorez les barres selon
+le milieu : cliquez sur le bouton à droite de <span class="ui">Couleur des bâtons &gt;
+Éditer…</span> et saisissez <span class="ui">CASE WHEN "libelle_type_milieu" LIKE
+'Surface%' THEN '#3a7bd5' ELSE '#a0522d' END</span>. Dans le deuxième
+onglet (engrenages), choisissez <span class="ui">Bar mode</span> : <span class="ui">Empilé</span> et <span class="ui">Additional hover label</span> :
+<span class="ui">libelle_type_milieu</span>.</div></div>
+<figure><img alt="" decoding="async" height="664" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-24/image11.webp" style="max-width:min(100%, 520px)" width="1000"/></figure>
+<figure><img alt="" decoding="async" height="658" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-24/image12.webp" style="max-width:min(100%, 520px)" width="1000"/></figure>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Les prises d’eau des canaux gravitaires apparaissent comme de très
+gros volumes en eau de surface : pourquoi ?</div></div>
+<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
+<p>• Où se trouve l’héritage gravitaire dans la zone ? Quelles cultures
+étaient arrosées autrefois (prés de fauche, jardins, céréales), et
+quelles cultures le sont aujourd’hui ?</p>
+<p>• Comment ont évolué les surfaces irriguées depuis 1970 ? Le passage
+du gravitaire à l’aspersion et au goutte-à-goutte a-t-il fait baisser
+les volumes prélevés ? Pensez au rôle des canaux gravitaires dans la
+recharge des nappes et dans le maintien des haies et des ripisylves.</p>
+<p>• Qui entretient les canaux aujourd’hui, quand le nombre
+d’agriculteurs arrosants diminue et que des maisons se construisent le
+long des canaux ?</p>
+<p>• Les retenues collinaires sont-elles une solution d’adaptation au
+changement climatique (analyse 11) ? Quels débats suscitent-elles ?
+Qu’en disent les agriculteurs et les ASA rencontrés ?</p>

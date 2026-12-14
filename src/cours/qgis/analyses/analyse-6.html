@@ -1,0 +1,104 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>Cette analyse cartographie l’agriculture biologique dans les communes
+de la zone : surfaces en bio et en conversion, part de la SAU en bio et
+nombre d’opérateurs. Les chiffres de l’Agence Bio sont joints aux
+communes, puis rapportés à la SAU du recensement agricole 2020.</p>
+
+
+<p>• Comment la part du bio a-t-elle évolué depuis 2018 ?</p>
+
+
+<p>• Le bio se concentre-t-il dans certaines productions ou certaines
+parties de la zone ?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• Agence Bio, « Historique détaillé des surfaces, cheptels et nombre
+d’opérateurs par commune » (2008 à 2025, opérateurs depuis 2007 ; France
+entière, par commune) : surfaces, cheptels et opérateurs bio. <a href="https://www.data.gouv.fr/datasets/historique-detaille-des-surfaces-cheptels-et-nombre-doperateurs-par-commune/" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/historique-detaille-des-surfaces-cheptels-et-nombre-doperateurs-par-commune/</a></p>
+
+
+<p>• Agreste (ministère de l’Agriculture), recensement agricole 2020,
+indicateurs communaux de la cartographie Cartostat (2020 ; France
+entière, par commune) : SAU par commune, pour calculer <span class="ui">part_bio</span>. <a href="https://stats.agriculture.gouv.fr/cartostat/" rel="noopener" target="_blank">https://stats.agriculture.gouv.fr/cartostat/</a></p>
+
+
+<p>Si un téléchargement échoue, les données de la zone sont dans le
+dossier Données de secours de cette analyse (voir son LISEZMOI).</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<h3 id="telecharger-les-donnees-de-lagence-bio">Télécharger les données de l’Agence Bio</h3>
+<p>Les données proviennent d’ici :
+https://www.data.gouv.fr/datasets/historique-detaille-des-surfaces-cheptels-et-nombre-doperateurs-par-commune/</p>
+<p>Ce jeu de données de l’Agence Bio donne, pour chaque commune et
+chaque année, les surfaces conduites en bio (et en conversion), les
+cheptels et le nombre d’opérateurs (producteurs, transformateurs,
+distributeurs).</p>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Télécharger le fichier des surfaces et cheptels par commune, ainsi
+que celui du nombre d’opérateurs par commune.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Ouvrir le fichier dans Excel ou LibreOffice et filtrer les lignes
+sur le département des Hautes-Alpes (05) pour alléger le fichier.
+Enregistrer le résultat au format CSV.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Repérer la colonne qui contient le code INSEE de la commune :
+c’est elle qui va nous permettre de relier ces chiffres à nos polygones
+de communes.</div></div>
+<p><strong>Attention au code INSEE</strong> : quand Excel ouvre un code
+comme 05061, il le transforme souvent en nombre (5061). Pensez à mettre
+la colonne au format <span class="ui">Texte</span> avant d’enregistrer,
+sinon la jointure ne fonctionnera pour aucune commune de la zone.</p>
+<h3 id="joindre-les-donnees-bio-aux-communes-de-la-zone-detude">Joindre les données bio aux communes de la zone d’étude</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger le CSV dans QGIS par glisser-déposer (QGIS le charge comme
+une table sans géométrie).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Clic droit sur la couche Zone d’étude, puis <span class="ui">Propriétés &gt;
+Jointures</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Cliquer sur le <span class="ui">+</span>
+en bas de la fenêtre. <span class="ui">Couche à
+joindre</span> : votre CSV. <span class="ui">Champ de jointure</span> : le code
+INSEE du CSV. <span class="ui">Champ
+cible</span> : <span class="ui">INSEE_COM</span> dans la couche Zone
+d’étude. Cliquer sur <span class="ui">OK</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Ouvrir la table attributaire de la Zone d’étude : de nouvelles
+colonnes sont apparues à droite. Les communes sans valeur n’ont tout
+simplement pas d’exploitation en bio déclarée (ou sont sous le secret
+statistique).</div></div>
+<h3 id="calculer-la-part-de-la-sau-en-bio">Calculer la part de la SAU en bio</h3>
+<p>La surface bio seule ne veut pas dire grand-chose : une grande
+commune aura mécaniquement plus d’hectares. Il est plus intéressant de
+la rapporter à la SAU de la commune (données du recensement agricole
+2020, voir l’analyse 9).</p>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Joindre également le fichier du RA 2020 qui contient la SAU par
+commune.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Ouvrir la calculatrice de champs, créer un nouveau champ <span class="ui">part_bio</span> en <span class="ui">Nombre décimal</span>, avec
+l’expression : <span class="ui">"surface_bio" /
+"SAU" * 100</span> (en adaptant le nom des colonnes à votre
+fichier).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans <span class="ui">Symbologie</span>,
+choisir <span class="ui">Gradué</span> sur
+<span class="ui">part_bio</span>, avec une
+palette de verts.</div></div>
+<h3 id="representer-le-nombre-doperateurs-avec-des-cercles-proportionnels">Représenter le nombre d’opérateurs avec des cercles proportionnels</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dupliquer la couche Zone d’étude (clic droit &gt; <span class="ui">Dupliquer la couche</span>).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Dans <span class="ui">Symbologie</span>,
+choisir <span class="ui">Symbole unique</span>,
+cliquer sur <span class="ui">Remplissage
+simple</span> et changer le <span class="ui">Type de couche de symbole</span>
+pour <span class="ui">Remplissage par
+centroïde</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Cliquer sur l’icône à droite de <span class="ui">Taille</span>, puis <span class="ui">Assistant</span>, et choisir le
+champ du nombre d’opérateurs. QGIS va dimensionner les cercles
+automatiquement.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Superposer cette couche de cercles à la carte de la part de SAU en
+bio.</div></div>
+<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
+<p>Comment la part du bio a-t-elle évolué depuis 2018 ? Est-ce que le
+bio se concentre dans certains types de production (élevage bovin lait
+ou viande, élevage ovin, céréales, maraîchage) ou dans certaines parties
+de la zone (bassin de Gap, Champsaur, Valgaudemar) ? Pensez à comparer
+avec la carte des cultures et prairies (analyse 9).</p>

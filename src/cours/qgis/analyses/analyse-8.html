@@ -1,0 +1,104 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>Cette analyse localise les ventes de terrains ruraux de la zone
+d’étude et compare le prix de la terre d’une commune à l’autre. Elle
+invite aussi à mesurer les limites des données de ventes pour décrire le
+marché foncier agricole.</p>
+
+
+<p>• Où la terre agricole est-elle la plus chère, et pourquoi ?</p>
+
+
+<p>• Que disent ces prix des possibilités d’installation ?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• DGFiP et Etalab, Demandes de valeurs foncières géolocalisées
+(ventes 2021 à 2025, France entière, par département) : base du fichier
+préparé <span class="ui">dvf_mutations_rurales_zoi.csv</span>.
+<a href="https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/</a></p>
+
+
+<p>• SAFER, Le prix des terres (publication annuelle, France entière,
+par petite région agricole) : prix de référence des terres et prés (pour
+aller plus loin). <a href="https://www.le-prix-des-terres.fr" rel="noopener" target="_blank">https://www.le-prix-des-terres.fr</a></p>
+
+
+<p>Si un téléchargement échoue, les données de la zone sont dans le
+dossier Données de secours de cette analyse (voir son LISEZMOI).</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<h3 id="dou-viennent-les-donnees">D’où viennent les données</h3>
+<p>Les Demandes de valeurs foncières (DVF) recensent toutes les ventes
+immobilières et foncières depuis 2021, avec le prix, la date, la surface
+et la nature des terrains vendus. La version géolocalisée se télécharge
+par département ici : https://files.data.gouv.fr/geo-dvf/latest/csv/</p>
+<p>Une vente (une « mutation ») peut regrouper plusieurs parcelles. Pour
+vous éviter un long travail de nettoyage, les ventes de terrains ruraux
+de la zone d’étude ont été préparées dans le fichier <span class="ui">dvf_mutations_rurales_zoi.csv</span>.
+Chaque ligne est une vente, avec :</p>
+<p>• la date, la commune et l’EPCI ;</p>
+<p>• la catégorie : terre nue, forêt, agricole avec maison ou agricole
+avec dépendance seule ;</p>
+<p>• la valeur foncière, la surface en hectares et le prix à l’hectare
+(<span class="ui">eur_ha</span>) ;</p>
+<p>• les coordonnées <span class="ui">lon</span> et <span class="ui">lat</span> de la vente ;</p>
+<p>• un champ <span class="ui">aberrant</span>
+qui signale les prix manifestement faux (erreurs de saisie, ventes à
+l’euro symbolique).</p>
+<h3 id="afficher-les-ventes-sur-la-carte">Afficher les ventes sur la carte</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
+une couche &gt; Ajouter une couche de texte délimité</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Choisir le fichier, délimiteur <span class="ui">point-virgule</span>, et dans <span class="ui">Définition de la géométrie</span> :
+<span class="ui">Coordonnées des points</span>,
+<span class="ui">champ X</span> = <span class="ui">lon</span>, <span class="ui">champ Y</span> = <span class="ui">lat</span>, <span class="ui">SCR</span> = <span class="ui">EPSG:4326</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Les ventes apparaissent sous forme de points. Filtrer la couche
+(clic droit &gt; <span class="ui">Filtrer…</span>) avec <span class="ui">"aberrant" = 'False'</span> pour
+retirer les prix aberrants.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Symbologie <span class="ui">Catégorisée</span> sur le champ
+<span class="ui">categorie</span>, pour
+distinguer les terres nues, les forêts et les biens avec bâti.</div></div>
+<h3 id="calculer-le-prix-median-de-la-terre-par-commune">Calculer le prix médian de la terre par commune</h3>
+<p>Le fichier <span class="ui">dvf_prix_agricoles_communes.csv</span>
+donne déjà, par commune et par catégorie, le nombre de ventes, le prix
+médian à l’hectare et les quartiles. Vous pouvez aussi le recalculer
+vous-même avec <span class="ui">GroupStats</span> sur la couche de
+points : lignes = commune, valeurs = médiane de <span class="ui">eur_ha</span>.</p>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Filtrer le CSV sur la catégorie terre nue.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire une jointure avec la couche Zone d’étude (<span class="ui">INSEE_COM = code_insee</span>).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Symbologie <span class="ui">Graduée</span> sur <span class="ui">eur_ha_mediane</span>. Ne
+représentez que les communes avec au moins 3 ventes (champ <span class="ui">n</span>), sinon la médiane n’a pas
+de sens : utilisez une règle ou un filtre <span class="ui">"n" &gt;= 3</span>.</div></div>
+<aside class="encadre astuce"><p class="encadre-titre"><svg aria-hidden="true" class="ampoule" viewbox="0 0 24 24"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"></path></svg>Précautions pour lire les données DVF</p>
+<p>• DVF recense les ventes, pas les prix de la terre : une seule vente
+peut regrouper des parcelles agricoles, une maison et des bâtiments, et
+le prix n’est pas détaillé par parcelle. Il faut donc trier les
+mutations (terre nue, avec ou sans bâti) avant de calculer un prix à
+l’hectare.</p>
+<p>• Dans les petites communes, il y a souvent très peu de ventes par an
+: un prix moyen calculé sur deux ou trois ventes ne veut rien dire.
+Regroupez plusieurs années, ou passez à l’échelle d’un groupe de
+communes.</p>
+<p>• Une partie du marché foncier agricole n’apparaît pas comme une
+vente classique : transmissions familiales, donations, échanges, parts
+de sociétés (GAEC, EARL…), et surtout fermage, qui concerne la majorité
+des terres exploitées.</p>
+<p>• Certaines ventes se font à des prix sans rapport avec l’usage
+agricole (terrain qui pourrait devenir constructible, agrément,
+résidence secondaire). Repérez les valeurs extrêmes avant de faire des
+moyennes, et préférez la médiane.</p>
+<p>• Les SAFER publient chaque année des prix de référence des terres et
+prés par petite région agricole, plus fiables pour comparer :
+https://www.le-prix-des-terres.fr</p></aside>
+<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
+<p>Où la terre est-elle la plus chère : dans les fonds de vallée
+irrigables, près de Gap et des axes routiers, ou sur les coteaux ?
+Quelle part des ventes concerne des biens avec maison, qui sortent
+souvent du marché agricole ? Que vous disent ces prix sur les
+possibilités d’installation des jeunes agriculteurs dans la zone ?</p>

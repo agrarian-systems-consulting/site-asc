@@ -1,0 +1,138 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>Une grande partie de l’agriculture de la zone dépend de l’irrigation,
+et les sécheresses récentes ont multiplié les restrictions d’eau. Vous
+allez cartographier les prélèvements d’eau pour l’irrigation et
+l’historique des arrêtés de restriction depuis 2012.</p>
+
+
+<p>• D’où vient l’eau d’irrigation de la zone : rivière, nappe, canaux
+?</p>
+
+
+<p>• Les restrictions ont-elles été plus fréquentes ces dernières
+années, et où ?</p>
+
+
+<p>• Les communes qui irriguent le plus sont-elles les plus souvent en
+restriction ?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• Agences de l’eau, BNPE (Banque nationale des prélèvements
+quantitatifs en eau) via l’API Hub’Eau : volumes prélevés par ouvrage et
+par usage (annuels, 2012-2024, France entière). <a href="https://hubeau.eaufrance.fr/page/api-prelevements-eau" rel="noopener" target="_blank">https://hubeau.eaufrance.fr/page/api-prelevements-eau</a></p>
+
+
+<p>• Ministère de la Transition écologique, Donnée sécheresse VigiEau :
+arrêtés de restriction et historique par commune (depuis 2012, France
+entière). <a href="https://www.data.gouv.fr/datasets/donnee-secheresse-vigieau/" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/donnee-secheresse-vigieau/</a></p>
+
+
+<p>• Agreste, recensement agricole 2020 par commune (France entière) :
+part de la SAU irrigable. <a href="https://stats.agriculture.gouv.fr/cartostat/" rel="noopener" target="_blank">https://stats.agriculture.gouv.fr/cartostat/</a></p>
+
+
+<p>• IGN, Registre parcellaire graphique (RPG, analyse 9 ; par région).
+<a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
+
+
+<p>Si un téléchargement échoue, les données de la zone sont dans le
+dossier Données de secours de cette analyse (voir son LISEZMOI).</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<p>Prairies irriguées, cultures fourragères, maïs, jardins : une grande
+partie de l’agriculture de la zone d’étude dépend de l’eau d’irrigation,
+venue des canaux alimentés par le Drac et les torrents, des rivières ou
+des forages. Les sécheresses de ces dernières années ont multiplié les
+arrêtés de restriction d’eau. Dans cette analyse, nous allons
+cartographier les prélèvements d’eau pour l’irrigation et l’historique
+des restrictions.</p>
+<h3 id="les-donnees">Les données</h3>
+<p>• <strong>La BNPE</strong> (Banque nationale des prélèvements
+quantitatifs en eau) : les volumes d’eau prélevés chaque année par
+ouvrage (forage, prise en rivière, canal), déclarés aux agences de
+l’eau, avec leur usage (irrigation, eau potable, industrie). Accessible
+par l’API Hub’Eau :
+https://hubeau.eaufrance.fr/page/api-prelevements-eau</p>
+<p>• <strong>VigiEau</strong> : les arrêtés préfectoraux de restriction
+d’eau en période de sécheresse, par zone d’alerte et par commune, depuis
+2012 : https://www.data.gouv.fr/datasets/donnee-secheresse-vigieau/ . Le
+site https://vigieau.gouv.fr permet de connaître les restrictions en
+vigueur à une adresse.</p>
+<p>• Le recensement agricole 2020 (part de la SAU irrigable par commune)
+et le RPG (analyse 9).</p>
+<p>Les fichiers de la zone sont sur la clé USB : <span class="ui">bnpe_ouvrages_05.csv</span>, <span class="ui">bnpe_chroniques_irrigation_05.csv</span>
+dans le dossier Irrigation, et <span class="ui">vigieau_arretes_04_05_26_84.csv</span>,
+<span class="ui">vigieau_historique_communes_zoi_jours.csv</span>
+et <span class="ui">vigieau_jours_restriction_par_commune_annee.csv</span>
+dans le dossier Sécheresse. Ces deux derniers fichiers ont été extraits
+pour la zone de l’historique national de VigiEau (un fichier de 12 Go
+!).</p>
+<h3 id="cartographier-les-prelevements-pour-lirrigation">Cartographier les prélèvements pour l’irrigation</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger bnpe_chroniques_irrigation_05.csv comme couche de texte délimité :
+chaque ligne est le volume prélevé une année par un ouvrage, avec ses
+coordonnées (<span class="ui">champ X</span>
+<span class="ui">longitude</span>, <span class="ui">champ Y</span> <span class="ui">latitude</span>, SCR <span class="ui">EPSG:4326</span>). Toute la zone
+d’étude est dans les Hautes-Alpes : ce seul fichier suffit, il n’y a
+rien à fusionner.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Filtrer sur une année récente : clic droit &gt; <span class="ui">Filtrer…</span> et saisir <span class="ui">"annee" = 2022</span> (essayez aussi
+d’autres années).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Faire une carte en symboles proportionnels au volume prélevé
+(colonne <span class="ui">volume</span>, en
+m³).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Pour savoir si l’eau vient d’une rivière ou d’une nappe, joindre
+les fichiers <span class="ui">bnpe_ouvrages</span> (colonne <span class="ui">libelle_type_milieu</span>) sur le
+champ <span class="ui">code_ouvrage</span>, et
+colorer les symboles selon le type de milieu.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Avec <span class="ui">Statistiques par
+catégories</span>, calculer le volume total prélevé pour l’irrigation
+par commune, et le comparer à la SAU irrigable du recensement agricole :
+combien de m³ par hectare irrigable ?</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Dans un tableur, faire le graphique des volumes prélevés chaque
+année sur la zone : les années sèches se voient-elles ?</div></div>
+<h3 id="cartographier-lhistorique-des-restrictions">Cartographier l’historique des restrictions</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir <span class="ui">vigieau_historique_communes_zoi_jours.csv</span>
+dans un tableur pour comprendre sa structure : une ligne par commune et
+par jour où une restriction était en vigueur depuis 2012, avec le niveau
+(vigilance, alerte, alerte renforcée, crise) pour les eaux
+superficielles (rivières, canaux), les eaux souterraines (nappes) et
+l’eau potable. C’est le niveau pour les eaux superficielles et
+souterraines qui concerne l’irrigation.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Le fichier <span class="ui">vigieau_jours_restriction_par_commune_annee.csv</span>
+résume ce tableau : pour chaque commune, chaque année, chaque ressource
+(<span class="ui">SUP</span> pour
+superficielle, <span class="ui">SOU</span> pour
+souterraine) et chaque niveau, le nombre de jours. Chargez-le dans
+QGIS.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Filtrez-le sur une année sèche (par exemple <span class="ui">"annee" = '2022'</span>), sur les
+eaux superficielles et sur les niveaux alerte renforcée et crise : <span class="ui">"ressource" = 'SUP' AND "niveau" IN
+('alerte_renforcee', 'crise')</span>. Puis, avec <span class="ui">Statistiques par catégories</span>
+(champ <span class="ui">nb_jours</span>,
+catégorie <span class="ui">code_insee</span>),
+calculez la somme des jours par commune.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Joindre le résultat à la <span class="ui">Zone d’étude</span> et faire une
+carte graduée.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Comparer avec la carte des prélèvements : les communes qui
+irriguent le plus sont-elles les plus souvent en restriction ? Pensez à
+l’origine de l’eau : une commune alimentée par un grand canal, comme le
+canal de Gap qui prend son eau dans le Drac, n’est pas soumise aux mêmes
+règles qu’une commune qui pompe dans un petit torrent.</div></div>
+<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
+<p>• D’où vient l’eau d’irrigation de la zone : rivière, nappe, canaux ?
+Quels systèmes de production en dépendent le plus ?</p>
+<p>• Les restrictions ont-elles été plus fréquentes ces dernières années
+? Quelles communes et quelles filières sont les plus exposées ?</p>
+<p>• Avec les projections climatiques de l’analyse 11 (plus de chaleur,
+moins de pluie l’été), quels besoins en eau peut-on attendre demain ?
+Quelles adaptations les agriculteurs rencontrés envisagent-ils
+(goutte-à-goutte, retenues, changement de cultures, variétés) ?</p>
+<p>• Les volumes BNPE sont déclarés pour les redevances de l’agence de
+l’eau : tous les prélèvements y figurent-ils ? Quelles limites cela
+pose-t-il ?</p>

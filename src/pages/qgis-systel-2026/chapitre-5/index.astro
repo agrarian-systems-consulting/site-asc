@@ -1,0 +1,36 @@
+---
+import CoursPage from '../../../components/CoursPage.astro';
+import { chapitres } from '../../../cours/qgis/chapitres';
+import { analyses } from '../../../cours/qgis/analyses';
+
+const c = chapitres.find((x) => x.slug === 'chapitre-5')!;
+const ch4 = chapitres.find((x) => x.slug === 'chapitre-4')!;
+const zip = '/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip';
+---
+
+<CoursPage
+  titrePage={`Chapitre 5 - ${c.titre} | Cours QGIS`}
+  description={c.resume}
+  fil={[{ href: '/qgis-systel-2026/', label: 'Cours QGIS' }]}
+  surtitre="Systel 2026 · Cartographie numérique · Chapitre 5"
+  titre={c.titre}
+  prec={{ href: `/qgis-systel-2026/${ch4.slug}/`, etiquette: 'Chapitre précédent', titre: `4. ${ch4.titre}` }}
+  suiv={{ href: '/qgis-systel-2026/chapitre-5/analyse-1/', etiquette: 'Première analyse', titre: `Analyse 1. ${analyses[0].titre}` }}
+>
+  <aside class="encadre telechargement">
+    <p class="encadre-titre">Projet QGIS de base</p>
+    <p>Un projet QGIS prêt à l'emploi pour démarrer les analyses ou faire la mise en forme finale de vos cartes : les 30 communes de la zone d'étude, le contour de la zone, l'altitude, l'ombrage et la pluviométrie, en Lambert 93, avec une mise en page A4 déjà prête.</p>
+    <p>Décompressez le dossier sur votre ordinateur sans séparer le fichier <span class="ui">.qgz</span> du dossier <span class="ui">donnees</span>, puis ouvrez <span class="ui">Projet de base - Chapitre 5.qgz</span>.</p>
+    <p><a class="bouton-telecharger" href={zip} download>Télécharger le projet (zip, 22 Mo)</a></p>
+  </aside>
+
+  <h2 id="analyses">Les analyses</h2>
+  <ol class="liste-analyses">
+    {analyses.map((a) => (
+      <li>
+        <span class="pastille">{a.numero}</span>
+        <a href={`/qgis-systel-2026/chapitre-5/analyse-${a.numero}/`}>{a.titre}</a>
+      </li>
+    ))}
+  </ol>
+</CoursPage>

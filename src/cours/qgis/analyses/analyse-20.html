@@ -1,0 +1,217 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>Cette analyse estime si le territoire pourrait, en théorie, nourrir
+ses habitants. Vous calculez la SAU par habitant de chaque commune, puis
+la surface nécessaire et le potentiel nourricier de la communauté de
+communes Champsaur-Valgaudemar, et vous comparez vos résultats avec ceux
+de Territoires Fertiles.</p>
+
+
+<p>• La CC Champsaur-Valgaudemar a-t-elle assez de surface agricole pour
+nourrir sa population, et avec quel régime alimentaire ?</p>
+
+
+<p>• Pour quels groupes de cultures produit-elle plus, ou moins, que ses
+besoins ?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• IGN, Registre parcellaire graphique (RPG), millésime 2024 (France,
+téléchargeable par région) : les parcelles déclarées à la PAC et leur
+groupe de cultures. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
+
+
+<p>• INSEE, population des communes (dernier millésime publié, France
+entière), diffusée par l’API Découpage administratif : champ <span class="ui">population</span> de la couche des
+communes. <a href="https://geo.api.gouv.fr" rel="noopener" target="_blank">https://geo.api.gouv.fr</a></p>
+
+
+<p>• IGN, ADMIN EXPRESS (situation 2026, France entière) : les
+communautés de communes et d’agglomération (<span class="ui">epci_2026.geojson</span>). <a href="https://geoservices.ign.fr/adminexpress" rel="noopener" target="_blank">https://geoservices.ign.fr/adminexpress</a></p>
+
+
+<p>• Les Greniers d’Abondance, Territoires Fertiles (anciennement
+CRATer), pour tout territoire de France : SAU par habitant, empreinte
+surface et potentiels nourriciers ; voir aussi la page Méthodologie. <a href="https://territoiresfertiles.fr" rel="noopener" target="_blank">https://territoiresfertiles.fr</a></p>
+
+
+<p>• MSA, statistiques sur les chefs d’exploitation et les salariés
+agricoles, souvent par canton ou par commune (pour aller plus loin). <a href="https://statistiques.msa.fr" rel="noopener" target="_blank">https://statistiques.msa.fr</a></p>
+
+
+<p>Si un téléchargement échoue, les données de la zone sont dans le
+dossier Données de secours de cette analyse (voir son LISEZMOI) ; les
+chiffres de Territoires Fertiles sont à relever sur le site.</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<p>Notre territoire pourrait-il nourrir ses habitants ? La question
+revient souvent dans les projets alimentaires territoriaux (PAT). Pour y
+répondre, des outils comme Territoires Fertiles (anciennement CRATer,
+développé par l’association Les Greniers d’Abondance) comparent la
+surface agricole d’un territoire à la surface nécessaire pour nourrir sa
+population. Dans cette analyse, nous allons refaire ces calculs
+nous-mêmes dans QGIS, puis les comparer avec les résultats de
+l’outil.</p>
+<h3 id="les-donnees-et-la-methode">Les données et la méthode</h3>
+<p>• <strong>Le RPG</strong> : les parcelles agricoles déclarées à la
+PAC, avec leur groupe de cultures (analyse 9) :
+https://geoservices.ign.fr/rpg</p>
+<p>• <strong>La population des communes</strong> (INSEE). Elle est déjà
+dans la couche des communes de la zone d’étude (champ population), issue
+de https://geo.api.gouv.fr</p>
+<p>• <strong>Les communautés de communes</strong> (EPCI) : la couche
+<span class="ui">epci_2026.geojson</span> sur
+la clé USB. Nous travaillerons sur la communauté de communes
+Champsaur-Valgaudemar.</p>
+<p>• <strong>La méthode de Territoires Fertiles</strong> :
+https://territoiresfertiles.fr/methodologie (voir les pages SAU par
+habitant, Empreintes surfaces et Potentiels nourriciers).</p>
+<p>D’après Territoires Fertiles, qui reprend une étude de Solagro (Le
+revers de notre assiette, 2019), il faut en France environ 4 000 m² de
+surface agricole par habitant pour le régime alimentaire actuel, 2 500
+m² pour un régime moins riche en produits animaux, et 1 700 m² pour un
+régime très végétal. Ce sont des moyennes nationales, qui dépendent
+aussi des sols, du climat et des pratiques agricoles.</p>
+<h3 id="calculer-la-sau-par-commune-a-partir-du-rpg">Calculer la SAU par commune à partir du RPG</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger le RPG découpé sur la zone d’étude (analyse 9).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte"><span class="ui">Vecteur &gt; Outils de
+géotraitement &gt; Intersection</span>, avec le RPG en entrée et la Zone
+d’étude (les communes) en superposition. Chaque morceau de parcelle
+reçoit le code INSEE de sa commune.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans la calculatrice de champs de la nouvelle couche, créer <span class="ui">surf_m2</span> avec <span class="ui">$area</span> (en m², puisque la
+couche est en Lambert 93).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Avec <span class="ui">GroupStats</span>
+(ou <span class="ui">Statistics by
+categories</span> (<span class="ui">Statistiques par catégories</span>)
+dans la boîte à outils, champ <span class="ui">surf_m2</span>, catégorie <span class="ui">code_insee</span>), faire la somme
+de <span class="ui">surf_m2</span> par code
+INSEE. Exporter le résultat et le joindre à la Zone d’étude.</div></div>
+<p>Attention, le RPG ne contient que les surfaces déclarées à la PAC :
+il manque une partie des petites exploitations et des parcours non
+déclarés. C’est aussi la source qu’utilise Territoires Fertiles.</p>
+<h3 id="cartographier-la-sau-par-habitant">Cartographier la SAU par habitant</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la calculatrice de champs de la Zone d’étude, créer <span class="ui">sau_hab</span> (nombre décimal) avec
+l’expression : <span class="ui">"Statistics by
+category_sum" / "population"</span> (adaptez au nom du champ joint, qui
+dépend de l’outil utilisé).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Symbologie <span class="ui">Graduée</span> sur <span class="ui">sau_hab</span>, avec des classes
+manuelles qui reprennent les seuils : moins de 1 700 m², de 1 700 à 2
+500, de 2 500 à 4 000, plus de 4 000 m² par habitant.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Choisissez une palette qui se lit facilement : par exemple du
+rouge (très en dessous des besoins) au vert foncé (largement
+au-dessus).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Ajoutez en étiquette le nom des principales villes. Comparez les
+communes urbaines (Gap, Saint-Bonnet-en-Champsaur, Chorges) et les
+communes rurales.</div></div>
+<h3 id="la-surface-necessaire-pour-nourrir-la-communaute-de-communes-champsaur-valgaudemar">La surface nécessaire pour nourrir la communauté de communes Champsaur-Valgaudemar</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger <span class="ui">epci_2026.geojson</span> et
+sélectionner la CC Champsaur-Valgaudemar (clic avec l’outil de
+sélection, ou filtre sur <span class="ui">nom_officiel</span>).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Sélectionner les communes de la Zone d’étude qui sont dans la
+communauté de communes : les limites de la communauté de communes et
+celles des communes ne tombent pas exactement les unes sur les autres,
+et « <span class="ui">est à l’intérieur</span>
+» en oublie beaucoup. Passez donc par les centroïdes : <span class="ui">Vecteur &gt; Outils de géométrie
+&gt; Centroïdes</span> sur la Zone d’étude (après la jointure, pour que
+les centroïdes gardent la SAU), puis <span class="ui">Vecteur &gt; Outils de recherche
+&gt; Sélection par localisation</span>, en sélectionnant les entités de
+Centroïdes qui sont « <span class="ui">à
+l’intérieur</span> » de la couche epci filtrée sur la CC. Vérifiez que
+toutes les communes membres sont bien dans votre zone d’étude : sinon,
+ajoutez celles qui manquent.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans la table attributaire des centroïdes (<span class="ui">afficher les entités
+sélectionnées</span>), faire la somme de la population et de la SAU
+(panneau <span class="ui">Statistiques</span>,
+en cochant « <span class="ui">Entités
+sélectionnées seulement</span> »).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Calculer, dans un tableur, la surface nécessaire pour nourrir la
+population de la CC selon les trois régimes (population × 4 000 m², × 2
+500 m², × 1 700 m²), et la comparer à sa SAU. Exprimez le résultat en
+pourcentage : SAU / surface nécessaire × 100.</div></div>
+<h3 id="le-potentiel-nourricier-par-groupe-de-cultures">Le potentiel nourricier par groupe de cultures</h3>
+<p>Avoir assez d’hectares ne suffit pas : encore faut-il produire ce que
+l’on mange. Une montagne couverte de prairies et d’estives produit de la
+viande et du lait, mais pas de céréales ni de légumes.</p>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la couche issue de l’intersection, créer un champ <span class="ui">grand_groupe</span> avec la
+calculatrice de champs, qui regroupe les codes de groupes de cultures du
+RPG (champ <span class="ui">CODE_GROUP</span>)
+en quatre grandes familles :</div></div>
+<p>• <strong>Fourrages</strong> : prairies permanentes, prairies
+temporaires, fourrage, estives et landes ;</p>
+<p>• <strong>Céréales</strong> : blé tendre, maïs, orge, autres
+céréales, riz ;</p>
+<p>• <strong>Oléoprotéagineux</strong> : colza, tournesol, autres
+oléagineux, protéagineux, légumineuses à grains ;</p>
+<p>• <strong>Fruits et légumes</strong> : vergers, fruits à coque,
+oliviers, légumes ou fleurs.</p>
+<p>Le plus simple est une expression CASE WHEN, par exemple : <span class="ui">CASE WHEN "CODE_GROUP" IN
+('16','17','18','19') THEN 'Fourrages' WHEN "CODE_GROUP" IN
+('1','2','3','4','14') THEN 'Céréales' WHEN "CODE_GROUP" IN
+('5','6','7','8','15') THEN 'Oléoprotéagineux' WHEN "CODE_GROUP" IN
+('20','22','23','25') THEN 'Fruits et légumes' ELSE 'Autres' END</span>
+(vérifiez dans la documentation du RPG la liste des codes de votre
+millésime).</p>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Avec <span class="ui">GroupStats</span>
+(ou <span class="ui">Statistics by
+categories</span> (<span class="ui">Statistiques par
+catégories</span>)), faire la somme des surfaces par <span class="ui">grand_groupe</span> pour les
+communes de la CC Champsaur-Valgaudemar.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Sur https://territoiresfertiles.fr , rechercher la CC
+Champsaur-Valgaudemar et ouvrir le diagnostic. Relever, pour chaque
+groupe de cultures, la surface nécessaire pour nourrir la population
+avec le régime actuel (l’« empreinte surface »).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Pour chaque groupe, calculer le potentiel nourricier brut :
+surface cultivée dans la CC / surface nécessaire × 100. Un résultat
+supérieur à 100 % veut dire que le territoire produit en théorie plus
+qu’il ne consomme pour ce groupe.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Faire un graphique en barres des quatre potentiels nourriciers.
+Pour faire ce graphique dans QGIS plutôt que dans le tableur :
+enregistrez le petit tableau des résultats (une ligne par année ou par
+catégorie, une colonne par valeur) au format CSV, puis ajoutez-le dans
+QGIS par <span class="ui">Couche &gt; Ajouter
+une couche &gt; Ajouter une couche de texte délimité</span>, en cochant
+<span class="ui">Pas de géométrie</span>. Il
+apparaît comme une table dans le panneau des couches, et l’extension
+<span class="ui">DataPlotly</span> peut en
+faire un graphique (voir le chapitre 3, « Calculer les pentes et faire
+un graphique dans QGIS »). Ici : type <span class="ui">Bar Plot</span>, <span class="ui">Champ X</span> : le grand groupe,
+<span class="ui">Y field</span> : le potentiel
+nourricier en %.</div></div>
+<h3 id="comparer-avec-territoires-fertiles">Comparer avec Territoires Fertiles</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Relever sur Territoires Fertiles la SAU par habitant et les
+potentiels nourriciers de la CC, et les comparer avec vos propres
+calculs.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Lister les raisons possibles des écarts : millésime du RPG,
+surfaces prises en compte (SAU productive ou non : jachères, estives…),
+population de référence, découpage des communes, nomenclature des
+groupes de cultures… Lisez la page méthodologie pour vérifier vos
+hypothèses.</div></div>
+<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
+<p>• La CC Champsaur-Valgaudemar a-t-elle en théorie assez de surface
+pour nourrir ses habitants ? Avec quel régime alimentaire ?</p>
+<p>• Pour quels groupes de cultures le territoire est-il excédentaire,
+et pour lesquels dépend-il de l’extérieur ? Est-ce étonnant pour un
+territoire d’élevage de montagne ?</p>
+<p>• Un potentiel nourricier élevé veut-il dire que les habitants
+mangent local ? Où partent le lait, les veaux et les agneaux du
+Champsaur ?</p>
+<p>• Quelles limites voyez-vous à ces indicateurs (rendements locaux,
+eau, sols, transformation, échanges entre territoires) ?</p>
+<h3 id="pour-aller-plus-loin-les-donnees-de-la-msa">Pour aller plus loin : les données de la MSA</h3>
+<p>La Mutualité sociale agricole publie en open data des statistiques
+sur les chefs d’exploitation et les salariés agricoles, souvent par
+canton ou par commune : https://statistiques.msa.fr . Vous pouvez par
+exemple cartographier :</p>
+<p>• le nombre d’installations rapporté au nombre de chefs
+d’exploitation (le renouvellement des générations) ;</p>
+<p>• l’emploi salarié agricole comparé au nombre de chefs (les filières
+qui emploient le plus de salariés, comme le maraîchage ou
+l’horticulture) ;</p>
+<p>• l’âge des chefs d’exploitation et la part des plus de 55 ans (le
+vieillissement et les départs à venir).</p>

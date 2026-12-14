@@ -1,0 +1,140 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>Cette analyse cartographie les espaces naturels protégés et
+inventoriés de la zone d’étude, du Parc national des Écrins aux ZNIEFF.
+Vous mesurez ensuite la part de la surface agricole située dans les
+sites Natura 2000, par type de culture et par commune.</p>
+
+
+<p>• Quelle part de la surface agricole se trouve dans un site Natura
+2000 ?</p>
+
+
+<p>• Quels types de surfaces agricoles sont les plus concernés ?</p>
+
+
+<p>• Quels zonages peuvent contraindre une exploitation, et lesquels ne
+sont que des inventaires ?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• MNHN (INPN, PatriNat) et ONF, espaces protégés et inventoriés :
+Natura 2000, parcs, réserves, arrêtés de biotope, ZNIEFF, forêts
+publiques (situation de décembre 2026, France entière) ; aussi en flux
+WFS sur la Géoplateforme (couches <span class="ui">patrinat_…</span>). <a href="https://www.data.gouv.fr/datasets/inpn-donnees-du-programme-espaces-proteges" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/inpn-donnees-du-programme-espaces-proteges</a></p>
+
+
+<p>• IGN, Registre parcellaire graphique (RPG), millésime 2024 (France,
+téléchargeable par région) : les parcelles déclarées à la PAC et leur
+groupe de cultures. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
+
+
+<p>Si un téléchargement échoue, les données de la zone sont dans le
+dossier Données de secours de cette analyse (voir son LISEZMOI).</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<p>La zone d’étude est riche en espaces naturels reconnus : Parc
+national des Écrins, réserves naturelles comme celle de la haute vallée
+de la Séveraisse, sites Natura 2000, ZNIEFF… Ces zonages n’ont pas tous
+la même portée : certains imposent des règles, d’autres sont des
+inventaires. Beaucoup concernent des terres agricoles et des parcours,
+et les agriculteurs y sont souvent des acteurs de la gestion des
+milieux. Dans cette analyse, nous allons les cartographier et mesurer la
+part du territoire agricole concernée.</p>
+<h3 id="les-donnees">Les données</h3>
+<p>L’Inventaire national du patrimoine naturel (INPN,
+https://inpn.mnhn.fr) publie les contours de tous les espaces protégés
+et inventoriés. On peut les télécharger ou les charger directement dans
+QGIS depuis la Géoplateforme de l’IGN par un flux WFS. Les couches de la
+zone d’étude sont aussi sur la clé USB, dans un seul fichier : <span class="ui">espaces_proteges_zoi_2026.gpkg</span>.</p>
+<p>Ce que contient le fichier :</p>
+<p>• <strong>Natura 2000</strong> : les sites de la directive Habitats
+(<span class="ui">natura2000_sic_zsc</span>) et
+de la directive Oiseaux (<span class="ui">natura2000_zps</span>). Le réseau
+européen de sites où l’on doit maintenir les habitats et les espèces,
+avec des contrats et des mesures agro-environnementales possibles.</p>
+<p>• <strong>Parc national</strong> (<span class="ui">parc_national_coeur</span>) : le
+Parc national des Écrins, créé en 1973. La couche contient son cœur, où
+une réglementation s’applique, et son aire d’adhésion, formée des
+communes qui ont signé la charte du parc.</p>
+<p>• <strong>Parcs naturels régionaux</strong> (<span class="ui">pnr</span>) et
+<strong>géoparcs</strong> (<span class="ui">geoparc</span>) : des territoires de
+projet avec une charte. Ces couches contiennent aussi des parcs voisins
+de la zone : vérifiez s’ils la touchent.</p>
+<p>• <strong>Réserves naturelles</strong> et <strong>arrêtés de
+protection de biotope</strong> : les protections réglementaires les plus
+fortes.</p>
+<p>• <strong>ZNIEFF</strong> de type 1 et 2 (zones naturelles d’intérêt
+écologique, faunistique et floristique) : un inventaire scientifique,
+sans règle propre, mais pris en compte dans les projets
+d’aménagement.</p>
+<p>• <strong>Forêts publiques</strong> gérées par l’ONF (<span class="ui">forets_publiques_onf</span>).</p>
+<h3 id="charger-les-couches">Charger les couches</h3>
+<p>Méthode 1, avec le fichier de la clé USB : glisser-déposer <span class="ui">espaces_proteges_zoi_2026.gpkg</span>
+dans QGIS. Une fenêtre vous demande quelles couches charger :
+sélectionnez-les toutes.</p>
+<p>Méthode 2, directement depuis la Géoplateforme :</p>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
+une couche &gt; Ajouter une couche WFS / OGC API - Entités</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Cliquer sur <span class="ui">Nouveau</span>. <span class="ui">Nom</span> : <span class="ui">Géoplateforme</span>. <span class="ui">URL</span> :
+https://data.geopf.fr/wfs/ows . Cliquer sur <span class="ui">OK</span> puis <span class="ui">Connexion</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans la liste, chercher <span class="ui">patrinat</span> : vous trouvez les
+couches de l’INPN (<span class="ui">patrinat_sic</span>, <span class="ui">patrinat_zps</span>, <span class="ui">patrinat_pnr</span>, <span class="ui">patrinat_znieff1</span>…).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Cocher <span class="ui">Ne demander que
+les entités qui intersectent l’emprise courante</span>, zoomer sur la
+zone d’étude, sélectionner une couche et cliquer sur <span class="ui">Ajouter</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Pour garder les données, clic droit sur la couche &gt; <span class="ui">Exporter &gt; Sauvegarder les
+entités sous…</span> au format <span class="ui">GeoPackage</span>.</div></div>
+<h3 id="faire-la-carte-des-espaces-proteges">Faire la carte des espaces protégés</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Mettez les zonages dans l’ordre, du plus large en bas (PNR, ZNIEFF
+2) au plus petit en haut (réserves, arrêtés de biotope).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Pour les grands zonages (PNR, géoparc), utilisez seulement un
+contour épais et sans remplissage : clic droit &gt; <span class="ui">Propriétés &gt; Symbologie &gt;
+Remplissage simple</span>, <span class="ui">Style de remplissage</span> : <span class="ui">Pas de remplissage</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Pour Natura 2000, utilisez des hachures pour distinguer les sites
+Oiseaux et Habitats qui se superposent souvent (<span class="ui">Style de remplissage</span> : <span class="ui">hachures diagonales</span>).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Ajoutez des étiquettes avec le nom des sites (onglet <span class="ui">Étiquettes</span>, <span class="ui">Étiquettes simples</span>, <span class="ui">valeur</span> : le champ du
+nom).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Faites une mise en page avec une légende claire, comme au chapitre
+4.</div></div>
+<h3 id="mesurer-la-part-de-la-surface-agricole-concernee">Mesurer la part de la surface agricole concernée</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger le RPG (les parcelles agricoles déclarées à la PAC, voir
+analyse 9), découpé sur la zone d’étude.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Fusionner les deux couches Natura 2000 en une seule : <span class="ui">Vecteur &gt; Outils de gestion de
+données &gt; Fusionner des couches vecteur</span>, puis <span class="ui">Vecteur &gt; Outils de géotraitement
+&gt; Regrouper</span> (<span class="ui">Dissolve</span>) pour supprimer les
+superpositions.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte"><span class="ui">Vecteur &gt; Outils de
+géotraitement &gt; Intersection</span>, avec le RPG en entrée et la
+couche Natura 2000 regroupée en superposition. Chaque morceau de
+parcelle situé dans un site Natura 2000 est gardé.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Dans la calculatrice de champs de la couche obtenue, créer <span class="ui">surf_ha</span> avec <span class="ui">$area / 10000</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Avec <span class="ui">GroupStats</span>,
+faire la somme de <span class="ui">surf_ha</span> par type de culture
+(colonne du groupe de cultures). Faites de même sur le RPG complet pour
+pouvoir calculer des pourcentages.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Recommencez par commune (en croisant aussi avec la <span class="ui">Zone d’étude</span>) pour
+cartographier la part de la SAU en Natura 2000 dans chaque commune.</div></div>
+<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
+<p>• Quels types de cultures ou de surfaces se trouvent surtout dans les
+sites Natura 2000 : des prairies et des parcours, des alpages, des
+cultures ? Qu’est-ce que cela dit du rôle de l’élevage dans l’entretien
+de ces milieux ?</p>
+<p>• Quelle différence faites-vous entre un inventaire (ZNIEFF), un
+territoire de projet (PNR, géoparc) et une protection réglementaire
+(réserve, arrêté de biotope) ? Lesquels peuvent contraindre une
+exploitation ?</p>
+<p>• Le Valgaudemar et le Champsaur ont des sites Natura 2000 et une
+partie de leur territoire dans le cœur du Parc national des Écrins.
+Quels milieux et quelles espèces y sont protégés, et quels liens avec
+l’agriculture (prairies de fauche, alpages, pastoralisme) ? Cherchez la
+fiche des sites sur le site de l’INPN.</p>
+<p>• Les agriculteurs rencontrés sur le terrain voient-ils ces zonages
+comme une contrainte, une opportunité (aides, valorisation) ou ne les
+connaissent-ils pas ?</p>
