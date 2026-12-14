@@ -1,54 +1,29 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Cette analyse estime si le territoire pourrait, en théorie, nourrir
 ses habitants. Vous calculez la SAU par habitant de chaque commune, puis
 la surface nécessaire et le potentiel nourricier de la communauté de
 communes Champsaur-Valgaudemar, et vous comparez vos résultats avec ceux
 de Territoires Fertiles.</p>
-
-
 <p>• La CC Champsaur-Valgaudemar a-t-elle assez de surface agricole pour
 nourrir sa population, et avec quel régime alimentaire ?</p>
-
-
 <p>• Pour quels groupes de cultures produit-elle plus, ou moins, que ses
 besoins ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• IGN, Registre parcellaire graphique (RPG), millésime 2024 (France,
 téléchargeable par région) : les parcelles déclarées à la PAC et leur
 groupe de cultures. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
-
-
 <p>• INSEE, population des communes (dernier millésime publié, France
 entière), diffusée par l’API Découpage administratif : champ <span class="ui">population</span> de la couche des
 communes. <a href="https://geo.api.gouv.fr" rel="noopener" target="_blank">https://geo.api.gouv.fr</a></p>
-
-
 <p>• IGN, ADMIN EXPRESS (situation 2026, France entière) : les
 communautés de communes et d’agglomération (<span class="ui">epci_2026.geojson</span>). <a href="https://geoservices.ign.fr/adminexpress" rel="noopener" target="_blank">https://geoservices.ign.fr/adminexpress</a></p>
-
-
 <p>• Les Greniers d’Abondance, Territoires Fertiles (anciennement
 CRATer), pour tout territoire de France : SAU par habitant, empreinte
 surface et potentiels nourriciers ; voir aussi la page Méthodologie. <a href="https://territoiresfertiles.fr" rel="noopener" target="_blank">https://territoiresfertiles.fr</a></p>
-
-
 <p>• MSA, statistiques sur les chefs d’exploitation et les salariés
 agricoles, souvent par canton ou par commune (pour aller plus loin). <a href="https://statistiques.msa.fr" rel="noopener" target="_blank">https://statistiques.msa.fr</a></p>
 
-
-<p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_20_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 7 Mo ; voir son LISEZMOI) ; les
-chiffres de Territoires Fertiles sont à relever sur le site.</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
 
 <p>Notre territoire pourrait-il nourrir ses habitants ? La question
 revient souvent dans les projets alimentaires territoriaux (PAT). Pour y
@@ -58,7 +33,7 @@ surface agricole d’un territoire à la surface nécessaire pour nourrir sa
 population. Dans cette analyse, nous allons refaire ces calculs
 nous-mêmes dans QGIS, puis les comparer avec les résultats de
 l’outil.</p>
-<h3 id="les-donnees-et-la-methode">Les données et la méthode</h3>
+</section><h3 id="les-donnees-et-la-methode">Les données et la méthode</h3>
 <p>• <strong>Le RPG</strong> : les parcelles agricoles déclarées à la
 PAC, avec leur groupe de cultures (analyse 9) :
 https://geoservices.ign.fr/rpg</p>
@@ -215,3 +190,9 @@ qui emploient le plus de salariés, comme le maraîchage ou
 l’horticulture) ;</p>
 <p>• l’âge des chefs d’exploitation et la part des plus de 55 ans (le
 vieillissement et les départs à venir).</p>
+<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_20_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 7 Mo ; voir son LISEZMOI) ; les
+chiffres de Territoires Fertiles sont à relever sur le site.</p><p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

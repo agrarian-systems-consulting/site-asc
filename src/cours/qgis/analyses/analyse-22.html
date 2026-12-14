@@ -1,51 +1,27 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Cette analyse teste une idée répandue : les moutons seraient « en
 haut », les vaches et les cultures « en bas ». Vous calculez l’altitude
 des communes et des élevages, vous la mettez en relation avec les
 cheptels du recensement agricole, puis vous suivez l’élevage laitier
 depuis 2000.</p>
-
-
 <p>• Les différents élevages se répartissent-ils selon l’altitude ?</p>
-
-
 <p>• L’altitude moyenne d’une commune est-elle un bon indicateur ?</p>
-
-
 <p>• Comment l’élevage laitier a-t-il évolué depuis 2000 ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• IGN, BD ALTI 25 m (Hautes-Alpes 2021 et Isère 2020, diffusée par
 département) : le modèle numérique de terrain. <a href="https://geoservices.ign.fr/bdalti" rel="noopener" target="_blank">https://geoservices.ign.fr/bdalti</a></p>
-
-
 <p>• Agreste, recensement agricole 2020, indicateurs par commune (France
 entière) : cheptels, nombre d’exploitations, orientation dominante
 (<span class="ui">ra2020_indicateurs_communes_zoi.csv</span>).
 <a href="https://stats.agriculture.gouv.fr/cartostat/" rel="noopener" target="_blank">https://stats.agriculture.gouv.fr/cartostat/</a></p>
-
-
 <p>• Agreste, recensements agricoles 2000 et 2010, cheptels par commune
 (communes de 2010, France entière) (<span class="ui">ra2000_2010_cheptel_communes_geo2010.csv</span>).
 <a href="https://www.data.gouv.fr/datasets/agreste-donnees-communales-du-recensement-agricole-cartographie-2020-et-tableaux-interactifs-historiques" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/agreste-donnees-communales-du-recensement-agricole-cartographie-2020-et-tableaux-interactifs-historiques</a></p>
-
-
 <p>• INSEE, répertoire SIRENE, stock et géolocalisation des
 établissements (décembre 2026, France entière) : les établissements
 agricoles et leur code NAF (<span class="ui">sirene_agri_zoi_2026.csv</span>). <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret</a></p>
 
-
-<p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_22_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 10 Mo ; voir son LISEZMOI).</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
 
 <p>On entend souvent dire que les moutons sont « en haut » et les vaches
 ou les cultures « en bas ». Dans cette analyse, vous allez tester cette
@@ -55,7 +31,7 @@ agricole. Vous regarderez aussi l’évolution de l’élevage laitier depuis
 2000.</p>
 <p>Il est conseillé d’avoir fait l’analyse 4 (populations animales)
 avant celle-ci.</p>
-<h3 id="les-donnees">Les données</h3>
+</section><h3 id="les-donnees">Les données</h3>
 <p>• <strong>Le MNT</strong> de la BD ALTI 25 m (<span class="ui">mnt25_zoi_l93.tif</span>, dossier
 Relief de la clé USB).</p>
 <p>• <strong>Le recensement agricole 2020</strong> par commune (<span class="ui">ra2020_indicateurs_communes_zoi.csv</span>,
@@ -188,3 +164,8 @@ départs à la retraite) ? Interrogez les éleveurs rencontrés.</p>
 <p>• Que deviennent les prairies et les bâtiments quand un élevage
 laitier s’arrête ? Faites le lien avec l’analyse 23 sur
 l’enfrichement.</p>
+<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_22_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 10 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

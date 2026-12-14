@@ -1,55 +1,28 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Cette analyse compare les deux faces des vallées : l’adret, tourné
 vers le sud, et l’ubac, tourné vers le nord. Vous calculez l’exposition
 à partir du relief, construisez une carte complète de l’occupation du
 sol, puis comparez la composition de chaque face, en commençant par le
 Valgaudemar.</p>
-
-
 <p>• Quelles occupations du sol distinguent l’adret de l’ubac ?</p>
-
-
 <p>• L’opposition est-elle la même dans le Valgaudemar, le Champsaur et
 le bassin de Gap ?</p>
-
-
 <p>• Quelle part de l’écart s’explique par l’altitude ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• IGN, BD ALTI 25 m (Hautes-Alpes 2021 et Isère 2020, diffusée par
 département) : le modèle numérique de terrain, pour calculer la pente et
 l’exposition. <a href="https://geoservices.ign.fr/bdalti" rel="noopener" target="_blank">https://geoservices.ign.fr/bdalti</a></p>
-
-
 <p>• Corine Land Cover, millésime 2018 (Copernicus, Europe ; diffusé en
 France par le SDES) : l’occupation du sol de toute la zone (couche <span class="ui">clc2018</span>). <a href="https://www.statistiques.developpement-durable.gouv.fr/corine-land-cover-0" rel="noopener" target="_blank">https://www.statistiques.developpement-durable.gouv.fr/corine-land-cover-0</a></p>
-
-
 <p>• IGN, Registre parcellaire graphique (RPG), millésime 2024 (France,
 téléchargeable par région) : les surfaces déclarées à la PAC et leur
 groupe de cultures. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
-
-
 <p>• IGN, BD Forêt version 2 (Hautes-Alpes, 2015 ; diffusée par
 département) : les formations boisées et les landes (champ <span class="ui">TFV_G11</span>). <a href="https://geoservices.ign.fr/bdforet" rel="noopener" target="_blank">https://geoservices.ign.fr/bdforet</a></p>
-
-
 <p>• IGN, BD TOPO (2026, diffusée par département) : bâtiments et
 lieux-dits (pour aller plus loin). <a href="https://geoservices.ign.fr/bdtopo" rel="noopener" target="_blank">https://geoservices.ign.fr/bdtopo</a></p>
 
-
-<p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_21_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 67 Mo ; voir son LISEZMOI), sauf la
-BD TOPO, à télécharger à part.</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
 
 <p>En montagne, deux versants d’une même vallée peuvent avoir des
 paysages très différents. L’adret, tourné vers le sud, reçoit beaucoup
@@ -66,7 +39,7 @@ est net : le Valgaudemar, la vallée de la Séveraisse, orientée d’est en
 ouest entre La Chapelle-en-Valgaudémar et Saint-Firmin. Vous comparerez
 ensuite avec le Champsaur, où la vallée du Drac est plus large et change
 d’orientation, et avec le bassin de Gap.</p>
-<h3 id="les-donnees">Les données</h3>
+</section><h3 id="les-donnees">Les données</h3>
 <p>• <strong>La BD ALTI 25 m</strong> de l’IGN, déjà utilisée au
 chapitre 3 : le MNT de la zone (<span class="ui">mnt25_zoi_l93.tif</span>) et les
 pentes (<span class="ui">pente_zoi_l93.tif</span>) sont dans
@@ -112,9 +85,7 @@ deviennent très lisibles.</div></div>
 raster</span> (<span class="ui">Raster &gt;
 Calculatrice raster</span>).</div></div>
 <div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Saisir l’expression suivante, en adaptant le nom des couches :</div></div>
-
 <pre><code>("pente@1" &gt;= 3) * ( 1 * ("exposition@1" &gt;= 135 AND "exposition@1" &lt; 225) + 2 * ("exposition@1" &gt;= 315 OR "exposition@1" &lt; 45) + 3 * (("exposition@1" &gt;= 45 AND "exposition@1" &lt; 135) OR ("exposition@1" &gt;= 225 AND "exposition@1" &lt; 315)) )</code></pre>
-
 <div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Le résultat vaut 1 pour l’adret (versants tournés vers le sud, de
 135 à 225°), 2 pour l’ubac (vers le nord, de 315 à 45°), 3 pour les
 versants intermédiaires (est et ouest) et 0 pour les zones plates.
@@ -165,9 +136,7 @@ Enregistrez <span class="ui">clc.tif</span>,
 <div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Dans la calculatrice raster, combiner les trois rasters en donnant
 la priorité au plus précis : le RPG, puis la BD Forêt, puis Corine. Le
 bâti de Corine passe par-dessus tout. Enregistrez <span class="ui">occ.tif</span> :</div></div>
-
 <pre><code>("clc@1" = 1) * 1 + ("clc@1" != 1) * ( ("rpg@1" &gt; 0) * "rpg@1" + ("rpg@1" = 0) * ( ("foret@1" &gt; 0) * "foret@1" + ("foret@1" = 0) * "clc@1" ) )</code></pre>
-
 <div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Symbologie <span class="ui">Valeurs
 uniques (palette)</span> avec une couleur par code, puis comparez <span class="ui">occ.tif</span> avec l’imagerie
 aérienne sur le Valgaudemar : la carte est-elle crédible ?</div></div>
@@ -308,3 +277,9 @@ pourrait-il devenir un handicap pour certaines productions (sécheresse,
 coups de chaleur, gel tardif après un démarrage précoce de la
 végétation) ? Les éleveurs et les agriculteurs rencontrés en parlent-ils
 ?</p>
+<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_21_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 67 Mo ; voir son LISEZMOI), sauf la
+BD TOPO, à télécharger à part.</p><p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

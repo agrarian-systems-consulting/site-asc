@@ -1,70 +1,37 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Cette analyse retrace l’histoire de l’irrigation dans la zone : les
 canaux gravitaires hérités, gérés par des associations syndicales
 autorisées (ASA), puis l’aspersion, le goutte-à-goutte et les retenues
 collinaires. Vous cartographiez cet héritage et l’évolution des surfaces
 irriguées et des prélèvements.</p>
-
-
 <p>• Où se trouve l’héritage gravitaire dans la zone ?</p>
-
-
 <p>• Comment ont évolué les surfaces irriguées et les volumes prélevés
 ?</p>
-
-
 <p>• À quoi servent les retenues collinaires ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• Agreste, recensement agricole 2020, indicateurs par commune (France
 entière) : SAU et parts de SAU irriguée et irrigable (<span class="ui">partirrig20_</span>, <span class="ui">partirrigab20_</span>). <a href="https://stats.agriculture.gouv.fr/cartostat/" rel="noopener" target="_blank">https://stats.agriculture.gouv.fr/cartostat/</a></p>
-
-
 <p>• Agreste, recensements agricoles 2000 et 2010 : SAU et SAU irriguée
 par commune (communes de 2010, France entière). <a href="https://www.data.gouv.fr/datasets/agreste-donnees-communales-du-recensement-agricole-cartographie-2020-et-tableaux-interactifs-historiques" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/agreste-donnees-communales-du-recensement-agricole-cartographie-2020-et-tableaux-interactifs-historiques</a></p>
-
-
 <p>• DRAAF PACA, Agreste PACA n° 126 (mai 2022) : l’irrigation en
 Provence-Alpes-Côte d’Azur de 1970 à 2020, par région et par
 département. <a href="https://draaf.paca.agriculture.gouv.fr/IMG/pdf/126_paca_irrigation.pdf" rel="noopener" target="_blank">https://draaf.paca.agriculture.gouv.fr/IMG/pdf/126_paca_irrigation.pdf</a></p>
-
-
 <p>• IGN, BD TOPO, thème hydrographie (2026, diffusée par département) :
 tronçons hydrographiques (canaux et fossés) et surfaces hydrographiques
 (retenues, réservoirs et bassins). <a href="https://geoservices.ign.fr/bdtopo" rel="noopener" target="_blank">https://geoservices.ign.fr/bdtopo</a></p>
-
-
 <p>• INSEE, répertoire SIRENE (décembre 2026, France entière) : les
 associations syndicales autorisées (catégorie juridique 7321) et la
 commune de leur siège. <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret</a></p>
-
-
 <p>• OFB, Banque nationale des prélèvements quantitatifs en eau (BNPE),
 via l’API Hub’Eau prélèvements (France entière) : volumes prélevés
 chaque année par ouvrage depuis 2012. <a href="https://hubeau.eaufrance.fr/page/api-prelevements-eau" rel="noopener" target="_blank">https://hubeau.eaufrance.fr/page/api-prelevements-eau</a></p>
-
-
 <p>• IGN, Registre parcellaire graphique (RPG), millésime 2024 (France,
 téléchargeable par région) : les parcelles déclarées à la PAC et leurs
 cultures. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
-
-
 <p>• IGN, carte d’État-major et photos aériennes de 1950-1965 à
 aujourd’hui, en flux WMS de la Géoplateforme (France entière). <a href="https://data.geopf.fr/wms-r/wms" rel="noopener" target="_blank">https://data.geopf.fr/wms-r/wms</a></p>
 
-
-<p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_24_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 13 Mo ; voir son LISEZMOI) ; les
-cartes et photos anciennes restent à afficher en flux.</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
 
 <p>Bien avant les forages et le goutte-à-goutte, les paysans des Alpes
 du Sud ont capté l’eau des torrents et des rivières par des canaux qui
@@ -79,7 +46,7 @@ cette analyse, vous allez cartographier cet héritage et son
 évolution.</p>
 <p>L’analyse 17 (sécheresse et irrigation) est complémentaire : elle
 traite des prélèvements récents et des restrictions d’eau.</p>
-<h3 id="les-donnees">Les données</h3>
+</section><h3 id="les-donnees">Les données</h3>
 <p>• <strong>Les recensements agricoles</strong> : la part de la SAU
 irriguée par commune en 2010, avec son évolution depuis 2000 (<span class="ui">ra2000_2010_irrigation_communes_geo2010.csv</span>,
 dossier Irrigation de la clé USB), et en 2020 la part de la SAU irriguée
@@ -223,3 +190,9 @@ long des canaux ?</p>
 <p>• Les retenues collinaires sont-elles une solution d’adaptation au
 changement climatique (analyse 11) ? Quels débats suscitent-elles ?
 Qu’en disent les agriculteurs et les ASA rencontrés ?</p>
+<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_24_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 13 Mo ; voir son LISEZMOI) ; les
+cartes et photos anciennes restent à afficher en flux.</p><p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

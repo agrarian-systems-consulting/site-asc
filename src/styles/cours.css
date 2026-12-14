@@ -113,3 +113,15 @@ html:has(.cours), body:has(.cours) { overflow-x: clip; }
 .cours-texte .liste-colonnes li { margin: .1rem 0; }
 .cours-texte .bloc-code pre { max-height: 24rem; overflow: auto; white-space: pre; word-break: normal; }
 .cours-texte a.lien-secours { font-weight: 600; }
+
+/* Analyses : cartes « Ce que l'on cherche » et « Sources de données » */
+.cours-texte .carte-analyse { border-radius: 8px; padding: 1.25rem 1.5rem .5rem; margin: 0 0 1.25rem; border: 1px solid; }
+.cours-texte .carte-analyse h3 { border-left: 0; padding-left: 0; margin: 0 0 .75rem; display: flex; align-items: center; gap: .6rem; font-size: 1.2rem; }
+.cours-texte .carte-analyse.objectifs { background: #EEF2F7; border-color: #C9D4E3; }
+.cours-texte .carte-analyse.sources { background: #F4F1EA; border-color: #E0D6C3; margin-bottom: 2.5rem; }
+.cours-texte .icone-carte { width: 1.6rem; height: 1.6rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.cours-texte .objectifs .icone-carte { color: #2B4C7E; }
+.cours-texte .sources .icone-carte { color: var(--color-accent-text); }
+.cours-texte .secours { background: #F7F7F5; border: 1px dashed #B8B2A6; margin-top: 3rem; }
+.cours-texte .secours .encadre-titre { color: var(--encre-2); }
+.cours-texte .secours .icone-carte { width: 1.25rem; height: 1.25rem; color: var(--encre-2); }

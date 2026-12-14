@@ -1,51 +1,27 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Une grande partie de l’agriculture de la zone dépend de l’irrigation,
 et les sécheresses récentes ont multiplié les restrictions d’eau. Vous
 allez cartographier les prélèvements d’eau pour l’irrigation et
 l’historique des arrêtés de restriction depuis 2012.</p>
-
-
 <p>• D’où vient l’eau d’irrigation de la zone : rivière, nappe, canaux
 ?</p>
-
-
 <p>• Les restrictions ont-elles été plus fréquentes ces dernières
 années, et où ?</p>
-
-
 <p>• Les communes qui irriguent le plus sont-elles les plus souvent en
 restriction ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• Agences de l’eau, BNPE (Banque nationale des prélèvements
 quantitatifs en eau) via l’API Hub’Eau : volumes prélevés par ouvrage et
 par usage (annuels, 2012-2024, France entière). <a href="https://hubeau.eaufrance.fr/page/api-prelevements-eau" rel="noopener" target="_blank">https://hubeau.eaufrance.fr/page/api-prelevements-eau</a></p>
-
-
 <p>• Ministère de la Transition écologique, Donnée sécheresse VigiEau :
 arrêtés de restriction et historique par commune (depuis 2012, France
 entière). <a href="https://www.data.gouv.fr/datasets/donnee-secheresse-vigieau/" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/donnee-secheresse-vigieau/</a></p>
-
-
 <p>• Agreste, recensement agricole 2020 par commune (France entière) :
 part de la SAU irrigable. <a href="https://stats.agriculture.gouv.fr/cartostat/" rel="noopener" target="_blank">https://stats.agriculture.gouv.fr/cartostat/</a></p>
-
-
 <p>• IGN, Registre parcellaire graphique (RPG, analyse 9 ; par région).
 <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
 
-
-<p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_17_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 571 ko ; voir son LISEZMOI).</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
 
 <p>Prairies irriguées, cultures fourragères, maïs, jardins : une grande
 partie de l’agriculture de la zone d’étude dépend de l’eau d’irrigation,
@@ -54,7 +30,7 @@ des forages. Les sécheresses de ces dernières années ont multiplié les
 arrêtés de restriction d’eau. Dans cette analyse, nous allons
 cartographier les prélèvements d’eau pour l’irrigation et l’historique
 des restrictions.</p>
-<h3 id="les-donnees">Les données</h3>
+</section><h3 id="les-donnees">Les données</h3>
 <p>• <strong>La BNPE</strong> (Banque nationale des prélèvements
 quantitatifs en eau) : les volumes d’eau prélevés chaque année par
 ouvrage (forage, prise en rivière, canal), déclarés aux agences de
@@ -136,3 +112,8 @@ Quelles adaptations les agriculteurs rencontrés envisagent-ils
 <p>• Les volumes BNPE sont déclarés pour les redevances de l’agence de
 l’eau : tous les prélèvements y figurent-ils ? Quelles limites cela
 pose-t-il ?</p>
+<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_17_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 571 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

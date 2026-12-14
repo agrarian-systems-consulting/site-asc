@@ -1,35 +1,19 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Cette analyse suit la répartition des exploitations de la zone entre
 classes de surface agricole utile (SAU), de moins de 20 ha à 200 ha ou
 plus, de 1970 à 2010. Elle s’appuie surtout sur des graphiques
 d’évolution des totaux de la zone.</p>
-
-
 <p>• Comment le nombre d’exploitations a-t-il évolué dans chaque classe
 de SAU ?</p>
-
-
 <p>• Quelles classes de taille gagnent ou perdent des exploitations, et
 à quel rythme ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• Agreste (ministère de l’Agriculture), tableau interactif « Nombre
 d’exploitations, SAU, UTA et PBS par tranche de SAU », code G_2003
 (recensements agricoles 1970, 1979, 1988, 2000 et 2010 ; France entière,
 par commune) : exploitations par classe de SAU. <a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2003#query/open/G_2003" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2003#query/open/G_2003</a></p>
 
-
-<p>Si le site Agreste ne répond pas ou si l’export échoue, les données
-de la zone sont dans le fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_3_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 274 ko ; voir son LISEZMOI).</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
 
 <p>Sur le site d’Agreste, il est possible de trouver plein de
 données</p>
@@ -39,11 +23,9 @@ données</p>
 Ouvrir le <span class="ui">tableau
 interactif</span> des tranches de SAU par commune :
 </div></div></div>
-
 <p>Il est possible de télécharger les données pour connaître le nombre
 d’exploitations dans chaque classe de SAU (&lt;20, 20-50, 50-100,
 100-200, 200+)</p>
-
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
 <a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2003#query/open/G_2003" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2003#query/open/G_2003</a>
 </div></div></div>
@@ -67,9 +49,7 @@ Cliquer sur le mot <span class="ui">Commune</span> qui est apparu pour
 pouvoir choisir vos communes. Ceci va ouvrir une fenêtre pour choisir
 vos communes.
 </div></div></div>
-
 <figure><img alt="" decoding="async" height="711" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image5.webp" style="max-width:min(100%, 693px)" width="1388"/></figure>
-
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
 Saisir <span class="ui">Gap</span> dans la
 barre de recherche. Et là vous allez voir que la commune n’apparaît pas…
@@ -78,13 +58,11 @@ dans la liste, il faut lui demander d’aller chercher spécifiquement
 notre commune en cliquant sur <span class="ui">Pré-filtrer sur le
 serveur</span>.
 </div></div></div>
-
 <p>Vous pourriez donc cocher ensuite <span class="ui">Gap</span>, cliquer sur la
 flèche<img alt="" class="icone" decoding="async" height="50" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image6.webp" width="56"/> pour que ça passe dans
 l’autre colonne, qui contiendra la liste des communes d’intérêt. Soit
 vous le faites une à une comme moi la première fois, soit vous prenez le
 raccourci comme moi la deuxième fois.</p>
-
 <ul class="liste-colonnes"><li>Ancelle</li><li>Aspres-lès-Corps</li><li>Aubessagne</li><li>Buissard</li><li>Chabottes</li><li>Champoléon</li><li>Chorges</li><li>Forest-Saint-Julien</li><li>Gap</li><li>La Bâtie-Neuve</li><li>La Chapelle-en-Valgaudémar</li><li>La Fare-en-Champsaur</li><li>La Motte-en-Champsaur</li><li>La Rochette</li><li>Laye</li><li>Le Glaizil</li><li>Le Noyer</li><li>Orcières</li><li>Poligny</li><li>Rabou</li><li>Saint-Bonnet-en-Champsaur</li><li>Saint-Firmin</li><li>Saint-Jacques-en-Valgodemard</li><li>Saint-Jean-Saint-Nicolas</li><li>Saint-Julien-en-Champsaur</li><li>Saint-Laurent-du-Cros</li><li>Saint-Léger-les-Mélèzes</li><li>Saint-Maurice-en-Valgodemard</li><li>Saint-Michel-de-Chaillol</li><li>Villar-Loubière</li></ul>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">
 Fermer cette fenêtre de recherche et cliquer sur <img alt="" class="icone" decoding="async" height="54" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image7.webp" width="58"/> pour modifier directement la
@@ -97,7 +75,6 @@ Costes et Saint-Eusèbe-en-Champsaur, aujourd’hui dans Aubessagne) :
 additionnez leurs valeurs à celles de leur commune nouvelle avant la
 jointure.</p>
 <h4 id="nombre-dexploitations-selon-la-classe-de-sau">Nombre d’exploitations selon la classe de SAU</h4>
-
 <pre><code>WITH
 SET [~COLUMNS_Indicateur] AS
     {[Indicateur].[Indicateur].[001]}
@@ -125,33 +102,6 @@ FROM [g_2003]
 
 WHERE
 ([Champ des exploitations].[Champ des exploitations].[001])</code></pre>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p><img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-3/image8.webp" width="140"/>
 En cliquant sur ces boutons vous pouvez exporter le tableau de
 données.</p>
@@ -170,7 +120,6 @@ Faire les graphes d’évolution directement dans votre feuille de
 calcul Excel ou LibreOffice. Dans ce cas-là, un graphique vaut mieux
 qu’une carte.
 </div></div></div>
-
 <p>Vous pouvez aussi faire ces graphiques directement dans QGIS.
 Préparez dans le tableur un petit tableau des totaux de la zone, avec
 une ligne par année et une colonne par indicateur (par exemple annee,
@@ -185,4 +134,8 @@ marker</span> : <span class="ui">Lignes</span>,
 puis <span class="ui">Créer le
 graphique</span>. Recommencez avec les autres indicateurs sans effacer
 le graphique : chaque courbe s’ajoute aux précédentes.</p>
-
+</section><aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si le site Agreste ne répond pas ou si l’export échoue, les données
+de la zone sont dans le fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_3_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 274 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

@@ -1,41 +1,23 @@
 
-<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
-
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
 <p>Cette analyse retrace l’évolution du nombre d’exploitations agricoles
 et d’actifs agricoles permanents dans les 30 communes de la zone, de
 1970 à 2010, et jusqu’à 2020 si vous avez le temps. Les données
 communales d’Agreste sont jointes aux communes dans QGIS pour
 cartographier ces évolutions.</p>
-
-
 <p>• Comment le nombre d’exploitations et d’actifs agricoles a-t-il
 évolué depuis 1970 ?</p>
-
-
 <p>• Toutes les communes de la zone ont-elles suivi la même trajectoire
 ?</p>
-
-<h3 id="sources-de-donnees">Sources de données</h3>
-
+</section><section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3>
 <p>• Agreste (ministère de l’Agriculture), tableau interactif « Actifs
 agricoles permanents par commune », code G_2005 (recensements agricoles
 1970, 1979, 1988, 2000 et 2010 ; France entière, par commune) :
 exploitations, personnes et UTA. <a href="https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_2005/detail/" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_2005/detail/</a></p>
-
-
 <p>• Agreste, tableau interactif RA2020_001 « Nombre d’exploitations,
 SAU, ETP et PBS » (recensements agricoles 2010 et 2020 ; France entière,
 par commune) : pour prolonger jusqu’à 2020 (facultatif). <a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/RA2020_001#query/open/RA2020_001" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/RA2020_001#query/open/RA2020_001</a></p>
 
-
-<p>Si le site Agreste ne répond pas ou si l’export échoue, les données
-de la zone sont dans le fichier <a class="lien-secours" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_1_donnees_secours.zip" download>Données de secours de cette analyse</a> (zip, 275 ko ; voir son LISEZMOI).</p>
-
-
-<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
-chapitre 5 (dossier <span class="ui">0 - Projet
-QGIS de base</span>, à la racine du chapitre) contient déjà les
-communes, l’altitude, la pluviométrie et une mise en page prête.</p>
 
 <p>Sur le site d’Agreste, il est possible de trouver des données sur le
 nombre d’exploitants et le nombre d’exploitations au fil du temps depuis
@@ -65,9 +47,7 @@ Cliquer sur le mot <span class="ui">Commune</span> qui est apparu pour
 pouvoir choisir vos communes. Ceci va ouvrir une fenêtre pour choisir
 vos communes.
 </div></div></div>
-
 <figure><img alt="" decoding="async" height="711" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image5.webp" style="max-width:min(100%, 693px)" width="1388"/></figure>
-
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
 Saisir <span class="ui">Gap</span> dans la
 barre de recherche. Et là vous allez voir que la commune n’apparaît pas…
@@ -76,13 +56,11 @@ dans la liste, il faut lui demander d’aller chercher spécifiquement
 notre commune en cliquant sur <span class="ui">Pré-filtrer sur le
 serveur</span>.
 </div></div></div>
-
 <p>Vous pourriez donc cocher ensuite <span class="ui">Gap</span>, cliquer sur la
 flèche<img alt="" class="icone" decoding="async" height="50" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image6.webp" width="56"/> pour que ça passe dans
 l’autre colonne, qui contiendra la liste des communes d’intérêt. Soit
 vous le faites une à une comme moi la première fois, soit vous prenez le
 raccourci comme moi la deuxième fois.</p>
-
 <ul class="liste-colonnes"><li>Ancelle</li><li>Aspres-lès-Corps</li><li>Aubessagne</li><li>Buissard</li><li>Chabottes</li><li>Champoléon</li><li>Chorges</li><li>Forest-Saint-Julien</li><li>Gap</li><li>La Bâtie-Neuve</li><li>La Chapelle-en-Valgaudémar</li><li>La Fare-en-Champsaur</li><li>La Motte-en-Champsaur</li><li>La Rochette</li><li>Laye</li><li>Le Glaizil</li><li>Le Noyer</li><li>Orcières</li><li>Poligny</li><li>Rabou</li><li>Saint-Bonnet-en-Champsaur</li><li>Saint-Firmin</li><li>Saint-Jacques-en-Valgodemard</li><li>Saint-Jean-Saint-Nicolas</li><li>Saint-Julien-en-Champsaur</li><li>Saint-Laurent-du-Cros</li><li>Saint-Léger-les-Mélèzes</li><li>Saint-Maurice-en-Valgodemard</li><li>Saint-Michel-de-Chaillol</li><li>Villar-Loubière</li></ul>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
 Fermer cette fenêtre de recherche et cliquer sur <img alt="" class="icone" decoding="async" height="54" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image7.webp" width="58"/> pour modifier directement la
@@ -95,7 +73,6 @@ Saint-Bonnet-en-Champsaur ; Les Costes et Saint-Eusèbe-en-Champsaur,
 aujourd’hui dans Aubessagne) : additionnez leurs valeurs à celles de
 leur commune nouvelle avant la jointure. La requête des données de 2020,
 plus bas, porte déjà sur les communes actuelles.</p>
-
 <pre><code>WITH
 SET [Annees] AS
     {[Année de référence].[Année de référence].[1970],
@@ -122,38 +99,11 @@ FROM [g_2005]
 
 WHERE
     ([Champ des exploitations].[Champ des exploitations].[001], [Lien avec l'exploitation].[Lien avec l'exploitation].[001])</code></pre>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">
 Lancer manuellement la requête en cliquant sur <img alt="" class="icone" decoding="async" height="58" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image8.webp" width="62"/>
 </div></div></div>
 <figure><img alt="" decoding="async" height="1312" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image9.webp" style="max-width:min(100%, 693px)" width="1384"/></figure>
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">8</span><div class="etape-texte">Exporter le tableau de données avec l’un de ces boutons. <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image10.webp" width="140"/></div></div></div>
-
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">9</span><div class="etape-texte">
 Ouvrir ce fichier de données avec Excel ou LibreOffice.
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">10</span><div class="etape-texte">
@@ -168,7 +118,6 @@ le nombre total d’exploitations agricoles dans votre zone d’étude de
 de 2020 ici : <a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/RA2020_001#query/open/RA2020_001" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/RA2020_001#query/open/RA2020_001</a>
 ou prendre le deuxième fichier dans le dossier pour avoir les données
 jusqu’à 2020.</p>
-
 <pre><code>WITH
 SET [~FILTER] AS
     {[OTEX Coef2017].[OTEX Coef2017].[0]}
@@ -183,20 +132,6 @@ SET [Geo] AS
     [Geo] ON ROWS
 FROM [ra2020_001]
 WHERE [~FILTER]</code></pre>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p>Vous pouvez également calculer la somme du nombre de chefs
 d’exploitations et coexploitants. Faire les graphes d’évolution
 directement dans votre feuille de calcul.</p>
@@ -245,7 +180,6 @@ l’extension</span>
 <p>Ceci va ajouter un sous-menu dans le menu principal de <span class="ui">QGIS &gt; Couche &gt; Ajouter une
 couche &gt; Ajouter une couche feuille de calcul</span></p>
 <figure><img alt="" decoding="async" height="1364" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image28.webp" style="max-width:min(100%, 561px)" width="1436"/></figure>
-
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
 Choisir votre fichier
 </div></div></div>
@@ -278,9 +212,7 @@ ajoutera le fichier à votre projet QGIS. Mais on ne verra rien de
 spécial dans un premier temps. Il faut joindre ce fichier aux entités
 géographiques des communes pour pouvoir les utiliser.
 </div></div></div>
-
 <figure><img alt="" decoding="async" height="1220" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image29.webp" style="max-width:min(100%, 283px)" width="840"/></figure>
-
 <h4 id="realiser-une-jointure-dans-qgis">Réaliser une jointure dans QGIS</h4>
 <p>Nous aimerions que les données dont nous disposons apparaissent dans
 la table attributaire de notre couche <span class="ui">Zone d’étude</span> pour pouvoir
@@ -327,9 +259,7 @@ Géométrie (Geometry tools)</span>
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
 Cliquer sur <span class="ui">Centroïdes</span>
 </div></div></div>
-
 <figure><img alt="" decoding="async" height="546" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image34.webp" style="max-width:min(100%, 518px)" width="1000"/></figure>
-
 <div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
 Cliquer sur les <span class="ui">trois
 petits points</span> pour nommer le fichier de sortie.
@@ -369,7 +299,6 @@ Cliquer sur <span class="ui">OK</span>
 Vous pouvez ajouter des étiquettes avec le nombre d’exploitations si
 besoin.
 </div></div></div>
-
 <figure><img alt="" decoding="async" height="890" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image24.webp" style="max-width:min(100%, 567px)" width="1132"/></figure>
 <p>Vous pouvez créer une mise en page pour chaque année de recensement
 pour voir l’évolution au fil du temps. Mais à mon avis le plus pertinent
@@ -378,7 +307,6 @@ d’exploitations ayant disparu par commune. Et éventuellement d’utiliser
 la calculatrice pour calculer la proportion des exploitations initiales
 qui ont disparu. Je vous laisse y réfléchir et le faire. Si vous ne
 voyez pas comment faire, vous pouvez continuer la lecture.</p>
-
 <h4 id="calculer-la-diminution-du-nombre-dexploitations">Calculer la diminution du nombre d’exploitations</h4>
 <p>Ouvrir la table attributaire de la <span class="ui">Zone d’étude</span></p>
 <p>Grâce à la calculatrice de champs créer un nouveau champ qui
@@ -480,3 +408,8 @@ graphique</span>.
 <figure><img alt="" decoding="async" height="350" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image47.webp" style="max-width:min(100%, 650px)" width="1520"/></figure>
 <figure><img alt="[grand]" decoding="async" height="1416" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image48.webp" style="max-width:min(100%, 650px)" width="1421"/></figure>
 <p class="legende">Figure 2 : Le graphique dans DataPlotly, avec les totaux d’un autre département (Aveyron)</p>
+</section><aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si le site Agreste ne répond pas ou si l’export échoue, les données
+de la zone sont dans le fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_1_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 275 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>
