@@ -14,8 +14,6 @@ préparé <span class="ui">dvf_mutations_rurales_zoi.csv</span>.
 <p>• SAFER, Le prix des terres (publication annuelle, France entière,
 par petite région agricole) : prix de référence des terres et prés (pour
 aller plus loin). <a href="https://www.le-prix-des-terres.fr" rel="noopener" target="_blank">https://www.le-prix-des-terres.fr</a></p>
-
-
 </section><h3 id="dou-viennent-les-donnees">D’où viennent les données</h3>
 <p>Les Demandes de valeurs foncières (DVF) recensent toutes les ventes
 immobilières et foncières depuis 2021, avec le prix, la date, la surface
@@ -34,30 +32,20 @@ avec dépendance seule ;</p>
 <p>• un champ <span class="ui">aberrant</span>
 qui signale les prix manifestement faux (erreurs de saisie, ventes à
 l’euro symbolique).</p>
-<h3 id="afficher-les-ventes-sur-la-carte">Afficher les ventes sur la carte</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
-une couche &gt; Ajouter une couche de texte délimité</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Choisir le fichier, délimiteur <span class="ui">point-virgule</span>, et dans <span class="ui">Définition de la géométrie</span> :
+<div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Essayez d’abord de faire l’analyse par vous-même à partir des données ci-dessus. Si vous bloquez, ouvrez le pas à pas détaillé.</p></div><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><h3 id="afficher-les-ventes-sur-la-carte">Afficher les ventes sur la carte</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
+une couche &gt; Ajouter une couche de texte délimité</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Choisir le fichier, délimiteur <span class="ui">point-virgule</span>, et dans <span class="ui">Définition de la géométrie</span> :
 <span class="ui">Coordonnées des points</span>,
-<span class="ui">champ X</span> = <span class="ui">lon</span>, <span class="ui">champ Y</span> = <span class="ui">lat</span>, <span class="ui">SCR</span> = <span class="ui">EPSG:4326</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Les ventes apparaissent sous forme de points. Filtrer la couche
+<span class="ui">champ X</span> = <span class="ui">lon</span>, <span class="ui">champ Y</span> = <span class="ui">lat</span>, <span class="ui">SCR</span> = <span class="ui">EPSG:4326</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Les ventes apparaissent sous forme de points. Filtrer la couche
 (clic droit &gt; <span class="ui">Filtrer…</span>) avec <span class="ui">"aberrant" = 'False'</span> pour
-retirer les prix aberrants.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Symbologie <span class="ui">Catégorisée</span> sur le champ
+retirer les prix aberrants.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Symbologie <span class="ui">Catégorisée</span> sur le champ
 <span class="ui">categorie</span>, pour
-distinguer les terres nues, les forêts et les biens avec bâti.</div></div>
-<h3 id="calculer-le-prix-median-de-la-terre-par-commune">Calculer le prix médian de la terre par commune</h3>
-<p>Le fichier <span class="ui">dvf_prix_agricoles_communes.csv</span>
+distinguer les terres nues, les forêts et les biens avec bâti.</div></div><h3 id="calculer-le-prix-median-de-la-terre-par-commune">Calculer le prix médian de la terre par commune</h3><p>Le fichier <span class="ui">dvf_prix_agricoles_communes.csv</span>
 donne déjà, par commune et par catégorie, le nombre de ventes, le prix
 médian à l’hectare et les quartiles. Vous pouvez aussi le recalculer
 vous-même avec <span class="ui">GroupStats</span> sur la couche de
-points : lignes = commune, valeurs = médiane de <span class="ui">eur_ha</span>.</p>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Filtrer le CSV sur la catégorie terre nue.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire une jointure avec la couche Zone d’étude (<span class="ui">INSEE_COM = code_insee</span>).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Symbologie <span class="ui">Graduée</span> sur <span class="ui">eur_ha_mediane</span>. Ne
+points : lignes = commune, valeurs = médiane de <span class="ui">eur_ha</span>.</p><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Filtrer le CSV sur la catégorie terre nue.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire une jointure avec la couche Zone d’étude (<span class="ui">INSEE_COM = code_insee</span>).</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Symbologie <span class="ui">Graduée</span> sur <span class="ui">eur_ha_mediane</span>. Ne
 représentez que les communes avec au moins 3 ventes (champ <span class="ui">n</span>), sinon la médiane n’a pas
-de sens : utilisez une règle ou un filtre <span class="ui">"n" &gt;= 3</span>.</div></div>
-<aside class="encadre astuce"><p class="encadre-titre"><svg aria-hidden="true" class="ampoule" viewbox="0 0 24 24"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"></path></svg>Précautions pour lire les données DVF</p>
+de sens : utilisez une règle ou un filtre <span class="ui">"n" &gt;= 3</span>.</div></div><aside class="encadre astuce"><p class="encadre-titre"><svg aria-hidden="true" class="ampoule" viewbox="0 0 24 24"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"></path></svg>Précautions pour lire les données DVF</p>
 <p>• DVF recense les ventes, pas les prix de la terre : une seule vente
 peut regrouper des parcelles agricoles, une maison et des bâtiments, et
 le prix n’est pas détaillé par parcelle. Il faut donc trier les
@@ -77,7 +65,17 @@ résidence secondaire). Repérez les valeurs extrêmes avant de faire des
 moyennes, et préférez la médiane.</p>
 <p>• Les SAFER publient chaque année des prix de référence des terres et
 prés par petite région agricole, plus fiables pour comparer :
-https://www.le-prix-des-terres.fr</p></aside>
+https://www.le-prix-des-terres.fr</p></aside></div></details>
+
+
+
+
+
+
+
+
+
+
 <h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
 <p>Où la terre est-elle la plus chère : dans les fonds de vallée
 irrigables, près de Gap et des axes routiers, ou sur les coteaux ?
@@ -85,6 +83,6 @@ Quelle part des ventes concerne des biens avec maison, qui sortent
 souvent du marché agricole ? Que vous disent ces prix sur les
 possibilités d’installation des jeunes agriculteurs dans la zone ?</p>
 <aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_8_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 798 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_8_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 798 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

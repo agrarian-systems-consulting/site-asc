@@ -16,14 +16,12 @@ France entière) : communes de chaque aire et produits de chaque aire. <a href
 <p>• Agreste, recensement agricole 2020 par commune (France entière) :
 nombre de brebis (analyse 4). <a href="https://stats.agriculture.gouv.fr/cartostat/" rel="noopener" target="_blank">https://stats.agriculture.gouv.fr/cartostat/</a></p>
 
-
-<p>Agneau de Sisteron, génépi des Alpes, miel de Provence, vins des
+</section><p>Agneau de Sisteron, génépi des Alpes, miel de Provence, vins des
 Hautes-Alpes… La zone d’étude est couverte de signes officiels de
 qualité. Ils dessinent des territoires de production, avec des règles
 (cahiers des charges) et souvent une meilleure valorisation des
 produits. Dans cette analyse, nous allons cartographier ces aires et les
-croiser avec ce que l’on sait de l’agriculture des communes.</p>
-</section><h3 id="les-signes-officiels-de-qualite-et-dorigine">Les signes officiels de qualité et d’origine</h3>
+croiser avec ce que l’on sait de l’agriculture des communes.</p><h3 id="les-signes-officiels-de-qualite-et-dorigine">Les signes officiels de qualité et d’origine</h3>
 <p>• <strong>AOP</strong> (appellation d’origine protégée, AOC en
 France) : tout le produit est obtenu, transformé et élaboré dans l’aire,
 selon un savoir-faire reconnu. Exemple : le banon.</p>
@@ -40,67 +38,67 @@ Les fichiers sont sur la clé USB : <span class="ui">inao_communes_aires_AO.cs
 (appellations d’origine), <span class="ui">inao_communes_aires_IG.csv</span>
 (indications géographiques) et <span class="ui">inao_aires_produits.csv</span> (la
 liste des produits de chaque aire).</p>
-<h3 id="preparer-les-fichiers-de-linao">Préparer les fichiers de l’INAO</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir <span class="ui">inao_communes_aires_IG.csv</span>
+<div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Essayez d’abord de faire l’analyse par vous-même à partir des données ci-dessus. Si vous bloquez, ouvrez le pas à pas détaillé.</p></div><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><h3 id="preparer-les-fichiers-de-linao">Préparer les fichiers de l’INAO</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir <span class="ui">inao_communes_aires_IG.csv</span>
 dans Excel ou LibreOffice. Attention, le fichier est encodé en Latin-1
 (Windows) : si les accents s’affichent mal, choisir l’encodage <span class="ui">Europe occidentale
-(Windows-1252/WinLatin 1)</span> à l’ouverture.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Filtrer la colonne <span class="ui">Département</span> sur <span class="ui">HAUTES-ALPES</span> (et <span class="ui">ISERE</span> si vous voulez les
-communes voisines du Valgaudemar) pour alléger le fichier.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">La colonne <span class="ui">CI</span>
+(Windows-1252/WinLatin 1)</span> à l’ouverture.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Filtrer la colonne <span class="ui">Département</span> sur <span class="ui">HAUTES-ALPES</span> (et <span class="ui">ISERE</span> si vous voulez les
+communes voisines du Valgaudemar) pour alléger le fichier.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">La colonne <span class="ui">CI</span>
 contient le code INSEE de la commune, et la colonne <span class="ui">Aire géographique</span> le nom de
 l’IGP. Mettez la colonne <span class="ui">CI</span> au format <span class="ui">Texte</span> pour garder le zéro du
-début.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Enregistrer en CSV, et recommencer avec le fichier des
-appellations d’origine.</div></div>
-<h3 id="cartographier-une-aire-ligp-agneau-de-sisteron">Cartographier une aire : l’IGP Agneau de Sisteron</h3>
-<p>Une commune peut appartenir à plusieurs aires : la table contient
+début.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Enregistrer en CSV, et recommencer avec le fichier des
+appellations d’origine.</div></div><h3 id="cartographier-une-aire-ligp-agneau-de-sisteron">Cartographier une aire : l’IGP Agneau de Sisteron</h3><p>Une commune peut appartenir à plusieurs aires : la table contient
 donc plusieurs lignes par commune. Une jointure classique ne garderait
-que la première. On va donc filtrer avant de joindre.</p>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger le CSV des IGP dans QGIS, puis clic droit &gt; <span class="ui">Filtrer…</span> et saisir : <span class="ui">"Aire géographique" = 'Agneau de
-Sisteron'</span></div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Clic droit sur la couche <span class="ui">Zone d’étude</span> &gt; <span class="ui">Propriétés &gt; Jointures</span>,
+que la première. On va donc filtrer avant de joindre.</p><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger le CSV des IGP dans QGIS, puis clic droit &gt; <span class="ui">Filtrer…</span> et saisir : <span class="ui">"Aire géographique" = 'Agneau de
+Sisteron'</span></div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Clic droit sur la couche <span class="ui">Zone d’étude</span> &gt; <span class="ui">Propriétés &gt; Jointures</span>,
 puis <span class="ui">+</span>. <span class="ui">Couche à joindre</span> : le CSV
 filtré. <span class="ui">Champ de
 jointure</span> : <span class="ui">CI</span>.
 <span class="ui">Champ cible :
-INSEE_COM.</span></div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Symbologie de la <span class="ui">Zone
+INSEE_COM.</span></div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Symbologie de la <span class="ui">Zone
 d’étude</span> : <span class="ui">Catégorisé</span> ou règle « la
 colonne jointe n’est pas vide », pour colorier les communes de
-l’aire.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Dézoomez : l’aire de l’IGP Agneau de Sisteron déborde-t-elle de
+l’aire.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Dézoomez : l’aire de l’IGP Agneau de Sisteron déborde-t-elle de
 notre zone d’étude ? Chargez la couche des départements pour voir
-jusqu’où elle va.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Recommencer avec le Miel de Provence, puis avec une appellation
+jusqu’où elle va.</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Recommencer avec le Miel de Provence, puis avec une appellation
 d’origine du fichier des AO (l’huile essentielle de lavande de
 Haute-Provence par exemple). Vous pouvez dupliquer la couche <span class="ui">Zone d’étude</span> (clic droit &gt;
 <span class="ui">Dupliquer la couche</span>)
-pour avoir une couche par aire.</div></div>
-<h3 id="compter-les-signes-de-qualite-par-commune">Compter les signes de qualité par commune</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la table des IGP filtrée sur nos départements, on veut le
+pour avoir une couche par aire.</div></div><h3 id="compter-les-signes-de-qualite-par-commune">Compter les signes de qualité par commune</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la table des IGP filtrée sur nos départements, on veut le
 nombre d’aires par commune. Dans la boîte à outils de traitements,
 rechercher <span class="ui">Statistiques par
 catégories</span> (<span class="ui">Statistics
 by categories</span>). <span class="ui">Couche</span> : le CSV. <span class="ui">Champ de catégorie</span> : <span class="ui">CI</span>. <span class="ui">Exécuter</span> : on obtient un
-tableau avec une ligne par commune et une colonne <span class="ui">count</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire de même avec les appellations d’origine.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Joindre ces deux tableaux à la <span class="ui">Zone d’étude</span> sur le code
+tableau avec une ligne par commune et une colonne <span class="ui">count</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire de même avec les appellations d’origine.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Joindre ces deux tableaux à la <span class="ui">Zone d’étude</span> sur le code
 INSEE, puis faire une carte du nombre de signes de qualité par commune
-(symbologie <span class="ui">Graduée</span>).</div></div>
-<p>Attention : certaines IGP très larges (vins de pays, miel de
+(symbologie <span class="ui">Graduée</span>).</div></div><p>Attention : certaines IGP très larges (vins de pays, miel de
 Provence) couvrent presque tout le territoire. Elles ne disent pas
 grand-chose sur une commune en particulier. Vous pouvez les exclure avec
-un filtre pour vous concentrer sur les produits plus locaux.</p>
-<h3 id="croiser-avec-lagriculture-des-communes">Croiser avec l’agriculture des communes</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Comparer la carte de l’IGP Agneau de Sisteron avec la carte des
+un filtre pour vous concentrer sur les produits plus locaux.</p><h3 id="croiser-avec-lagriculture-des-communes">Croiser avec l’agriculture des communes</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Comparer la carte de l’IGP Agneau de Sisteron avec la carte des
 brebis du recensement agricole (analyse 4) : les communes de l’aire
-sont-elles celles où il y a le plus d’élevage ovin ?</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Comparer l’aire du Miel de Provence avec le relief et l’occupation
+sont-elles celles où il y a le plus d’élevage ovin ?</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Comparer l’aire du Miel de Provence avec le relief et l’occupation
 du sol : quelles communes de la zone en font partie, et qu’ont-elles en
-commun ?</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Faire une mise en page avec deux cartes côte à côte (l’aire et la
-production), comme vous l’avez appris au chapitre 4.</div></div>
+commun ?</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Faire une mise en page avec deux cartes côte à côte (l’aire et la
+production), comme vous l’avez appris au chapitre 4.</div></div></div></details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
 <p>• Une aire d’IGP ou d’AOP, est-ce un territoire de production ou un
 territoire de réputation ? Pourquoi l’aire est-elle parfois beaucoup
@@ -114,6 +112,6 @@ vers l’élevage ?</p>
 <p>• Un signe de qualité suffit-il à faire vivre une filière ? Que vous
 ont dit les agriculteurs rencontrés sur le terrain ?</p>
 <aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_18_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 1 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_18_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 1 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

@@ -18,16 +18,14 @@ WFS sur la Géoplateforme (couches <span class="ui">patrinat_…</span>). <a hre
 téléchargeable par région) : les parcelles déclarées à la PAC et leur
 groupe de cultures. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
 
-
-<p>La zone d’étude est riche en espaces naturels reconnus : Parc
+</section><p>La zone d’étude est riche en espaces naturels reconnus : Parc
 national des Écrins, réserves naturelles comme celle de la haute vallée
 de la Séveraisse, sites Natura 2000, ZNIEFF… Ces zonages n’ont pas tous
 la même portée : certains imposent des règles, d’autres sont des
 inventaires. Beaucoup concernent des terres agricoles et des parcours,
 et les agriculteurs y sont souvent des acteurs de la gestion des
 milieux. Dans cette analyse, nous allons les cartographier et mesurer la
-part du territoire agricole concernée.</p>
-</section><h3 id="les-donnees">Les données</h3>
+part du territoire agricole concernée.</p><h3 id="les-donnees">Les données</h3>
 <p>L’Inventaire national du patrimoine naturel (INPN,
 https://inpn.mnhn.fr) publie les contours de tous les espaces protégés
 et inventoriés. On peut les télécharger ou les charger directement dans
@@ -55,52 +53,52 @@ fortes.</p>
 sans règle propre, mais pris en compte dans les projets
 d’aménagement.</p>
 <p>• <strong>Forêts publiques</strong> gérées par l’ONF (<span class="ui">forets_publiques_onf</span>).</p>
-<h3 id="charger-les-couches">Charger les couches</h3>
-<p>Méthode 1, avec le fichier de la clé USB : glisser-déposer <span class="ui">espaces_proteges_zoi_2026.gpkg</span>
+<div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Essayez d’abord de faire l’analyse par vous-même à partir des données ci-dessus. Si vous bloquez, ouvrez le pas à pas détaillé.</p></div><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><h3 id="charger-les-couches">Charger les couches</h3><p>Méthode 1, avec le fichier de la clé USB : glisser-déposer <span class="ui">espaces_proteges_zoi_2026.gpkg</span>
 dans QGIS. Une fenêtre vous demande quelles couches charger :
-sélectionnez-les toutes.</p>
-<p>Méthode 2, directement depuis la Géoplateforme :</p>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
-une couche &gt; Ajouter une couche WFS / OGC API - Entités</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Cliquer sur <span class="ui">Nouveau</span>. <span class="ui">Nom</span> : <span class="ui">Géoplateforme</span>. <span class="ui">URL</span> :
-https://data.geopf.fr/wfs/ows . Cliquer sur <span class="ui">OK</span> puis <span class="ui">Connexion</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans la liste, chercher <span class="ui">patrinat</span> : vous trouvez les
-couches de l’INPN (<span class="ui">patrinat_sic</span>, <span class="ui">patrinat_zps</span>, <span class="ui">patrinat_pnr</span>, <span class="ui">patrinat_znieff1</span>…).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Cocher <span class="ui">Ne demander que
+sélectionnez-les toutes.</p><p>Méthode 2, directement depuis la Géoplateforme :</p><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
+une couche &gt; Ajouter une couche WFS / OGC API - Entités</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Cliquer sur <span class="ui">Nouveau</span>. <span class="ui">Nom</span> : <span class="ui">Géoplateforme</span>. <span class="ui">URL</span> :
+https://data.geopf.fr/wfs/ows . Cliquer sur <span class="ui">OK</span> puis <span class="ui">Connexion</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans la liste, chercher <span class="ui">patrinat</span> : vous trouvez les
+couches de l’INPN (<span class="ui">patrinat_sic</span>, <span class="ui">patrinat_zps</span>, <span class="ui">patrinat_pnr</span>, <span class="ui">patrinat_znieff1</span>…).</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Cocher <span class="ui">Ne demander que
 les entités qui intersectent l’emprise courante</span>, zoomer sur la
-zone d’étude, sélectionner une couche et cliquer sur <span class="ui">Ajouter</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Pour garder les données, clic droit sur la couche &gt; <span class="ui">Exporter &gt; Sauvegarder les
-entités sous…</span> au format <span class="ui">GeoPackage</span>.</div></div>
-<h3 id="faire-la-carte-des-espaces-proteges">Faire la carte des espaces protégés</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Mettez les zonages dans l’ordre, du plus large en bas (PNR, ZNIEFF
-2) au plus petit en haut (réserves, arrêtés de biotope).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Pour les grands zonages (PNR, géoparc), utilisez seulement un
+zone d’étude, sélectionner une couche et cliquer sur <span class="ui">Ajouter</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Pour garder les données, clic droit sur la couche &gt; <span class="ui">Exporter &gt; Sauvegarder les
+entités sous…</span> au format <span class="ui">GeoPackage</span>.</div></div><h3 id="faire-la-carte-des-espaces-proteges">Faire la carte des espaces protégés</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Mettez les zonages dans l’ordre, du plus large en bas (PNR, ZNIEFF
+2) au plus petit en haut (réserves, arrêtés de biotope).</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Pour les grands zonages (PNR, géoparc), utilisez seulement un
 contour épais et sans remplissage : clic droit &gt; <span class="ui">Propriétés &gt; Symbologie &gt;
-Remplissage simple</span>, <span class="ui">Style de remplissage</span> : <span class="ui">Pas de remplissage</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Pour Natura 2000, utilisez des hachures pour distinguer les sites
-Oiseaux et Habitats qui se superposent souvent (<span class="ui">Style de remplissage</span> : <span class="ui">hachures diagonales</span>).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Ajoutez des étiquettes avec le nom des sites (onglet <span class="ui">Étiquettes</span>, <span class="ui">Étiquettes simples</span>, <span class="ui">valeur</span> : le champ du
-nom).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Faites une mise en page avec une légende claire, comme au chapitre
-4.</div></div>
-<h3 id="mesurer-la-part-de-la-surface-agricole-concernee">Mesurer la part de la surface agricole concernée</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger le RPG (les parcelles agricoles déclarées à la PAC, voir
-analyse 9), découpé sur la zone d’étude.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Fusionner les deux couches Natura 2000 en une seule : <span class="ui">Vecteur &gt; Outils de gestion de
+Remplissage simple</span>, <span class="ui">Style de remplissage</span> : <span class="ui">Pas de remplissage</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Pour Natura 2000, utilisez des hachures pour distinguer les sites
+Oiseaux et Habitats qui se superposent souvent (<span class="ui">Style de remplissage</span> : <span class="ui">hachures diagonales</span>).</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Ajoutez des étiquettes avec le nom des sites (onglet <span class="ui">Étiquettes</span>, <span class="ui">Étiquettes simples</span>, <span class="ui">valeur</span> : le champ du
+nom).</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Faites une mise en page avec une légende claire, comme au chapitre
+4.</div></div><h3 id="mesurer-la-part-de-la-surface-agricole-concernee">Mesurer la part de la surface agricole concernée</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger le RPG (les parcelles agricoles déclarées à la PAC, voir
+analyse 9), découpé sur la zone d’étude.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Fusionner les deux couches Natura 2000 en une seule : <span class="ui">Vecteur &gt; Outils de gestion de
 données &gt; Fusionner des couches vecteur</span>, puis <span class="ui">Vecteur &gt; Outils de géotraitement
 &gt; Regrouper</span> (<span class="ui">Dissolve</span>) pour supprimer les
-superpositions.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte"><span class="ui">Vecteur &gt; Outils de
+superpositions.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte"><span class="ui">Vecteur &gt; Outils de
 géotraitement &gt; Intersection</span>, avec le RPG en entrée et la
 couche Natura 2000 regroupée en superposition. Chaque morceau de
-parcelle situé dans un site Natura 2000 est gardé.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Dans la calculatrice de champs de la couche obtenue, créer <span class="ui">surf_ha</span> avec <span class="ui">$area / 10000</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Avec <span class="ui">GroupStats</span>,
+parcelle situé dans un site Natura 2000 est gardé.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Dans la calculatrice de champs de la couche obtenue, créer <span class="ui">surf_ha</span> avec <span class="ui">$area / 10000</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Avec <span class="ui">GroupStats</span>,
 faire la somme de <span class="ui">surf_ha</span> par type de culture
 (colonne du groupe de cultures). Faites de même sur le RPG complet pour
-pouvoir calculer des pourcentages.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Recommencez par commune (en croisant aussi avec la <span class="ui">Zone d’étude</span>) pour
-cartographier la part de la SAU en Natura 2000 dans chaque commune.</div></div>
+pouvoir calculer des pourcentages.</div></div><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Recommencez par commune (en croisant aussi avec la <span class="ui">Zone d’étude</span>) pour
+cartographier la part de la SAU en Natura 2000 dans chaque commune.</div></div></div></details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
 <p>• Quels types de cultures ou de surfaces se trouvent surtout dans les
 sites Natura 2000 : des prairies et des parcours, des alpages, des
@@ -119,6 +117,6 @@ fiche des sites sur le site de l’INPN.</p>
 comme une contrainte, une opportunité (aides, valorisation) ou ne les
 connaissent-ils pas ?</p>
 <aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_19_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 10 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_19_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 10 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>

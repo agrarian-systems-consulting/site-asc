@@ -21,14 +21,12 @@ une maille de 10 km (1996-2024, France entière). <a href="https://www.loupfranc
 <p>• DDT des Hautes-Alpes, zonage des communes éligibles à la protection
 des troupeaux (cercles, 2019, Hautes-Alpes). <a href="https://www.data.gouv.fr/datasets/zonage-des-communes-eligibles-a-la-mesure-de-protection-des-troupeaux-contre-la-predation-dans-les-hautes-alpes-2019-1" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/zonage-des-communes-eligibles-a-la-mesure-de-protection-des-troupeaux-contre-la-predation-dans-les-hautes-alpes-2019-1</a></p>
 
-
-<p>Les parcours, les alpages et les montagnes de la zone d’étude sont
+</section><p>Les parcours, les alpages et les montagnes de la zone d’étude sont
 pâturés chaque année par des milliers de brebis, souvent en transhumance
 depuis la vallée ou la Provence. Ce pastoralisme entretient des milieux
 ouverts, mais il doit aujourd’hui composer avec le retour du loup. Dans
 cette analyse, nous allons cartographier les espaces pastoraux et la
-présence du loup, et les croiser.</p>
-</section><h3 id="les-donnees">Les données</h3>
+présence du loup, et les croiser.</p><h3 id="les-donnees">Les données</h3>
 <p>• <strong>L’enquête pastorale 2012-2014</strong> (INRAE, ex-Irstea,
 avec les services pastoraux) : elle décrit toutes les surfaces pâturées
 des Alpes et de Provence. Les unités pastorales (<span class="ui">up_2014</span>) sont les grands
@@ -49,20 +47,14 @@ téléchargés (zonage loup des Hautes-Alpes et des départements
 voisins).</p>
 <p>Les couches sont sur la clé USB : <span class="ui">pastoralisme_enquete_2014_zoi.gpkg</span>
 et <span class="ui">loup_zoi_2026.gpkg</span>.</p>
-<h3 id="charger-les-couches-depuis-un-serveur-wfs">Charger les couches depuis un serveur WFS</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
+<div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Essayez d’abord de faire l’analyse par vous-même à partir des données ci-dessus. Si vous bloquez, ouvrez le pas à pas détaillé.</p></div><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><h3 id="charger-les-couches-depuis-un-serveur-wfs">Charger les couches depuis un serveur WFS</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
 une couche &gt; Ajouter une couche WFS / OGC API - Features</span>, puis
-<span class="ui">Nouveau</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte"><span class="ui">Nom</span> : <span class="ui">INRAE</span>. <span class="ui">URL</span> :
-https://geodata.inrae.fr/geoserver/lessem/ows . Cliquer sur <span class="ui">OK</span> puis <span class="ui">Connexion</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Choisir <span class="ui">up_2014</span>
+<span class="ui">Nouveau</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte"><span class="ui">Nom</span> : <span class="ui">INRAE</span>. <span class="ui">URL</span> :
+https://geodata.inrae.fr/geoserver/lessem/ows . Cliquer sur <span class="ui">OK</span> puis <span class="ui">Connexion</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Choisir <span class="ui">up_2014</span>
 (unités pastorales). Cocher <span class="ui">Ne
 demander que les entités qui intersectent l’emprise courante</span>
-après avoir zoomé sur la zone d’étude. Cliquer sur <span class="ui">Ajouter</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Recommencer avec <span class="ui">zp_2014</span>. Si le serveur ne
-répond pas, chargez les couches de la clé USB.</div></div>
-<h3 id="cartographier-les-espaces-pastoraux">Cartographier les espaces pastoraux</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir la table attributaire des unités pastorales : elle décrit
+après avoir zoomé sur la zone d’étude. Cliquer sur <span class="ui">Ajouter</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Recommencer avec <span class="ui">zp_2014</span>. Si le serveur ne
+répond pas, chargez les couches de la clé USB.</div></div><h3 id="cartographier-les-espaces-pastoraux">Cartographier les espaces pastoraux</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir la table attributaire des unités pastorales : elle décrit
 l’espèce dominante (<span class="ui">ESP_DOM</span>), les dates de
 pâturage (<span class="ui">DATE_DEB</span>,
 <span class="ui">DATE_FIN</span>, <span class="ui">DUREE</span>), le mode de conduite
@@ -70,60 +62,66 @@ pâturage (<span class="ui">DATE_DEB</span>,
 propriétaire (<span class="ui">PROP_TYPE1</span>), l’étage
 altitudinal (<span class="ui">ETAGE_ALT</span>)… La signification
 des codes est donnée dans la documentation de l’enquête sur le site
-d’INRAE.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire une carte catégorisée des unités pastorales selon l’espèce
-dominante (<span class="ui">ESP_DOM</span>).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Les zones pastorales donnent les effectifs : par exemple <span class="ui">EF_OV_15J</span>, le nombre d’ovins
+d’INRAE.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire une carte catégorisée des unités pastorales selon l’espèce
+dominante (<span class="ui">ESP_DOM</span>).</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Les zones pastorales donnent les effectifs : par exemple <span class="ui">EF_OV_15J</span>, le nombre d’ovins
 présents plus de 15 jours, et <span class="ui">CH_MAX_OV</span>, le chargement
 maximal en ovins. Calculer leur surface en hectares (calculatrice de
 champs, <span class="ui">$area / 10000</span>)
-et une densité d’ovins par hectare.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Superposer les zones pastorales et le relief (chapitre 3) : où
+et une densité d’ovins par hectare.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Superposer les zones pastorales et le relief (chapitre 3) : où
 sont les unités pastorales par rapport à l’altitude ? Et les zones
-pastorales des exploitations ?</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Calculer la part de chaque commune couverte par des espaces
+pastorales des exploitations ?</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Calculer la part de chaque commune couverte par des espaces
 pastoraux (<span class="ui">Intersection</span>
 avec la <span class="ui">Zone d’étude</span>,
 puis surface de chaque morceau avec <span class="ui">$area</span>, puis somme des
 surfaces par commune avec <span class="ui">GroupStats</span>, ou avec <span class="ui">Statistics by categories</span>
 (<span class="ui">Statistiques par
-catégories</span>) dans la boîte à outils, catégorie <span class="ui">code_insee</span>).</div></div>
-<h3 id="cartographier-le-loup">Cartographier le loup</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger la couche de l’aire de répartition et filtrer sur une
-année : clic droit &gt; <span class="ui">Filtrer…</span> et saisir <span class="ui">"annee" = 2024</span>.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Symbologie catégorisée sur la colonne <span class="ui">statut</span> : 0 pour absence, 1
-pour présence occasionnelle, 2 pour présence régulière.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Pour voir la progression, dupliquer la couche et filtrer sur une
+catégories</span>) dans la boîte à outils, catégorie <span class="ui">code_insee</span>).</div></div><h3 id="cartographier-le-loup">Cartographier le loup</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger la couche de l’aire de répartition et filtrer sur une
+année : clic droit &gt; <span class="ui">Filtrer…</span> et saisir <span class="ui">"annee" = 2024</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Symbologie catégorisée sur la colonne <span class="ui">statut</span> : 0 pour absence, 1
+pour présence occasionnelle, 2 pour présence régulière.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Pour voir la progression, dupliquer la couche et filtrer sur une
 année ancienne (2000, 2010), ou utiliser le contrôleur temporel de QGIS
 (<span class="ui">Propriétés &gt;
-Temporel</span>) pour faire défiler les années.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Charger la couche des attaques par canton. Elle contient, pour
+Temporel</span>) pour faire défiler les années.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Charger la couche des attaques par canton. Elle contient, pour
 chaque canton et chaque année, le nombre de constats (<span class="ui">nb_constat</span>) et de victimes
 par espèce (<span class="ui">nb_ovin</span>,
 <span class="ui">nb_bovin</span>…). Faire une
 carte en symboles proportionnels du nombre de constats pour une année,
 au centre des cantons (<span class="ui">Vecteur
-&gt; Outils de géométrie &gt; Centroïdes</span>).</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Avec <span class="ui">Statistics by
+&gt; Outils de géométrie &gt; Centroïdes</span>).</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Avec <span class="ui">Statistics by
 categories</span> (<span class="ui">Statistiques par catégories</span>)
 (champ pour calculer les statistiques : <span class="ui">nb_constat</span> ; champ avec
 catégories : <span class="ui">annee</span>),
 calculer le nombre total de constats par année sur la zone ; recommencez
-pour les victimes.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Faire le graphique de l’évolution directement dans QGIS avec
+pour les victimes.</div></div><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Faire le graphique de l’évolution directement dans QGIS avec
 l’extension <span class="ui">DataPlotly</span>
 (voir le chapitre 3) : type <span class="ui">Bar Plot</span>, couche <span class="ui">Statistics by category</span>, <span class="ui">Champ X</span> : <span class="ui">annee</span>, <span class="ui">Y field</span> : <span class="ui">sum</span>, puis <span class="ui">Créer le graphique</span>. Pour les
-victimes, cliquez d’abord sur <span class="ui">Effacer le graphique</span>.</div></div>
-<figure><img alt="" decoding="async" height="664" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-15/image11.webp" style="max-width:min(100%, 520px)" width="1000"/></figure>
-<h3 id="croiser-pastoralisme-et-loup">Croiser pastoralisme et loup</h3>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Superposer les unités pastorales ovines et les cantons les plus
-touchés par les attaques.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Sélectionner les unités pastorales situées en zone de présence
+victimes, cliquez d’abord sur <span class="ui">Effacer le graphique</span>.</div></div><figure><img alt="" decoding="async" height="664" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-15/image11.webp" style="max-width:min(100%, 520px)" width="1000"/></figure><h3 id="croiser-pastoralisme-et-loup">Croiser pastoralisme et loup</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Superposer les unités pastorales ovines et les cantons les plus
+touchés par les attaques.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Sélectionner les unités pastorales situées en zone de présence
 régulière du loup (<span class="ui">Vecteur
 &gt; Outils de recherche &gt; Sélection par localisation</span>) et
-calculer leur surface et leurs effectifs.</div></div>
-<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Faire une mise en page avec deux cartes : espaces pastoraux et
-présence du loup.</div></div>
+calculer leur surface et leurs effectifs.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Faire une mise en page avec deux cartes : espaces pastoraux et
+présence du loup.</div></div></div></details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
 <p>• Où sont les grands espaces pastoraux de la zone ? Quelle place
 tient la transhumance dans les systèmes d’élevage que vous avez
@@ -139,6 +137,6 @@ présence humaine, regroupement nocturne, coûts ? Qu’en ont dit les
 pose-t-il pour l’analyse ? Les données de l’enquête pastorale datent de
 2014 : sont-elles encore à jour ?</p>
 <aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_15_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 7 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip" download>le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_15_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 7 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>
