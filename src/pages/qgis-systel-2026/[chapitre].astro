@@ -96,4 +96,32 @@ const suiv = publies[i + 1];
     requestAnimationFrame(() => { majActif(); attente = false; });
   }, { passive: true });
   majActif();
+
+  // Bouton « Copier » sur chaque bloc de code
+  const ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+  document.querySelectorAll<HTMLPreElement>('.cours-texte pre').forEach((pre) => {
+    const bloc = document.createElement('div');
+    bloc.className = 'bloc-code';
+    pre.replaceWith(bloc);
+    bloc.append(pre);
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'copier';
+    bouton.innerHTML = `${ICONE}<span>Copier</span>`;
+    bouton.setAttribute('aria-label', 'Copier le contenu du cadre');
+    bouton.addEventListener('click', async () => {
+      const texte = pre.innerText.trim();
+      try {
+        await navigator.clipboard.writeText(texte);
+      } catch {
+        const zone = document.createElement('textarea');
+        zone.value = texte; document.body.append(zone); zone.select();
+        document.execCommand('copy'); zone.remove();
+      }
+      bouton.classList.add('ok');
+      bouton.querySelector('span')!.textContent = 'Copié';
+      setTimeout(() => { bouton.classList.remove('ok'); bouton.querySelector('span')!.textContent = 'Copier'; }, 1800);
+    });
+    bloc.append(bouton);
+  });
 </script>

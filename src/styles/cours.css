@@ -90,3 +90,12 @@ html:has(.cours), body:has(.cours) { overflow-x: clip; }
 .cours-sommaire a.actif { border-left-color: var(--color-accent); background: var(--color-bg-soft); font-weight: 600; color: var(--encre) !important; }
 .cours-pied a, .cours-head .fil a { border-bottom: 0; }
 .cours-texte a { border-bottom: 0; }
+
+/* Bouton « Copier » sur les blocs de code */
+.cours-texte .bloc-code { position: relative; }
+.cours-texte .bloc-code pre { padding-right: 6.5rem; }
+.cours-texte .copier { position: absolute; top: .5rem; right: .5rem; display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .6rem; font: 600 .75rem var(--font-body); color: #F1F5F9; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 4px; cursor: pointer; }
+.cours-texte .copier:hover { background: rgba(255,255,255,.2); }
+.cours-texte .copier:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 2px; }
+.cours-texte .copier svg { width: .95rem; height: .95rem; fill: none; stroke: currentColor; stroke-width: 2; }
+.cours-texte .copier.ok { background: #2F7D5B; border-color: #2F7D5B; }
