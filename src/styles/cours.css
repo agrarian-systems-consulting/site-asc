@@ -112,3 +112,4 @@ html:has(.cours), body:has(.cours) { overflow-x: clip; }
 .cours-texte .liste-colonnes { columns: 3 10rem; list-style: none; padding: 0; font-size: .92rem; }
 .cours-texte .liste-colonnes li { margin: .1rem 0; }
 .cours-texte .bloc-code pre { max-height: 24rem; overflow: auto; white-space: pre; word-break: normal; }
+.cours-texte a.lien-secours { font-weight: 600; }
