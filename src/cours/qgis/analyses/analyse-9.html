@@ -1,0 +1,156 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>Cette analyse décrit la place des cultures et des prairies dans la
+zone d’étude. Elle croise l’évolution des surfaces depuis 1970, issue
+des recensements agricoles, avec la carte actuelle des parcelles
+déclarées à la PAC.</p>
+
+
+<p>• Comment les surfaces en cultures et en prairies ont-elles évolué
+depuis 1970 ?</p>
+
+
+<p>• Où se situent les prairies et les cultures irriguées aujourd’hui
+?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• Agreste, recensements agricoles, tableau G_2012 « Cultures selon la
+superficie par commune » (1970 à 2010, France entière) : requête «
+Surfaces par catégorie de cultures ». <a href="https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_2012/detail/" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_2012/detail/</a></p>
+
+
+<p>• Agreste, recensement agricole 2010, tableau G_2026 « Méthodes de
+culture, éléments de paysage par commune » (2010, France entière) :
+requête « Pratiques agroécologiques ». <a href="https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_2026/detail/" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_2026/detail/</a></p>
+
+
+<p>• IGN, Registre parcellaire graphique (RPG 4.0, parcelles déclarées
+en 2024, édition IGN du 1er janvier 2025 ; France entière, par région) :
+couche <span class="ui">RPG_Parcelles</span>,
+champs <span class="ui">code_cultu</span> et
+<span class="ui">code_group</span>. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
+
+
+<p>Si un téléchargement échoue, les données de la zone sont dans le
+dossier Données de secours de cette analyse (voir son LISEZMOI).</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<p>Sur le site d’Agreste, il est possible de trouver des données sur le
+nombre d’exploitants et le nombre d’exploitations au fil du temps depuis
+1970 par commune. Les deux requêtes ci-dessous contiennent aussi les
+anciennes communes qui ont fusionné depuis (Bénévent-et-Charbillac et
+Les Infournas, aujourd’hui dans Saint-Bonnet-en-Champsaur ; Les Costes
+et Saint-Eusèbe-en-Champsaur, aujourd’hui dans Aubessagne) : additionnez
+leurs valeurs à celles de leur commune nouvelle avant la jointure.
+Saint-Maurice-en-Valgodemard n’existe pas dans le tableau des pratiques
+agroécologiques (G_2026) : la deuxième requête porte donc sur 29 des 30
+communes de la zone.</p>
+<p><a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2012#query/open/G_2012" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2012#query/open/G_2012</a></p>
+<h4 id="surfaces-par-categorie-de-cultures">Surfaces par catégorie de cultures</h4>
+
+<pre><code>WITH
+SET [COLONNES] AS
+    CrossJoin(
+        [Indicateur].[Indicateur].[Indicateur].[002],
+        CrossJoin(
+            [Cultures].[Cultures].[Cultures].Members,
+            [Année de référence].[Année de référence].Members
+        )
+    )
+    
+SET [GEO] AS
+        {[Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05004], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05009], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05017], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05025], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05029], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05032], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05039], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05040], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05054], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05056], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05061], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05062], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05064], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05072], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05090], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05095], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05096], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05104], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05112], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05124], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05132], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05142], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05144], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05145], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05147], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05148], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05149], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05152], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05153], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05182], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05020], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05043], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05067], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05141]}
+
+
+SELECT
+    [COLONNES] ON COLUMNS,
+    [GEO] ON ROWS
+FROM [g_2012]</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h4 id="pratiques-agroecologiques">Pratiques agroécologiques</h4>
+<p><a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2026#query/open/G_2026" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2026#query/open/G_2026</a></p>
+
+<pre><code>WITH
+SET [COLONNES] AS
+    {[Indicateur].[Indicateur].[Indicateur].[002]}
+  * {[Méthode de culture].[Méthode de culture].[Méthode de culture].Members}
+
+SET [GEO] AS
+    {[Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05004], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05009], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05017], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05025], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05029], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05032], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05039], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05040], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05054], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05056], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05061], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05062], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05064], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05072], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05090], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05095], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05096], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05104], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05112], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05124], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05132], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05142], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05144], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05145], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05147], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05148], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05149], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05153], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05182], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05020], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05043], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05067], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05141]}
+
+SELECT
+    NON EMPTY [COLONNES] ON COLUMNS,
+    NON EMPTY [GEO] ON ROWS
+FROM [g_2026]
+WHERE (
+    [Champ des exploitations].[Champ des exploitations].[001]
+)</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2 id="donnees-rpg">Données RPG</h2>
+<p>Le Registre parcellaire graphique (RPG) contient toutes les parcelles
+déclarées à la PAC, avec leur culture principale. C’est la donnée la
+plus précise pour voir où sont les céréales, les prairies temporaires et
+permanentes ou les estives. Elle se télécharge par région sur :
+https://geoservices.ign.fr/rpg</p>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Télécharger le RPG de la région Provence-Alpes-Côte d’Azur (93).
+Choisir le format <span class="ui">GeoPackage</span> en Lambert 93.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Charger la couche RPG_Parcelles et la découper avec la Zone
+d’étude (<span class="ui">Vecteur &gt; Outils
+de géotraitement &gt; Couper</span>). Le fichier régional est lourd :
+patientez.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Le champ code_cultu donne la culture en code (par
+exemple BTH pour le blé tendre, PPH pour les prairies permanentes). Le
+champ code_group regroupe ces cultures en une
+trentaine de grandes familles : c’est lui qu’il faut utiliser en
+premier.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Symbologie <span class="ui">Catégorisée
+sur code_group.</span> Pour avoir les noms en clair, joindre la table
+des groupes de cultures fournie avec le RPG (fichier de
+documentation).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Calculer la surface de chaque parcelle avec <span class="ui">$area / 10000</span>, puis utiliser
+<span class="ui">GroupStats</span> pour obtenir
+la surface de chaque groupe de cultures par commune.</div></div>
+<p>À vous d’interpréter : où se trouvent les prairies et les cultures
+irriguées par rapport au Drac, à la Séveraisse et aux canaux (voir le
+dossier Irrigation) ? Quelle place occupent les prairies et les surfaces
+pastorales ? Comparez avec les chiffres du RA 2010 et 2020 obtenus plus
+haut.</p>

@@ -1,0 +1,114 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>Cette analyse cartographie la forêt et les haies de la zone d’étude,
+calcule un taux de boisement et une densité de haies par commune, puis
+compare le paysage actuel avec les photographies aériennes des années
+1950.</p>
+
+
+<p>• Où la forêt a-t-elle progressé depuis les années 1950, et sur
+quelles terres ?</p>
+
+
+<p>• Quelle place les haies occupent-elles dans les fonds de vallée
+?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• IGN, BD Forêt version 2 (édition 2015 pour les Hautes-Alpes, France
+entière, par département) : couche <span class="ui">FORMATION_VEGETALE</span>, champ
+<span class="ui">TFV</span>. <a href="https://geoservices.ign.fr/bdforet" rel="noopener" target="_blank">https://geoservices.ign.fr/bdforet</a></p>
+
+
+<p>• IGN et OFB, BD TOPO, couche <span class="ui">HAIE</span> issue du Dispositif
+national de suivi des bocages (édition 2026, France entière, par
+département). <a href="https://geoservices.ign.fr/bdtopo" rel="noopener" target="_blank">https://geoservices.ign.fr/bdtopo</a></p>
+
+
+<p>• IGN, BD Ortho historique (photographies 1950-1965, France entière)
+: flux WMS <span class="ui">ORTHOIMAGERY.ORTHOPHOTOS.1950-1965</span>,
+rien à télécharger. <a href="https://geoservices.ign.fr/bdorthohisto" rel="noopener" target="_blank">https://geoservices.ign.fr/bdorthohisto</a></p>
+
+
+<p>• Agreste, recensement agricole 2020, indicateurs communaux (2020,
+France entière, par commune) : SAU pour la densité de haies. <a href="https://stats.agriculture.gouv.fr/cartostat/" rel="noopener" target="_blank">https://stats.agriculture.gouv.fr/cartostat/</a></p>
+
+
+<p>Si un téléchargement échoue, les données de la zone sont dans le
+dossier Données de secours de cette analyse (voir son LISEZMOI).</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<h3 id="les-donnees">Les données</h3>
+<p>Trois sources de l’IGN, toutes gratuites :</p>
+<p>• la BD Forêt v2, qui décrit les formations forestières (feuillus,
+conifères, mixtes, landes) : https://geoservices.ign.fr/bdforet ;</p>
+<p>• la BD TOPO, que vous avez déjà téléchargée au chapitre 2 : elle
+contient les couches <span class="ui">HAIE</span> et <span class="ui">ZONE_DE_VEGETATION</span> dans le
+dossier <span class="ui">OCCUPATION_DU_SOL</span>. Les haies
+de la BD TOPO proviennent du Dispositif national de suivi des bocages
+(IGN et OFB) ; une extraction pour la zone d’étude est sur la clé USB
+(<span class="ui">haies_dsnb_zoi.gpkg</span>)
+;</p>
+<p>• la BD Ortho historique, les photographies aériennes des années
+1950, consultables en flux WMS :
+https://geoservices.ign.fr/bdorthohisto</p>
+<h3 id="cartographier-la-foret-de-la-zone-detude">Cartographier la forêt de la zone d’étude</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Télécharger la BD Forêt pour le département des Hautes-Alpes
+(05).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Charger les couches <span class="ui">FORMATION_VEGETALE</span>, puis les
+fusionner : <span class="ui">Vecteur &gt;
+Outils de gestion de données &gt; Fusionner des couches
+vecteur</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Découper la couche fusionnée par la Zone d’étude (<span class="ui">Vecteur &gt; Outils de géotraitement
+&gt; Couper</span>).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Symbologie <span class="ui">Catégorisée</span> sur le champ
+<span class="ui">TFV</span> (type de formation
+végétale). Regroupez les catégories trop détaillées en quelques grandes
+classes en sélectionnant plusieurs lignes, clic droit &gt; <span class="ui">Fusionner les catégories</span>.</div></div>
+<h3 id="calculer-le-taux-de-boisement-par-commune">Calculer le taux de boisement par commune</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte"><span class="ui">Vecteur &gt; Outils de
+géotraitement &gt; Intersection</span>, avec la forêt découpée et la
+Zone d’étude. Chaque morceau de forêt hérite du code INSEE de sa
+commune.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Dans la calculatrice de champs de cette nouvelle couche, créer
+<span class="ui">surf_foret_ha</span> avec
+<span class="ui">$area / 10000</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Avec <span class="ui">GroupStats</span>,
+faire la somme de <span class="ui">surf_foret_ha</span> par commune, et
+exporter le résultat en CSV.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Joindre ce CSV à la Zone d’étude, puis calculer <span class="ui">taux_boisement = surf_foret_ha /
+surface_ha * 100</span>.</div></div>
+<h3 id="les-haies">Les haies</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger la couche <span class="ui">HAIE</span> de la BD TOPO et la
+découper par la Zone d’étude.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Calculer la longueur de chaque haie en mètres avec <span class="ui">$length</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Comme pour la forêt, faire une intersection avec les communes,
+puis la somme des longueurs par commune, et calculer une densité de
+haies en mètres linéaires par hectare de SAU. Calculez aussi le linéaire
+de haies en mètres par km² de commune : les deux indicateurs ne
+racontent pas la même chose dans les communes où la SAU est faible.</div></div>
+<h3 id="comparer-avec-les-annees-1950">Comparer avec les années 1950</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans l’explorateur, faire un clic droit sur <span class="ui">WMS/WMTS &gt; Nouvelle
+connexion</span>, avec l’adresse : https://data.geopf.fr/wms-r/wms</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Dans la liste des couches, chercher <span class="ui">ORTHOIMAGERY.ORTHOPHOTOS.1950-1965</span>
+et l’ajouter au projet.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Zoomer sur un versant ou une terrasse que vous allez visiter sur
+le terrain, et comparer avec la photo actuelle (<span class="ui">ORTHOIMAGERY.ORTHOPHOTOS</span>) :
+où la forêt a-t-elle progressé ? Que sont devenues les terrasses, les
+champs et les parcours ?</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Vous pouvez digitaliser les deux états sur une petite fenêtre pour
+mesurer l’avancée de la forêt (<span class="ui">Couche &gt; Créer une couche &gt;
+Nouvelle couche GeoPackage</span>, type polygone).</div></div>
+<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
+<p>Où la forêt s’est-elle étendue depuis les années 1950, et sur quels
+types de terres (pentes, anciennes terrasses, parcours) ? Quel lien
+faites-vous avec la baisse du nombre d’exploitations (analyse 1) et
+l’évolution du pastoralisme ? Quel rôle jouent aujourd’hui les haies
+dans les fonds de vallée (brise-vent, limites de parcelles, bords de
+canaux) ?</p>

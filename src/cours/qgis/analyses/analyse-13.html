@@ -1,0 +1,194 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>L’agriculture est souvent mise en cause dans la pollution de l’eau.
+Vous allez cartographier la qualité de l’eau du robinet, des rivières et
+des nappes de la zone, puis la croiser avec les zonages de protection de
+l’eau et les achats de pesticides.</p>
+
+
+<p>• L’eau du robinet de la zone respecte-t-elle les normes pour les
+nitrates, les pesticides et les PFAS ?</p>
+
+
+<p>• Les teneurs mesurées dans les rivières et les nappes sont-elles
+liées à certains systèmes de production ?</p>
+
+
+<p>• Qu’est-ce qui distingue la zone des secteurs voisins où des
+captages sont menacés ?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• Hub’Eau, qualité de l’eau potable (contrôle sanitaire des ARS,
+2015-2026, France entière) : nitrates, total des pesticides, PFAS par
+commune. <a href="https://hubeau.eaufrance.fr/page/api-qualite-eau-potable" rel="noopener" target="_blank">https://hubeau.eaufrance.fr/page/api-qualite-eau-potable</a></p>
+
+
+<p>• Hub’Eau, qualité des cours d’eau (depuis 2010, France entière) :
+stations et analyses de nitrates. <a href="https://hubeau.eaufrance.fr/page/api-qualite-cours-deau" rel="noopener" target="_blank">https://hubeau.eaufrance.fr/page/api-qualite-cours-deau</a></p>
+
+
+<p>• Hub’Eau, qualité des nappes d’eau souterraine (ADES, depuis 2010,
+France entière) : nitrates et total des pesticides. <a href="https://hubeau.eaufrance.fr/page/api-qualite-nappes" rel="noopener" target="_blank">https://hubeau.eaufrance.fr/page/api-qualite-nappes</a></p>
+
+
+<p>• Sandre, zones vulnérables aux nitrates (zonage 2021, bassin
+Rhône-Méditerranée). <a href="https://www.data.gouv.fr/datasets/aermc-zones-vulnerables-aux-nitrates-2021-sur-le-bassin-rhone-mediterranee" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/aermc-zones-vulnerables-aux-nitrates-2021-sur-le-bassin-rhone-mediterranee</a></p>
+
+
+<p>• Agence de l’eau Rhône-Méditerranée-Corse, captages prioritaires du
+SDAGE 2022-2027 (bassin Rhône-Méditerranée). <a href="https://www.rhone-mediterranee.eaufrance.fr/captages-prioritaires" rel="noopener" target="_blank">https://www.rhone-mediterranee.eaufrance.fr/captages-prioritaires</a></p>
+
+
+<p>• Sandre, aires d’alimentation de captages (France entière). <a href="https://www.data.gouv.fr/datasets/aires-dalimentation-de-captages-france-entiere-1" rel="noopener" target="_blank">https://www.data.gouv.fr/datasets/aires-dalimentation-de-captages-france-entiere-1</a></p>
+
+
+<p>• Office français de la biodiversité, BNV-D Traçabilité : achats de
+pesticides par code postal de l’acheteur et par substance (dernière
+année disponible, France entière). <a href="https://ventes-produits-phytopharmaceutiques.eaufrance.fr" rel="noopener" target="_blank">https://ventes-produits-phytopharmaceutiques.eaufrance.fr</a></p>
+
+
+<p>• IGN, Registre parcellaire graphique (RPG, analyse 9 ; par région).
+<a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
+
+
+<p>Si un téléchargement échoue, les données de la zone sont dans le
+dossier Données de secours de cette analyse (voir son LISEZMOI).</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<p>Nitrates, pesticides, polluants « éternels » (PFAS) : la qualité de
+l’eau est devenue un sujet de débat public, et l’agriculture y est
+souvent mise en cause. Qu’en est-il dans notre zone d’étude ? Dans cette
+analyse, nous allons cartographier la qualité de l’eau du robinet, des
+rivières et des nappes, et la croiser avec les zonages de protection de
+l’eau et les achats de pesticides.</p>
+<h3 id="les-donnees">Les données</h3>
+<p>• <strong>Hub’Eau</strong> (https://hubeau.eaufrance.fr) : le portail
+des données publiques sur l’eau. Il donne accès, sans inscription, aux
+résultats du contrôle sanitaire de l’eau du robinet (fait par les
+Agences régionales de santé), et aux analyses des rivières et des
+nappes.</p>
+<p>• <strong>Les zones vulnérables aux nitrates</strong> : les secteurs
+où les eaux sont polluées ou menacées par les nitrates d’origine
+agricole, avec des règles particulières pour l’épandage (Sandre,
+https://www.sandre.eaufrance.fr).</p>
+<p>• <strong>Les captages prioritaires</strong> : les captages d’eau
+potable les plus menacés par les nitrates ou les pesticides, sur
+lesquels un plan d’action doit être mis en place avec les agriculteurs
+du bassin d’alimentation (Agence de l’eau Rhône-Méditerranée-Corse).</p>
+<p>• <strong>La BNV-D</strong> : les achats de pesticides par code
+postal de l’acheteur, publiés par l’Office français de la biodiversité :
+https://ventes-produits-phytopharmaceutiques.eaufrance.fr</p>
+<p>Les fichiers de la zone d’étude sont sur la clé USB, dans le dossier
+Eau : <span class="ui">eau_potable_nitrates_pesticides_pfas_zoi_2015-2026.csv</span>,
+<span class="ui">rivieres_nitrates_zoi.csv</span>,
+<span class="ui">rivieres_stations_zoi.csv</span>,
+<span class="ui">nappes_nitrates_zoi.csv</span>,
+<span class="ui">nappes_pesticides_total_zoi.csv</span>
+et <span class="ui">eau_zonages_zoi.gpkg</span>
+(zones vulnérables, captages prioritaires, aires d’alimentation de
+captages). Ces trois couches couvrent un territoire bien plus large que
+la zone d’étude.</p>
+<h3 id="interroger-hubeau-vous-meme">Interroger Hub’Eau vous-même</h3>
+<p>Hub’Eau fonctionne avec des adresses web (une API) : on écrit dans
+l’adresse ce que l’on cherche, et le site renvoie un tableau. Essayez
+dans votre navigateur :</p>
+<p>https://hubeau.eaufrance.fr/api/v1/qualite_eau_potable/resultats_dis.csv?code_commune=05061&amp;code_parametre=1340</p>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Le fichier téléchargé contient toutes les analyses de nitrates
+(code 1340) de l’eau du robinet de Gap (code INSEE 05061). Ouvrez-le
+dans Excel ou LibreOffice.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Remplacez 05061 par le code INSEE d’une autre commune de la zone,
+et 1340 par 6276 (total des pesticides) ou 8847 (somme de 20 PFAS).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Repérez les colonnes utiles : <span class="ui">date_prelevement</span>, <span class="ui">resultat_numerique</span>, <span class="ui">libelle_unite</span> et <span class="ui">limite_qualite_parametre</span> (la
+norme à ne pas dépasser : 50 mg/L pour les nitrates, 0,5 µg/L pour le
+total des pesticides, 0,1 µg/L pour la somme des 20 PFAS).</div></div>
+<h3 id="cartographier-la-qualite-de-leau-du-robinet-par-commune">Cartographier la qualité de l’eau du robinet par commune</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger <span class="ui">eau_potable_nitrates_pesticides_pfas_zoi_2015-2026.csv</span>
+dans QGIS (table sans géométrie), en mettant <span class="ui">code_commune</span> au format
+texte.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Filtrer sur les nitrates : clic droit &gt; <span class="ui">Filtrer…</span> et saisir <span class="ui">"code_parametre" =
+'1340'</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans la boîte à outils de traitements, lancer <span class="ui">Statistiques par catégories</span>.
+<span class="ui">Champ à calculer</span> :
+<span class="ui">resultat_numerique</span>.
+<span class="ui">Champ de catégorie</span> :
+<span class="ui">code_commune</span>. Vous
+obtenez pour chaque commune le nombre d’analyses, la moyenne, le
+maximum…</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Joindre ce tableau à la Zone d’étude (<span class="ui">Propriétés &gt; Jointures</span>,
+champ code_commune et INSEE_COM).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Faire une carte graduée de la valeur maximale de nitrates par
+commune. Choisissez des classes qui ont un sens : moins de 10 mg/L, 10 à
+25, 25 à 50, plus de 50 (au-delà de la norme).</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Recommencer avec les pesticides (6276) et les PFAS (8847). Les
+communes sans valeur n’ont pas d’analyse pour ce paramètre : ce n’est
+pas la même chose qu’une eau sans pesticides !</div></div>
+<h3 id="placer-les-analyses-des-rivieres-et-des-nappes">Placer les analyses des rivières et des nappes</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ajouter <span class="ui">rivieres_stations_zoi.csv</span>
+avec <span class="ui">Couche &gt; Ajouter une
+couche de texte délimité</span> : <span class="ui">champ X</span> <span class="ui">longitude</span>, <span class="ui">champ Y</span> <span class="ui">latitude</span>, <span class="ui">SCR</span> <span class="ui">EPSG:4326 - WGS 84</span>. Vous
+obtenez un point par station de mesure.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Charger <span class="ui">rivieres_nitrates_zoi.csv</span>
+comme table sans géométrie. Avec <span class="ui">Statistiques par catégories</span>
+(champ <span class="ui">resultat</span>,
+catégorie <span class="ui">code_station</span>), calculez la
+moyenne et le maximum des nitrates par station, puis joignez le résultat
+à la couche des stations sur <span class="ui">code_station</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Pour les nappes, les coordonnées sont directement dans le fichier
+(colonnes <span class="ui">longitude</span> et
+<span class="ui">latitude</span>) : chargez
+<span class="ui">nappes_nitrates_zoi.csv</span>
+comme couche de points, puis calculez les statistiques par point d’eau
+(<span class="ui">code_bss</span>) avec la
+colonne <span class="ui">resultat</span>.
+Faites de même avec <span class="ui">nappes_pesticides_total_zoi.csv</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Ajouter le réseau hydrographique (chapitre 2) et représenter les
+stations en symboles proportionnels ou en couleurs selon la teneur. Où
+les teneurs sont-elles les plus élevées : en amont ou en aval, près des
+zones de cultures, de prairies, d’élevage ?</div></div>
+<h3 id="zones-vulnerables-et-captages-prioritaires">Zones vulnérables et captages prioritaires</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger les couches de <span class="ui">eau_zonages_zoi.gpkg</span>.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Les zones vulnérables aux nitrates concernent-elles notre zone
+d’étude ? Où se trouvent les plus proches ?</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Y a-t-il des captages prioritaires dans les 30 communes ?
+Élargissez ensuite aux Hautes-Alpes et aux départements voisins pour
+comparer : représentez les captages prioritaires par un symbole selon la
+colonne <span class="ui">sensibilite</span>
+(NO3 pour les nitrates, PEST pour les pesticides), et les aires
+d’alimentation de ces captages par un contour.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Avec le RPG (analyse 9), calculez les cultures présentes dans les
+aires d’alimentation des captages les plus proches de la zone, et
+comparez-les avec celles de nos 30 communes (<span class="ui">Vecteur &gt; Outils de géotraitement
+&gt; Intersection</span>, puis surfaces et <span class="ui">GroupStats</span>).</div></div>
+<h3 id="les-achats-de-pesticides">Les achats de pesticides</h3>
+<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Sur https://ventes-produits-phytopharmaceutiques.eaufrance.fr ,
+faire une recherche des achats par code postal pour les codes postaux de
+la zone (05000 Gap, 05500 Saint-Bonnet-en-Champsaur, 05260, 05800
+Saint-Firmin…), pour la dernière année disponible.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Exporter le résultat en CSV. Attention, les quantités sont données
+par substance active et par code postal de l’acheteur, pas par commune
+ni par parcelle.</div></div>
+<div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Joindre les quantités totales à une couche des codes postaux, ou
+rapportez-les à la SAU des communes de chaque code postal.</div></div>
+<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
+<p>• L’eau du robinet de la zone est-elle conforme ? Pour quels
+paramètres et quelles communes y a-t-il des dépassements ? Sont-ils
+ponctuels ou réguliers ?</p>
+<p>• Les teneurs en nitrates et en pesticides des rivières et des nappes
+sont-elles liées à certains systèmes de production (cultures et prairies
+du bassin de Gap, élevage de montagne du Champsaur et du Valgaudemar)
+?</p>
+<p>• Comparez notre zone aux environs : par quels polluants les captages
+prioritaires les plus proches sont-ils surtout menacés ? Quelles
+cultures trouve-t-on dans leurs aires d’alimentation ? Qu’est-ce qui
+distingue le Champsaur et le Valgaudemar de ces secteurs ? Quelles
+actions peut-on proposer aux agriculteurs ?</p>
+<p>• Ce qu’on ne mesure pas, on ne le voit pas : tous les pesticides et
+tous les PFAS ne sont pas recherchés partout. Quelles précautions
+faut-il prendre avant de conclure qu’une eau est « propre » ?</p>

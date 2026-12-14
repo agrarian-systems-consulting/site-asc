@@ -1,0 +1,213 @@
+
+<h3 id="ce-que-lon-cherche">Ce que l’on cherche</h3>
+
+<p>Cette analyse cartographie les élevages de la zone en 2010 : nombre
+d’exploitations, nombre de têtes et UGB par type d’animaux, commune par
+commune. Une deuxième source répartit le cheptel selon la taille des
+troupeaux.</p>
+
+
+<p>• Quels types d’élevage sont présents dans la zone, et dans quelles
+communes ?</p>
+
+
+<p>• Comment le cheptel se répartit-il selon la taille des troupeaux
+?</p>
+
+<h3 id="sources-de-donnees">Sources de données</h3>
+
+<p>• Agreste (ministère de l’Agriculture), tableau interactif « Cheptels
+et unités gros bétail par commune », code G_2141 (recensement agricole
+2010 ; France entière, par commune) : exploitations, têtes et UGB par
+type d’animaux. <a href="https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_2141/detail/" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_2141/detail/</a></p>
+
+
+<p>• Agreste, tableau interactif « Cheptels selon la taille du troupeau
+par commune », code G_1010 (recensement agricole 2010, aussi 1988 et
+2000 ; France entière, par commune). <a href="https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_1010/detail/" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_1010/detail/</a></p>
+
+
+<p>Si le site Agreste ne répond pas ou si l’export échoue, les données
+de la zone sont dans le dossier Données de secours de cette analyse
+(voir son LISEZMOI).</p>
+
+
+<p>Pour démarrer ou si vous avez tout perdu : le projet QGIS de base du
+chapitre 5 (dossier <span class="ui">0 - Projet
+QGIS de base</span>, à la racine du chapitre) contient déjà les
+communes, l’altitude, la pluviométrie et une mise en page prête.</p>
+
+<h3 id="faire-la-carte-des-populations-animales">Faire la carte des populations animales</h3>
+<p>Il faut avoir fait au moins l’analyse 1 ou 2 pour réussir à faire
+celle-ci.</p>
+<p>Voici la page où trouver les données de 2010 :</p>
+<p><a href="https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_2141/detail/" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_2141/detail/</a></p>
+<p>Le lien vers le tableau interactif des données de 2010 :</p>
+<p><a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2141#query/open/G_2141" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_2141#query/open/G_2141</a></p>
+<h3 id="requete">Requête</h3>
+<p>Voici la requête pour télécharger les données dans le tableau
+interactif. En changeant l’indicateur 01 par 02 et 03 on peut avoir le
+nombre de têtes et les données en UGB. Vous pouvez aussi utiliser
+directement le fichier que j’ai ajouté dans le dossier. La requête
+contient aussi les anciennes communes qui ont fusionné depuis
+(Bénévent-et-Charbillac et Les Infournas, aujourd’hui dans
+Saint-Bonnet-en-Champsaur ; Les Costes et Saint-Eusèbe-en-Champsaur,
+aujourd’hui dans Aubessagne) : additionnez leurs valeurs à celles de
+leur commune nouvelle avant la jointure. Saint-Maurice-en-Valgodemard
+n’existe pas dans ce tableau : la requête porte donc sur 29 des 30
+communes de la zone.</p>
+
+<pre><code>WITH
+SET [~COLUMNS_Indicateur] AS
+    {[Indicateur].[Indicateur].[001]}
+
+SET [~COLUMNS_Annees] AS
+    {[Année de référence].[Année de référence].Members}
+
+SET [~COLUMNS_Cheptel] AS
+    [Cheptel].[Cheptel].[Cheptel].Members
+    
+
+SET [~ROWS_Geographie] AS
+      {[Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05004], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05009], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05017], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05025], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05029], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05032], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05039], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05040], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05054], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05056], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05061], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05062], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05064], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05072], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05090], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05095], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05096], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05104], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05112], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05124], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05132], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05142], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05144], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05145], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05147], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05148], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05149], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05153], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05182], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05020], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05043], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05067], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05141]}
+
+SELECT
+CrossJoin(
+    CrossJoin([~COLUMNS_Indicateur], [~COLUMNS_Annees]),
+    [~COLUMNS_Cheptel]
+) ON COLUMNS,
+
+[~ROWS_Geographie] ON ROWS
+
+FROM [g_2141]
+
+WHERE
+([Champ des exploitations].[Champ des exploitations].[001])</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p>Je vous ai mis les données au format Excel dans le dossier, mais il
+faut d’abord les nettoyer comme vu précédemment.</p>
+<h3 id="cheptel-en-fonction-de-la-taille-du-troupeau">Cheptel en fonction de la taille du troupeau</h3>
+<p>Il existe une deuxième source de données, c’est le cheptel en
+fonction de la taille du troupeau par commune. L’intérêt de ce jeu de
+données c’est qu’il a des données sur plusieurs années, mais franchement
+pas simple à exploiter.</p>
+<p><a href="https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_1010/detail/" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-web/disaron/G_1010/detail/</a></p>
+<p><a href="https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_1010#query/open/G_1010" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-saiku/?plugin=true&amp;query=query/open/G_1010#query/open/G_1010</a></p>
+<p>Je ne fais pas le détail par commune dans cette première requête. Par
+ailleurs la requête ci-dessous ne marche que pour 2010. Il faut la
+modifier si on veut les données de 1988 et les données de 2000. Les deux
+requêtes ci-dessous contiennent aussi les anciennes communes qui ont
+fusionné depuis (Bénévent-et-Charbillac et Les Infournas, aujourd’hui
+dans Saint-Bonnet-en-Champsaur ; Les Costes et
+Saint-Eusèbe-en-Champsaur, aujourd’hui dans Aubessagne) : dans la
+première, elles sont déjà comptées dans le total de la zone ; dans le
+détail par commune, additionnez leurs valeurs à celles de leur commune
+nouvelle avant la jointure.</p>
+
+<pre><code>WITH
+SET [~Géographie_Géographie_Commune] AS
+          {[Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05004], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05009], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05017], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05025], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05029], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05032], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05039], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05040], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05054], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05056], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05061], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05062], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05064], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05072], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05090], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05095], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05096], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05104], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05112], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05124], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05132], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05142], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05144], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05145], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05147], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05148], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05149], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05152], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05153], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05182], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05020], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05043], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05067], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05141]}
+
+SET [~COLUMNS] AS
+    {[Taille du troupeau].[Taille du troupeau].[Taille du troupeau].Members}
+SET [~ROWS] AS
+    {[Cheptel].[Cheptel].[Cheptel].Members}
+SELECT
+[~COLUMNS] ON COLUMNS,
+[~ROWS] ON ROWS
+FROM [g_1010]
+WHERE ([~Géographie_Géographie_Commune]  *  {[Champ des exploitations].[Champ des exploitations].[001]}  *  {[Indicateur].[Indicateur].[001]}  *  {[Année de référence].[Année de référence].[2010]})</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h3 id="detail-par-commune">Détail par commune</h3>
+
+<pre><code>WITH
+-- Ensemble des communes
+SET [~Géographie_Géographie_Commune] AS
+          {[Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05004], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05009], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05017], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05025], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05029], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05032], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05039], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05040], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05054], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05056], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05061], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05062], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05064], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05072], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05090], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05095], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05096], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05104], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05112], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05124], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05132], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05142], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05144], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05145], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05147], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05148], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05149], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05152], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05153], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05182], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05020], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05043], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05067], [Géographie].[Géographie].[1].[1.11].[1.11.93].[1.11.93.05].[1.11.93.05.05141]}
+-- Colonnes : Taille du troupeau
+SET [~COLUMNS] AS
+    [Taille du troupeau].[Taille du troupeau].[Taille du troupeau].Members
+
+-- Lignes : Cheptel × Communes – Ici vous pouvez inverser l’ordre si vous voulez les communes avant la catégorie d’animaux
+SET [~ROWS] AS
+    CrossJoin(
+        [Cheptel].[Cheptel].[Cheptel].Members,
+        [~Géographie_Géographie_Commune]
+    )
+
+SELECT
+[~COLUMNS] ON COLUMNS,
+[~ROWS] ON ROWS
+
+FROM [g_1010]
+
+WHERE
+(
+    [Champ des exploitations].[Champ des exploitations].[001],
+    [Indicateur].[Indicateur].[001],
+    [Année de référence].[Année de référence].[2010]
+)</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
