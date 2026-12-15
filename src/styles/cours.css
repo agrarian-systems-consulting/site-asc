@@ -185,3 +185,9 @@ html:has(.cours), body:has(.cours) { overflow-x: clip; }
 .depot-vignettes .pdf { display: grid; place-items: center; font-weight: 700; color: #b3261e; font-size: 1.4rem; }
 .depot-vignettes a:hover img, .depot-vignettes a:hover .pdf { outline: 2px solid #3f7f8c; }
 .depot-vignettes .noms { font-size: .85rem; line-height: 1.3; }
+
+/* Encadré « Les données de cette analyse » en haut des analyses simplifiées */
+.cours-texte .donnees-pretes { background: #EEF5EA; border: 1.5px solid #8DB07A; margin: 1.5rem 0 2rem; }
+.cours-texte .donnees-pretes .encadre-titre { color: #3d5f2e; }
+.cours-texte .donnees-pretes a.bouton-donnees { display: inline-block; margin: .25rem 0 .5rem; padding: .5rem 1.1rem; border-radius: 999px; background: #4d7a3a; color: #fff; font-weight: 600; text-decoration: none; border-bottom: 0; }
+.cours-texte .donnees-pretes a.bouton-donnees:hover { background: #3d5f2e; }
