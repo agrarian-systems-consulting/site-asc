@@ -161,3 +161,4 @@ html:has(.cours), body:has(.cours) { overflow-x: clip; }
 .cours-texte th, .cours-texte td { border: 1px solid #d9d4ca; padding: .4rem .6rem; text-align: left; vertical-align: top; }
 .cours-texte th { background: #f3efe7; font-weight: 600; }
 .cours-texte td:empty::after { content: ""; display: inline-block; min-width: 3rem; height: 1.2em; }
+.cours-texte .bloc-code pre { padding-right: 6.5rem; }
