@@ -1,12 +1,13 @@
 ---
-// Dépôt de la carte d'une analyse (PNG, JPG ou PDF), reçu par /qgis-systel-2026/depot/envoyer.php (PHP sur OVH)
+// Cartes des étudiants pour une analyse : formulaire de dépôt (tant que le dépôt est ouvert)
+// et vignettes des cartes déjà déposées. Côté serveur : /qgis-systel-2026/depot/*.php (PHP sur OVH).
 interface Props { analyse: number }
 const { analyse } = Astro.props;
 ---
-<section class="depot-carte" id="deposer-votre-carte" hidden>
-  <h2>Déposer votre carte</h2>
-  <p>Envoyez ici votre carte finale pour la restitution : un fichier PNG, JPG ou PDF de 10 Mo au maximum. Vous pouvez envoyer plusieurs fichiers, un à la fois.</p>
-  <form>
+<section class="depot-carte" id="cartes-des-etudiants" data-analyse={analyse} hidden>
+  <h2>Les cartes des étudiants</h2>
+  <form hidden>
+    <p>Déposez ici votre carte finale : un fichier PNG, JPG ou PDF de 10 Mo au maximum. Elle s’affichera ci-dessous, visible de tous.</p>
     <input type="hidden" name="analyse" value={analyse} />
     <label class="piege" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off" /></label>
     <label>Vos noms <input name="equipe" required minlength="2" maxlength="80" placeholder="ex. Léa Dupont et Tom Martin" /></label>
@@ -14,26 +15,49 @@ const { analyse } = Astro.props;
     <button type="submit">Envoyer</button>
     <p class="depot-message" role="status"></p>
   </form>
+  <ul class="depot-vignettes"></ul>
 </section>
 
 <script>
   const BASE = '/qgis-systel-2026/depot/';
   for (const bloc of document.querySelectorAll<HTMLElement>('.depot-carte')) {
+    const analyse = bloc.dataset.analyse!;
     const form = bloc.querySelector('form')!;
     const msg = bloc.querySelector<HTMLElement>('.depot-message')!;
     const bouton = form.querySelector('button')!;
-    fetch(BASE + 'etat.php', { cache: 'no-store' })
-      .then((r) => r.json()).then((e) => { if (e.ouvert) bloc.hidden = false; })
-      .catch(() => {});
+    const liste = bloc.querySelector('.depot-vignettes')!;
+
+    const afficher = async () => {
+      const r = await fetch(`${BASE}liste.php?analyse=${analyse}`, { cache: 'no-store' });
+      const j = await r.json();
+      form.hidden = !j.ouvert;
+      liste.replaceChildren(...j.fichiers.map((f: { f: string; noms: string; type: string }) => {
+        const url = `${BASE}voir.php?analyse=${analyse}&f=${encodeURIComponent(f.f)}`;
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener';
+        if (f.type === 'pdf') {
+          const p = document.createElement('span'); p.className = 'pdf'; p.textContent = 'PDF'; a.append(p);
+        } else {
+          const img = document.createElement('img'); img.src = url; img.loading = 'lazy'; img.alt = `Carte de ${f.noms}`; a.append(img);
+        }
+        const nom = document.createElement('span'); nom.className = 'noms'; nom.textContent = f.noms;
+        a.append(nom); li.append(a); return li;
+      }));
+      bloc.hidden = !j.ouvert && j.fichiers.length === 0;
+    };
+    afficher().catch(() => {});
+
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      const f = (form.elements.namedItem('fichier') as HTMLInputElement).files?.[0];
+      const champ = form.elements.namedItem('fichier') as HTMLInputElement;
+      const f = champ.files?.[0];
       if (f && f.size > 10 * 1024 * 1024) { msg.textContent = 'Fichier trop lourd (10 Mo au maximum).'; msg.className = 'depot-message erreur'; return; }
       bouton.disabled = true; msg.className = 'depot-message'; msg.textContent = 'Envoi en cours…';
       try {
         const r = await fetch(BASE + 'envoyer.php', { method: 'POST', body: new FormData(form) });
         const j = await r.json().catch(() => ({ erreur: 'Réponse inattendue du serveur.' }));
-        if (r.ok && j.ok) { msg.textContent = j.message || 'Fichier déposé.'; msg.className = 'depot-message ok'; (form.elements.namedItem('fichier') as HTMLInputElement).value = ''; }
+        if (r.ok && j.ok) { msg.textContent = j.message || 'Fichier déposé.'; msg.className = 'depot-message ok'; champ.value = ''; afficher().catch(() => {}); }
         else { msg.textContent = j.erreur || 'Échec de l’envoi.'; msg.className = 'depot-message erreur'; }
       } catch { msg.textContent = 'Échec de l’envoi : vérifiez votre connexion.'; msg.className = 'depot-message erreur'; }
       bouton.disabled = false;

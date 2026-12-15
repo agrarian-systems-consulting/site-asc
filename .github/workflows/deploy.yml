@@ -34,14 +34,6 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Mot de passe de la page des dépôts (secret, jamais dans le dépôt)
-        env:
-          DEPOT_MDP: ${{ secrets.DEPOT_MOT_DE_PASSE }}
-        run: |
-          if [ -n "$DEPOT_MDP" ]; then
-            printf "<?php return base64_decode('%s');\n" "$(printf %s "$DEPOT_MDP" | base64 -w0)" > dist/qgis-systel-2026/depot/mdp.php
-          fi
-
       - name: Deploy to OVH (SFTP via lftp)
         env:
           LFTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}

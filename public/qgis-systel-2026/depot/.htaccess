@@ -1,5 +1,5 @@
 # Seuls les scripts d'entrée sont accessibles
-<FilesMatch "^(commun|mdp)\.php$">
+<FilesMatch "^commun\.php$">
   Require all denied
 </FilesMatch>
 Options -Indexes

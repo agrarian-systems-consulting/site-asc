@@ -36,7 +36,7 @@ cet enfrichement à trois échelles de temps : depuis 1850 avec la carte
 d’État-major, depuis 1950 avec les photos aériennes, et depuis 1990 et
 2015 avec Corine Land Cover et le RPG.</p><p>L’analyse 10 (forêt et haies) est un bon point de départ : elle
 montre déjà comment cartographier la forêt et les haies et comment
-afficher les photos aériennes des années 1950.</p><p>Méthode : comparer quatre époques, chacune avec sa source : la carte d’État-major vers 1850, les photos aériennes des années 1950, Corine Land Cover de 1990 à 2018, et le RPG depuis 2015. Puis mesurer le linéaire de haies.</p><div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Pour chaque étape, essayez d’abord seul à partir de la consigne. Si vous bloquez, ouvrez le pas à pas détaillé de l’étape.</p></div><h2 id="etape-2-trouver-et-telecharger">2. Trouver et télécharger les données</h2><p>• <strong>La BD CARTO État-major</strong> (IGN) : l’occupation du sol
+afficher les photos aériennes des années 1950.</p><p>Méthode : comparer quatre époques, chacune avec sa source : la carte d’État-major vers 1850, les photos aériennes des années 1950, Corine Land Cover de 1990 à 2018, et le RPG depuis 2015. Puis mesurer le linéaire de haies.</p><h2 id="etape-2-trouver-et-telecharger">2. Trouver et télécharger les données</h2><p>• <strong>La BD CARTO État-major</strong> (IGN) : l’occupation du sol
 vers 1850, numérisée à partir des cartes d’État-major au 1/40 000
 (fichier <span class="ui">occupation_sol_etat_major_1850_zoi.gpkg</span>
 sur la clé USB, ou flux WFS <span class="ui">BDCARTO_ETAT-MAJOR.NIVEAU4</span> de
@@ -53,10 +53,10 @@ l’occupation du sol européenne, avec une surface minimale de 25 ha
 une couche par année).</p><p>• <strong>Le RPG</strong> de 2015 et d’une année récente :
 https://geoservices.ign.fr/rpg (le RPG décrit les parcelles depuis
 2015).</p><p>• <strong>Les haies</strong> du Dispositif national de suivi des
-bocages (IGN et OFB) : <span class="ui">haies_dsnb_zoi.gpkg</span>.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ajouter la connexion WMS https://data.geopf.fr/wms-r/wms (voir
+bocages (IGN et OFB) : <span class="ui">haies_dsnb_zoi.gpkg</span>.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ajouter la connexion WMS https://data.geopf.fr/wms-r/wms (voir
 l’analyse 10) et la couche <span class="ui">GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Télécharger le RPG 2015 de la région, et découper le RPG 2015 et
 le RPG récent par la <span class="ui">Zone
-d’étude</span>.</div></div></div></details><h2 id="etape-3-nettoyer-et-organiser">3. Nettoyer et organiser les données</h2><p>Découpez les couches sur la zone d’étude, simplifiez les codes de Corine Land Cover en grands types, et choisissez un secteur test de quelques km² pour les photos aériennes.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger les couches <span class="ui">clc1990</span> et <span class="ui">clc2018</span>. Le code à trois
+d’étude</span>.</div></div></div></div><h2 id="etape-3-nettoyer-et-organiser">3. Nettoyer et organiser les données</h2><p>Découpez les couches sur la zone d’étude, simplifiez les codes de Corine Land Cover en grands types, et choisissez un secteur test de quelques km² pour les photos aériennes.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger les couches <span class="ui">clc1990</span> et <span class="ui">clc2018</span>. Le code à trois
 chiffres (<span class="ui">code_90</span>,
 <span class="ui">code_18</span>) se lit ainsi :
 2xx pour les territoires agricoles (231 prairies, 242 et 243 systèmes
@@ -71,14 +71,14 @@ ouverts et landes' ELSE 'autre' END</span> (adaptez le nom du champ pour
 2018).</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Choisir un secteur test de quelques km² hors des grandes plaines
 cultivées : un versant du Valgaudemar, un vallon du Champsaur, les
 pentes au-dessus de Gap, ou un secteur que vous allez visiter sur le
-terrain.</div></div></div></details><h2 id="etape-4-explorer">4. Explorer les données</h2><p>Superposez la carte d’État-major de 1850, la photo des années 1950 et la photo actuelle sur votre secteur test, et regardez ce qui a changé.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger <span class="ui">occupation_sol_etat_major_1850_zoi.gpkg</span>
+terrain.</div></div></div></div><h2 id="etape-4-explorer">4. Explorer les données</h2><p>Superposez la carte d’État-major de 1850, la photo des années 1950 et la photo actuelle sur votre secteur test, et regardez ce qui a changé.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger <span class="ui">occupation_sol_etat_major_1850_zoi.gpkg</span>
 et faire une symbologie catégorisée sur le champ <span class="ui">theme</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Avant de lire la documentation, essayez de deviner à quoi
 correspond chaque code en superposant la couche à la carte d’État-major
 (bois, terres labourables, prés, vignes, landes et pâtures, bâti, lits
 de rivière…). Vérifiez ensuite dans le descriptif de contenu, puis
 renommez les catégories de votre légende.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Afficher la photo 1950-1965, puis la photo actuelle. Utilisez
 l’outil de comparaison de remonterletemps.ign.fr, ou dans QGIS la
-transparence et la case à cocher de la couche du dessus.</div></div></div></details><h2 id="etape-5-spatialiser">5. Spatialiser : relier les données à la carte</h2><p>Numérisez sur le secteur test les surfaces ouvertes et boisées de 1950 et d’aujourd’hui, croisez Corine 1990 et 2018 (<span class="ui">Intersection</span>), et repérez les parcelles sorties du RPG depuis 2015 (<span class="ui">Différence</span>).</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><h4>Les photos aériennes</h4><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Créer une couche GeoPackage de polygones (<span class="ui">Couche &gt; Créer une couche &gt;
+transparence et la case à cocher de la couche du dessus.</div></div></div></div><h2 id="etape-5-spatialiser">5. Spatialiser : relier les données à la carte</h2><p>Numérisez sur le secteur test les surfaces ouvertes et boisées de 1950 et d’aujourd’hui, croisez Corine 1990 et 2018 (<span class="ui">Intersection</span>), et repérez les parcelles sorties du RPG depuis 2015 (<span class="ui">Différence</span>).</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><h4>Les photos aériennes</h4><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Créer une couche GeoPackage de polygones (<span class="ui">Couche &gt; Créer une couche &gt;
 Nouvelle couche GeoPackage</span>) avec un champ <span class="ui">etat</span> (texte). Numérisez les
 parcelles cultivées ou fauchées en 1950 qui sont aujourd’hui enfrichées
 ou boisées (<span class="ui">etat =
@@ -90,7 +90,7 @@ géotraitement &gt; Différence</span> : couche en entrée RPG 2015, couche
 de superposition RPG récent. Le résultat contient les surfaces déclarées
 en 2015 qui ne le sont plus.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Supprimer les tout petits morceaux dus aux différences de dessin :
 calculer la surface et filtrer <span class="ui">"surface_m2" &gt; 2000</span>, par
-exemple.</div></div></div></details><h2 id="etape-6-analyser">6. Analyser : calculer de nouveaux indicateurs</h2><p>Calculez les surfaces de chaque type d’occupation en 1850, les surfaces et longueurs perdues depuis 1950, la matrice des changements de Corine entre 1990 et 2018, les cultures sorties du RPG, et le linéaire de haies par commune.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Pour une commune test, calculez la surface de chaque type
+exemple.</div></div></div></div><h2 id="etape-6-analyser">6. Analyser : calculer de nouveaux indicateurs</h2><p>Calculez les surfaces de chaque type d’occupation en 1850, les surfaces et longueurs perdues depuis 1950, la matrice des changements de Corine entre 1990 et 2018, les cultures sorties du RPG, et le linéaire de haies par commune.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Pour une commune test, calculez la surface de chaque type
 d’occupation du sol en 1850 (<span class="ui">Intersection</span> avec la commune,
 <span class="ui">$area / 10000</span>, puis
 <span class="ui">GroupStats</span> par <span class="ui">theme</span>). Comparez avec la
@@ -108,7 +108,7 @@ par quelqu’un qui ne les déclare plus à la PAC ?</div></div><h4>Les haies<
 calculer la longueur de chaque haie (<span class="ui">$length</span>).</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire une <span class="ui">Intersection</span> avec les
 communes, la somme des longueurs par commune avec <span class="ui">GroupStats</span>, puis une carte du
 linéaire de haies en mètres par km² de commune.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Sur votre secteur test, comparez avec les haies numérisées sur la
-photo des années 1950.</div></div></div></details><h3 id="a-vous-dinterpreter">À vous d’interpréter</h3><p>• Quelle était la part des terres cultivées vers 1850, et que
+photo des années 1950.</div></div></div></div><h3 id="a-vous-dinterpreter">À vous d’interpréter</h3><p>• Quelle était la part des terres cultivées vers 1850, et que
 sont-elles devenues ? Où l’enfrichement a-t-il été le plus fort : sur
 les pentes, les adrets ou les ubacs (analyse 21), loin des villages, en
 altitude ?</p><p>• L’enfrichement se poursuit-il depuis 1990 et 2015, ou s’est-il

@@ -1,7 +1,7 @@
 <?php
 // Dépôt des cartes des étudiants (Systel 2026) : réglages communs.
 // Les fichiers sont rangés HORS du dossier www, pour que le déploiement (lftp --delete) ne les efface pas
-// et qu'ils ne soient jamais accessibles par une simple adresse.
+// Ils sont affichés en vignettes sous chaque analyse par liste.php et voir.php.
 const FERMETURE   = '2026-12-16 23:59:59';   // heure de Paris : après cette date, plus aucun dépôt
 const TAILLE_MAX  = 10 * 1024 * 1024;       // 10 Mo par fichier
 const NB_MAX      = 400;                    // nombre total de fichiers acceptés

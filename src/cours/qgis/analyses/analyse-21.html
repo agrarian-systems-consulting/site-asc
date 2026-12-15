@@ -34,7 +34,7 @@ rochers… et de même pour l’ubac.</p><p>Pour bien voir le phénomène, comme
 est net : le Valgaudemar, la vallée de la Séveraisse, orientée d’est en
 ouest entre La Chapelle-en-Valgaudémar et Saint-Firmin. Vous comparerez
 ensuite avec le Champsaur, où la vallée du Drac est plus large et change
-d’orientation, et avec le bassin de Gap.</p><p>Méthode : calculer la pente et l’exposition à partir du MNT, classer les versants en adret et ubac, construire une carte complète de l’occupation du sol, puis comparer la composition des deux faces, à altitude égale.</p><div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Pour chaque étape, essayez d’abord seul à partir de la consigne. Si vous bloquez, ouvrez le pas à pas détaillé de l’étape.</p></div><h2 id="etape-2-trouver-et-telecharger">2. Trouver et télécharger les données</h2><p>• <strong>La BD ALTI 25 m</strong> de l’IGN, déjà utilisée au
+d’orientation, et avec le bassin de Gap.</p><p>Méthode : calculer la pente et l’exposition à partir du MNT, classer les versants en adret et ubac, construire une carte complète de l’occupation du sol, puis comparer la composition des deux faces, à altitude égale.</p><h2 id="etape-2-trouver-et-telecharger">2. Trouver et télécharger les données</h2><p>• <strong>La BD ALTI 25 m</strong> de l’IGN, déjà utilisée au
 chapitre 3 : le MNT de la zone (<span class="ui">mnt25_zoi_l93.tif</span>) et les
 pentes (<span class="ui">pente_zoi_l93.tif</span>) sont dans
 le dossier Relief de la clé USB.</p><p>• <strong>Corine Land Cover 2018</strong> : l’occupation du sol de
@@ -47,7 +47,7 @@ et <strong>la BD Forêt</strong> (analyse 10) pour préciser la forêt :
 la clé USB.</p><p>Si vos calculs n’aboutissent pas, vous trouverez aussi sur la clé USB
 <span class="ui">exposition_zoi_l93.tif</span>
 (exposition en degrés) et <span class="ui">exposition_classes_zoi_l93.tif</span>
-(1 adret, 2 ubac, 3 est, 4 ouest, 5 plat).</p><h2 id="etape-3-nettoyer-et-organiser">3. Nettoyer et organiser les données</h2><p>Donnez un code d’occupation commun à Corine Land Cover, à la BD Forêt et au RPG, puis transformez chaque couche en raster.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><p>Le RPG ne couvre que les surfaces déclarées à la PAC, la BD Forêt que
+(1 adret, 2 ubac, 3 est, 4 ouest, 5 plat).</p><h2 id="etape-3-nettoyer-et-organiser">3. Nettoyer et organiser les données</h2><p>Donnez un code d’occupation commun à Corine Land Cover, à la BD Forêt et au RPG, puis transformez chaque couche en raster.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><p>Le RPG ne couvre que les surfaces déclarées à la PAC, la BD Forêt que
 les formations boisées et les landes. Pour comparer la composition des
 deux faces, il faut une carte qui couvre toute la surface. Nous partons
 de Corine Land Cover, qui couvre tout mais ne voit pas les objets de
@@ -77,7 +77,7 @@ couche <span class="ui">expo_classes.tif</span>, pour que
 les pixels tombent exactement les uns sur les autres. Dans les
 paramètres avancés, pré-initialiser le raster avec la valeur 0.
 Enregistrez <span class="ui">clc.tif</span>,
-<span class="ui">foret.tif</span> et <span class="ui">rpg.tif</span>.</div></div></div></details><h2 id="etape-4-explorer">4. Explorer les données</h2><p>Calculez la pente et l’exposition du MNT et regardez les versants avec l’ombrage du chapitre 3.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger le MNT de la zone d’étude.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Menu <span class="ui">Raster &gt; Outils
+<span class="ui">foret.tif</span> et <span class="ui">rpg.tif</span>.</div></div></div></div><h2 id="etape-4-explorer">4. Explorer les données</h2><p>Calculez la pente et l’exposition du MNT et regardez les versants avec l’ombrage du chapitre 3.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger le MNT de la zone d’étude.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Menu <span class="ui">Raster &gt; Outils
 d'analyse &gt; Pente</span>. <span class="ui">Raster en entrée</span> : le MNT.
 Laissez l’unité en degrés et enregistrez <span class="ui">pente.tif</span> (ou utilisez <span class="ui">pente_zoi_l93.tif</span>).</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Menu <span class="ui">Raster &gt; Outils
 d'analyse &gt; Exposition</span> (Aspect en anglais). <span class="ui">Raster en entrée</span> : le MNT.
@@ -88,7 +88,7 @@ avec une palette circulaire (par exemple « <span class="ui">Spectral</span>�
 personnalisée qui revient à la même couleur à 0 et 360°), avec un mode
 d’interpolation <span class="ui">Discret</span>
 et des classes de 45°.</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Superposez l’ombrage du chapitre 3 en mode de fusion <span class="ui">Multiplier</span> : les versants
-deviennent très lisibles.</div></div></div></details><h2 id="etape-5-spatialiser">5. Spatialiser : relier les données à la carte</h2><p>Classez les versants en adret, ubac et versants intermédiaires avec la calculatrice raster, et combinez les trois rasters d’occupation du sol en une seule carte, en donnant la priorité au plus précis.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><h4>Classer les versants</h4><p>Sur un terrain presque plat, l’exposition n’a pas de sens : il faut
+deviennent très lisibles.</div></div></div></div><h2 id="etape-5-spatialiser">5. Spatialiser : relier les données à la carte</h2><p>Classez les versants en adret, ubac et versants intermédiaires avec la calculatrice raster, et combinez les trois rasters d’occupation du sol en une seule carte, en donnant la priorité au plus précis.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><h4>Classer les versants</h4><p>Sur un terrain presque plat, l’exposition n’a pas de sens : il faut
 écarter ces zones avec un seuil de pente. Nous prendrons 3° (environ 5
 %).</p><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir la <span class="ui">Calculatrice
 raster</span> (<span class="ui">Raster &gt;
@@ -103,7 +103,7 @@ Gap. Que remarquez-vous ?</div></div><h4>Combiner l’occupation du sol</h4><d
 la priorité au plus précis : le RPG, puis la BD Forêt, puis Corine. Le
 bâti de Corine passe par-dessus tout. Enregistrez <span class="ui">occ.tif</span> :</div></div><pre><code>("clc@1" = 1) * 1 + ("clc@1" != 1) * ( ("rpg@1" &gt; 0) * "rpg@1" + ("rpg@1" = 0) * ( ("foret@1" &gt; 0) * "foret@1" + ("foret@1" = 0) * "clc@1" ) )</code></pre><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Symbologie <span class="ui">Valeurs
 uniques (palette)</span> avec une couleur par code, puis comparez <span class="ui">occ.tif</span> avec l’imagerie
-aérienne sur le Valgaudemar : la carte est-elle crédible ?</div></div></div></details><h2 id="etape-6-analyser">6. Analyser : calculer de nouveaux indicateurs</h2><p>Combinez exposition et occupation du sol en un seul code, comptez les pixels de chaque combinaison, puis contrôlez l’effet de l’altitude en ajoutant des tranches d’altitude.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><h4>Comparer la composition de chaque face</h4><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Pour la démonstration, découpez <span class="ui">occ.tif</span> et <span class="ui">expo_classes.tif</span> sur le
+aérienne sur le Valgaudemar : la carte est-elle crédible ?</div></div></div></div><h2 id="etape-6-analyser">6. Analyser : calculer de nouveaux indicateurs</h2><p>Combinez exposition et occupation du sol en un seul code, comptez les pixels de chaque combinaison, puis contrôlez l’effet de l’altitude en ajoutant des tranches d’altitude.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><h4>Comparer la composition de chaque face</h4><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Pour la démonstration, découpez <span class="ui">occ.tif</span> et <span class="ui">expo_classes.tif</span> sur le
 Valgaudemar : <span class="ui">Raster &gt;
 Extraction Tools &gt; Découper un raster selon une couche de
 masque</span>, avec les communes de La Chapelle-en-Valgaudémar,
@@ -159,7 +159,7 @@ face devient <span class="ui">CASE WHEN
 floor(("value" % 1000) / 100) = 1 THEN 'Adret' WHEN floor(("value" %
 1000) / 100) = 2 THEN 'Ubac' END</span>, et la part se calcule par
 tranche et par face : <span class="ui">"m2" /
-sum("m2", group_by := "tranche" || "face") * 100</span>.</div></div></div></details><h3 id="a-vous-dinterpreter">À vous d’interpréter</h3><p>• Les deux faces sont-elles radicalement différentes ? Quelles
+sum("m2", group_by := "tranche" || "face") * 100</span>.</div></div></div></div><h3 id="a-vous-dinterpreter">À vous d’interpréter</h3><p>• Les deux faces sont-elles radicalement différentes ? Quelles
 occupations font la différence, lesquelles se retrouvent autant d’un
 côté que de l’autre ? Comment pourriez-vous résumer l’écart entre les
 deux compositions en un seul chiffre ?</p><p>• Dans le Valgaudemar, l’opposition est-elle plus ou moins marquée
@@ -175,7 +175,7 @@ bêtes au printemps et à l’automne, à qui appartiennent les forêts d’ubac
 pourrait-il devenir un handicap pour certaines productions (sécheresse,
 coups de chaleur, gel tardif après un démarrage précoce de la
 végétation) ? Les éleveurs et les agriculteurs rencontrés en parlent-ils
-?</p><h2 id="etape-7-mettre-en-forme">7. Mettre en forme</h2><p>Faites un histogramme empilé de l’occupation du sol par face (et par tranche d’altitude) avec DataPlotly, et une carte de l’occupation du sol avec une couleur par code.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Faire l’histogramme empilé dans QGIS avec l’extension <span class="ui">DataPlotly</span> (voir le chapitre
+?</p><h2 id="etape-7-mettre-en-forme">7. Mettre en forme</h2><p>Faites un histogramme empilé de l’occupation du sol par face (et par tranche d’altitude) avec DataPlotly, et une carte de l’occupation du sol avec une couleur par code.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Faire l’histogramme empilé dans QGIS avec l’extension <span class="ui">DataPlotly</span> (voir le chapitre
 3, « Calculer les pentes et faire un graphique dans QGIS ») : type <span class="ui">Bar Plot</span>, couche du rapport,
 <span class="ui">Champ X</span> : <span class="ui">face</span>, <span class="ui">Y field</span> : <span class="ui">part</span>. Pour la couleur,
 cliquez sur le bouton à droite de <span class="ui">Couleur des bâtons</span>, puis
@@ -190,7 +190,7 @@ gardez les mêmes réglages, mais avec pour <span class="ui">Champ X</span> l’
 (bouton <span class="ui">ε</span>) : vous
 obtenez deux barres par tranche d’altitude, côte à côte. Cliquez sur
 <span class="ui">Effacer le graphique</span>
-avant de le refaire.</div></div></div></details><h2 id="etape-8-publier">8. Publier</h2><p>Créez une mise en page avec un titre, une légende, une échelle, la flèche du nord et les sources, puis exportez-la en image ou en PDF, comme au <a href="/qgis-systel-2026/chapitre-4/">chapitre 4</a>. C’est ce que vous présenterez lors de la restitution.</p><aside class="encadre secours" id="donnees-de-secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+avant de le refaire.</div></div></div></div><h2 id="etape-8-publier">8. Publier</h2><p>Créez une mise en page avec un titre, une légende, une échelle, la flèche du nord et les sources, puis exportez-la en image ou en PDF, comme au <a href="/qgis-systel-2026/chapitre-4/">chapitre 4</a>. C’est ce que vous présenterez lors de la restitution.</p><aside class="encadre secours" id="donnees-de-secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
 fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_21_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 67 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>
