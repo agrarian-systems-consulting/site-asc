@@ -27,5 +27,8 @@ export const analyses: Analyse[] = [
   { numero: 22, titre: "Élevages et altitude", version: 'v3.3' },
   { numero: 23, titre: "Enfrichement et haies", version: 'v3.3' },
   { numero: 24, titre: "Irrigation : héritage gravitaire et évolution", version: 'v3.3' },
-  { numero: 25, titre: "Ensoleillement", version: 'v1.0' },
+  { numero: 25, titre: "Ensoleillement et pousse de l’herbe", version: 'v1.0' },
+  { numero: 26, titre: "Images satellites : couleurs réelles et fausses couleurs", version: 'v1.0' },
+  { numero: 27, titre: "NDVI et suivi de la pousse de l’herbe", version: 'v1.0' },
+  { numero: 28, titre: "Un modèle simple de production d’herbe", version: 'v1.0' },
 ];

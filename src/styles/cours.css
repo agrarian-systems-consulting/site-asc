@@ -155,3 +155,9 @@ html:has(.cours), body:has(.cours) { overflow-x: clip; }
 .cours-texte .encadre.attention { background: #FDF4EC; border-left: 4px solid #C75628; }
 .cours-texte .attention .encadre-titre { color: #A8441C; }
 .cours-texte .icone-attention { width: 1.2rem; height: 1.2rem; fill: #C75628; flex: none; }
+
+/* Tableaux (analyses 26 à 28) */
+.cours-texte table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: .92rem; }
+.cours-texte th, .cours-texte td { border: 1px solid #d9d4ca; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+.cours-texte th { background: #f3efe7; font-weight: 600; }
+.cours-texte td:empty::after { content: ""; display: inline-block; min-width: 3rem; height: 1.2em; }
