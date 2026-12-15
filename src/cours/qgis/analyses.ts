@@ -27,4 +27,5 @@ export const analyses: Analyse[] = [
   { numero: 22, titre: "Élevages et altitude", version: 'v3.3' },
   { numero: 23, titre: "Enfrichement et haies", version: 'v3.3' },
   { numero: 24, titre: "Irrigation : héritage gravitaire et évolution", version: 'v3.3' },
+  { numero: 25, titre: "Ensoleillement", version: 'v1.0' },
 ];

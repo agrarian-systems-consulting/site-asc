@@ -20,8 +20,6 @@ téléchargeable par région) : les surfaces déclarées à la PAC et leur
 groupe de cultures. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
 <p>• IGN, BD Forêt version 2 (Hautes-Alpes, 2015 ; diffusée par
 département) : les formations boisées et les landes (champ <span class="ui">TFV_G11</span>). <a href="https://geoservices.ign.fr/bdforet" rel="noopener" target="_blank">https://geoservices.ign.fr/bdforet</a></p>
-<p>• IGN, BD TOPO (2026, diffusée par département) : bâtiments et
-lieux-dits (pour aller plus loin). <a href="https://geoservices.ign.fr/bdtopo" rel="noopener" target="_blank">https://geoservices.ign.fr/bdtopo</a></p>
 </section><p>En montagne, deux versants d’une même vallée peuvent avoir des
 paysages très différents. L’adret, tourné vers le sud, reçoit beaucoup
 de soleil : il est plus chaud, plus sec, la neige y fond plus tôt.
@@ -49,9 +47,6 @@ et <strong>la BD Forêt</strong> (analyse 10) pour préciser la forêt :
 <span class="ui">rpg_2024_zoi.gpkg</span> et
 <span class="ui">bdforet_v2_zoi.gpkg</span> sur
 la clé USB.</p>
-<p>• <strong>La BD TOPO</strong> de l’IGN pour les bâtiments et les
-lieux-dits, si vous allez plus loin
-(https://geoservices.ign.fr/bdtopo).</p>
 <p>Si vos calculs n’aboutissent pas, vous trouverez aussi sur la clé USB
 <span class="ui">exposition_zoi_l93.tif</span>
 (exposition en degrés) et <span class="ui">exposition_classes_zoi_l93.tif</span>
@@ -183,22 +178,7 @@ gardez les mêmes réglages, mais avec pour <span class="ui">Champ X</span> l’
 (bouton <span class="ui">ε</span>) : vous
 obtenez deux barres par tranche d’altitude, côte à côte. Cliquez sur
 <span class="ui">Effacer le graphique</span>
-avant de le refaire.</div></div><h3 id="pour-aller-plus-loin-le-bati-et-les-noms-de-lieux">Pour aller plus loin : le bâti et les noms de lieux</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger les bâtiments de la BD TOPO (couche <span class="ui">BATIMENT</span>) et calculer leur
-centroïde (<span class="ui">Vecteur &gt; Outils
-de géométrie &gt; Centroïdes</span>). Lancer <span class="ui">Prélever des valeurs rasters</span>
-avec <span class="ui">expo_classes.tif</span>,
-puis compter les bâtiments par face avec <span class="ui">Statistiques par
-catégories</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Dans les lieux-dits de la BD TOPO (<span class="ui">LIEU_DIT_NON_HABITE</span> et <span class="ui">ZONE_D_HABITATION</span>), chercher
-les noms qui contiennent Ubac, Adret, Soulane ou Ombrée : filtre <span class="ui">"toponyme" ILIKE '%ubac%'</span> par
-exemple. Sont-ils bien placés sur le bon versant ?</div></div><h3 id="pour-aller-plus-loin-lensoleillement-potentiel">Pour aller plus loin : l’ensoleillement potentiel</h3><p>L’exposition ne dit pas tout : une pente forte tournée vers le sud
-reçoit plus de soleil qu’une pente douce, et les montagnes voisines font
-de l’ombre. QGIS peut calculer l’énergie solaire reçue par chaque
-pixel.</p><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la boîte à outils de traitements, chercher <span class="ui">r.sun.insoltime</span> (outils
-GRASS, installés avec QGIS) ou <span class="ui">Potential incoming solar
-radiation</span> (outils SAGA, à activer dans les extensions).</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Lancer le calcul sur le MNT du Valgaudemar (découpez-le d’abord
-pour que le calcul soit rapide), pour le 21 décembre (jour 355) puis
-pour le 21 juin (jour 172).</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Comparez les deux cartes, et la durée d’ensoleillement en hiver
-des hameaux de l’adret et de l’ubac.</div></div></div></details>
+avant de le refaire.</div></div></div></details>
 <h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
 <p>• Les deux faces sont-elles radicalement différentes ? Quelles
 occupations font la différence, lesquelles se retrouvent autant d’un
@@ -222,7 +202,6 @@ coups de chaleur, gel tardif après un démarrage précoce de la
 végétation) ? Les éleveurs et les agriculteurs rencontrés en parlent-ils
 ?</p>
 <aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_21_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 67 Mo ; voir son LISEZMOI), sauf la
-BD TOPO, à télécharger à part.</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_21_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 67 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>
