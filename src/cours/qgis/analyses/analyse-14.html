@@ -21,7 +21,8 @@ MHE (octobre 2026-mai 2027, France entière), tableau Excel. <a href="https://ag
 (situation au 30 novembre 2025, dont la Drôme). <a href="https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/dermatose-nodulaire-contagieuse-bovine-a6240.html" rel="noopener" target="_blank">https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/dermatose-nodulaire-contagieuse-bovine-a6240.html</a></p>
 <p>• Agreste, recensement agricole 2020 par commune (France entière) :
 brebis, vaches laitières et allaitantes (analyse 4). <a href="https://stats.agriculture.gouv.fr/cartostat/" rel="noopener" target="_blank">https://stats.agriculture.gouv.fr/cartostat/</a></p>
-</section><p>Depuis 2023, plusieurs maladies animales transmises par des insectes
+</section><div class="processus"><p class="processus-titre">Les étapes d’une analyse de données</p><p>Cette analyse suit un processus commun à toutes les analyses à réaliser :</p><ol><li><b>Comprendre</b><span>la question et la méthode</span></li><li><b>Trouver</b><span>et télécharger les données</span></li><li><b>Nettoyer</b><span>et organiser les données</span></li><li><b>Explorer</b><span>les données dans un tableur</span></li><li><b>Spatialiser</b><span>relier les données à la carte</span></li><li><b>Analyser</b><span>calculer de nouveaux indicateurs</span></li><li><b>Mettre en forme</b><span>la carte</span></li><li><b>Publier</b><span>exporter et présenter la carte</span></li></ol></div>
+<h2 id="etape-1-comprendre">1. Comprendre la question et la méthode</h2><p>Depuis 2023, plusieurs maladies animales transmises par des insectes
 ont frappé les élevages français : la fièvre catarrhale ovine (FCO,
 sérotypes 3 et 8), la maladie hémorragique épizootique (MHE) des bovins,
 et en 2025 la dermatose nodulaire contagieuse (DNC) des bovins. Pour un
@@ -31,34 +32,25 @@ restrictions de mouvements des animaux et donc de commercialisation.</p><p>La di
 fichier ouvert des foyers par commune. L’information est dispersée dans
 des pages web, des tableaux et des bulletins en PDF. Vous allez donc
 apprendre à reconstituer une couche géographique à partir de documents
-officiels.</p><h3 id="les-donnees">Les données</h3>
-<p>• <strong>La situation de la FCO en France</strong>, sur le site du
+officiels.</p><p>Méthode : cartographier une zone réglementée à partir d’une liste officielle de communes, extraire avec l’IA les chiffres d’un bulletin en PDF (et les vérifier), puis compter les animaux concernés grâce au recensement agricole.</p><div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Pour chaque étape, essayez d’abord seul à partir de la consigne. Si vous bloquez, ouvrez le pas à pas détaillé de l’étape.</p></div><h2 id="etape-2-trouver-et-telecharger">2. Trouver et télécharger les données</h2><p>• <strong>La situation de la FCO en France</strong>, sur le site du
 ministère de l’Agriculture :
 https://agriculture.gouv.fr/la-situation-de-la-fievre-catarrhale-ovine-fco-en-france
-(nombre de foyers par département).</p>
-<p>• <strong>La MHE</strong> :
+(nombre de foyers par département).</p><p>• <strong>La MHE</strong> :
 https://agriculture.gouv.fr/mhe-la-maladie-hemorragique-epizootique . Le
 ministère publie la liste des communes en zone réglementée sous forme de
-tableau Excel.</p>
-<p>• <strong>Le bulletin « maladies vectorielles » de la DRAAF
+tableau Excel.</p><p>• <strong>Le bulletin « maladies vectorielles » de la DRAAF
 PACA</strong> (FCO, MHE, DNC) :
-https://draaf.paca.agriculture.gouv.fr/maladies-vectorielles-dnc-fco-mhe-a4260.html</p>
-<p>• <strong>La DNC</strong> : la liste des communes en zone vaccinale
-publiée par la DRAAF Auvergne-Rhône-Alpes (pour la Drôme).</p>
-<p>• Le cheptel par commune du recensement agricole 2020 (analyse 4),
-pour savoir combien d’animaux sont concernés.</p>
-<p>Les documents téléchargés le 9 décembre 2026 sont sur la clé USB,
+https://draaf.paca.agriculture.gouv.fr/maladies-vectorielles-dnc-fco-mhe-a4260.html</p><p>• <strong>La DNC</strong> : la liste des communes en zone vaccinale
+publiée par la DRAAF Auvergne-Rhône-Alpes (pour la Drôme).</p><p>• Le cheptel par commune du recensement agricole 2020 (analyse 4),
+pour savoir combien d’animaux sont concernés.</p><p>Les documents téléchargés le 9 décembre 2026 sont sur la clé USB,
 dans le dossier Santé animale. Les situations évoluent vite : vérifiez
-toujours la date du document que vous utilisez.</p>
-<div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Essayez d’abord de faire l’analyse par vous-même à partir des données ci-dessus. Si vous bloquez, ouvrez le pas à pas détaillé.</p></div><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><h3 id="cartographier-une-zone-reglementee-a-partir-dun-tableau-officiel-la-mhe">Cartographier une zone réglementée à partir d’un tableau officiel : la MHE</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir le tableau Excel des communes en zone réglementée MHE.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">La colonne <span class="ui">insee</span>
+toujours la date du document que vous utilisez.</p><h2 id="etape-3-nettoyer-et-organiser">3. Nettoyer et organiser les données</h2><p>Remettez les codes INSEE au bon format dans le tableau des communes en zone réglementée, et transformez le bulletin PDF en tableau avec un outil d’IA, en vérifiant les valeurs.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><h4>Le tableau des communes</h4><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir le tableau Excel des communes en zone réglementée MHE.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">La colonne <span class="ui">insee</span>
 contient le code INSEE de la commune, mais Excel a supprimé le zéro du
 début (5061 au lieu de 05061). Filtrer sur le département de la zone
 (05, et 38 si vous voulez les communes voisines du Valgaudemar), puis
 créer une colonne de code sur 5 caractères, par exemple avec la formule
 <span class="ui">=TEXTE(A2;"00000")</span>, et
-enregistrer en CSV.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans QGIS, joindre ce CSV à la couche Zone d’étude (<span class="ui">Propriétés &gt; Jointures</span>),
-et colorier les communes en zone réglementée.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Chargez aussi la couche des départements : la zone réglementée
-concerne-t-elle notre zone d’étude, ou s’arrête-t-elle à côté ?</div></div><h3 id="extraire-des-donnees-dun-pdf-avec-lia">Extraire des données d’un PDF avec l’IA</h3><p>Le bulletin de la DRAAF PACA donne des chiffres et des listes, mais
+enregistrer en CSV.</div></div><h4>Extraire des données d’un PDF avec l’IA</h4><p>Le bulletin de la DRAAF PACA donne des chiffres et des listes, mais
 dans un PDF. Recopier à la main est long et source d’erreurs. Les outils
 d’IA conversationnelle (Claude, ChatGPT, Le Chat de Mistral…) savent
 lire un PDF et en extraire un tableau. Mais ils peuvent aussi se tromper
@@ -72,34 +64,29 @@ aucune valeur : si une information n’est pas dans le document, laisse la
 case vide. »</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Copier le tableau obtenu dans un fichier texte, l’enregistrer en
 .csv et l’ouvrir dans Excel ou LibreOffice.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Vérifiez au moins cinq valeurs au hasard en les retrouvant dans le
 PDF. Notez les erreurs éventuelles : c’est une partie importante de
-l’exercice.</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Joindre le tableau à la couche des départements (sur le code du
-département) et faire une carte du nombre de foyers par département en
-symboles proportionnels.</div></div><p>Ne donnez jamais à un outil d’IA des documents confidentiels ou des
+l’exercice.</div></div><p>Ne donnez jamais à un outil d’IA des documents confidentiels ou des
 données personnelles (par exemple des données d’élevages nominatives) :
-ce que vous envoyez sort de votre ordinateur.</p><h3 id="croiser-avec-le-cheptel">Croiser avec le cheptel</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger les données du recensement agricole 2020 par commune
+ce que vous envoyez sort de votre ordinateur.</p></div></details><h2 id="etape-4-explorer">4. Explorer les données</h2><p>Dans le tableur, regardez quelles communes et quels départements sont concernés, par quelle maladie et depuis quand.</p><h2 id="etape-5-spatialiser">5. Spatialiser : relier les données à la carte</h2><p>Joignez la liste des communes en zone réglementée aux communes de la zone, et le tableau extrait du PDF à la couche des départements.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans QGIS, joindre ce CSV à la couche Zone d’étude (<span class="ui">Propriétés &gt; Jointures</span>),
+et colorier les communes en zone réglementée.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Chargez aussi la couche des départements : la zone réglementée
+concerne-t-elle notre zone d’étude, ou s’arrête-t-elle à côté ?</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Joindre le tableau à la couche des départements (sur le code du
+département) et faire une carte du nombre de foyers par département en
+symboles proportionnels.</div></div></div></details><h2 id="etape-6-analyser">6. Analyser : calculer de nouveaux indicateurs</h2><p>Joignez le cheptel du recensement agricole 2020 et calculez le nombre de brebis et de bovins dans les communes en zone réglementée.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger les données du recensement agricole 2020 par commune
 (analyse 4) : nombre de brebis, de vaches allaitantes et laitières.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Pour les communes en zone réglementée, calculer le nombre total de
 brebis et de bovins concernés : sélectionner les communes de la zone
 réglementée (sélection par expression sur la colonne jointe), puis
 regarder la somme dans la table attributaire (clic sur la colonne &gt;
 <span class="ui">Statistiques</span>, ou le
-panneau <span class="ui">Statistiques</span>).</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Faire une carte qui superpose la zone réglementée (contour ou
-hachures) et les effectifs d’animaux par commune (symboles
-proportionnels).</div></div></div></details>
-<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
-<p>• Notre zone d’étude a-t-elle été touchée par ces maladies ? Par
-lesquelles, et à quelle période ?</p>
-<p>• Pourquoi des maladies transmises par des insectes (culicoïdes,
+panneau <span class="ui">Statistiques</span>).</div></div></div></details><h3 id="a-vous-dinterpreter">À vous d’interpréter</h3><p>• Notre zone d’étude a-t-elle été touchée par ces maladies ? Par
+lesquelles, et à quelle période ?</p><p>• Pourquoi des maladies transmises par des insectes (culicoïdes,
 moucherons, taons…) progressent-elles vers le nord et en altitude ?
-Faites le lien avec l’analyse 11 sur le changement climatique.</p>
-<p>• Qu’est-ce qu’une zone réglementée change concrètement pour un
+Faites le lien avec l’analyse 11 sur le changement climatique.</p><p>• Qu’est-ce qu’une zone réglementée change concrètement pour un
 éleveur ovin : vente d’agneaux, transhumance, foires, export,
-vaccination ?</p>
-<p>• Qu’avez-vous appris sur la fiabilité de l’extraction de données par
+vaccination ?</p><p>• Qu’avez-vous appris sur la fiabilité de l’extraction de données par
 l’IA ? Dans quels cas l’utiliseriez-vous, et avec quelles précautions
-?</p>
-<p>• Qu’en disent les éleveurs et les vétérinaires rencontrés sur le
-terrain ?</p>
-<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+?</p><p>• Qu’en disent les éleveurs et les vétérinaires rencontrés sur le
+terrain ?</p><h2 id="etape-7-mettre-en-forme">7. Mettre en forme</h2><p>Superposez la zone réglementée (contour ou hachures) et les effectifs d’animaux par commune en symboles proportionnels.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Faire une carte qui superpose la zone réglementée (contour ou
+hachures) et les effectifs d’animaux par commune (symboles
+proportionnels).</div></div></div></details><h2 id="etape-8-publier">8. Publier</h2><p>Créez une mise en page avec un titre, une légende, une échelle, la flèche du nord et les sources, puis exportez-la en image ou en PDF, comme au <a href="/qgis-systel-2026/chapitre-4/">chapitre 4</a>. C’est ce que vous présenterez lors de la restitution.</p><aside class="encadre secours" id="donnees-de-secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
 fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_14_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 3 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>
