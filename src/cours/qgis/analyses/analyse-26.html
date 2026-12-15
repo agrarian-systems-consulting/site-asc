@@ -1,0 +1,150 @@
+<section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3><p>Cette analyse vous fait télécharger une image du satellite Sentinel-2 sur la zone d’étude, puis l’afficher de deux façons : en couleurs réelles, comme une photo, et en fausses couleurs, pour faire ressortir la végétation vivante. C’est la porte d’entrée des analyses 27 (NDVI et pousse de l’herbe) et 28 (modèle de production d’herbe).</p>
+<p>Vous allez y réutiliser les rasters et leur symbologie (chapitre 3), la reprojection (chapitre 1) et le RPG (analyse 9), et apprendre :</p>
+<p>• chercher et télécharger une image Sentinel-2 sans nuages dans Copernicus Browser ;</p><p>• assembler plusieurs bandes en une seule image avec un raster virtuel ;</p><p>• faire une composition colorée en couleurs réelles et en fausses couleurs ;</p><p>• lire une image satellite : reconnaître prairies, estives, forêts, rochers, eau et bâti.</p>
+<p>Les questions auxquelles vos cartes devront répondre :</p>
+<p>• Que voit-on de la zone sur une image satellite d’été ?</p><p>• Où sont les prairies de fauche, les estives, les forêts, les rochers et les névés ?</p><p>• Qu’apporte la fausse couleur par rapport à la couleur réelle ?</p>
+</section>
+<section class="carte-analyse sources"><h3 id="sources-de-donnees"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"></ellipse><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Sources de données</h3><p>• Copernicus (Union européenne, Agence spatiale européenne), Sentinel-2 niveau 2A, image du 2 juillet 2026 (Sentinel-2C, tuile 31TGK), bandes B02, B03, B04 et B08 à 10 m. <a class="uri" href="https://browser.dataspace.copernicus.eu" rel="noopener" target="_blank">https://browser.dataspace.copernicus.eu</a></p><p>• IGN, Registre parcellaire graphique (RPG), millésime 2024 (Provence-Alpes-Côte d’Azur), déjà utilisé à l’analyse 9. <a class="uri" href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
+</section>
+<div class="processus"><p class="processus-titre">Les étapes d’une analyse de données</p><p>Cette analyse suit un processus commun à toutes les analyses à réaliser :</p><ol><li><b>Comprendre</b><span>la question et la méthode</span></li><li><b>Trouver</b><span>et télécharger les données</span></li><li><b>Nettoyer</b><span>et organiser les données</span></li><li><b>Explorer</b><span>les données dans un tableur</span></li><li><b>Spatialiser</b><span>relier les données à la carte</span></li><li><b>Analyser</b><span>calculer de nouveaux indicateurs</span></li><li><b>Mettre en forme</b><span>la carte</span></li><li><b>Publier</b><span>exporter et présenter la carte</span></li></ol></div>
+
+<h2 id="etape-1-comprendre">1. Comprendre la question et la méthode</h2><p>Comprenez ce que mesure un satellite et ce qu’est une composition colorée avant de toucher à QGIS.</p>
+<details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Un satellite comme Sentinel-2 ne prend pas une photo en couleurs. Il mesure, pour chaque pixel, la part de la lumière du soleil renvoyée par le sol dans plusieurs <strong>bandes</strong> de longueurs d’onde. Chaque bande est une image en niveaux de gris. Sentinel-2 en a 13 ; quatre nous suffisent, toutes à 10 m :</div></div></div>
+<table>
+<thead>
+<tr class="header">
+<th>Bande</th>
+<th>Couleur</th>
+<th>Longueur d’onde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B02</td>
+<td>Bleu</td>
+<td>490 nm</td>
+</tr>
+<tr class="even">
+<td>B03</td>
+<td>Vert</td>
+<td>560 nm</td>
+</tr>
+<tr class="odd">
+<td>B04</td>
+<td>Rouge</td>
+<td>665 nm</td>
+</tr>
+<tr class="even">
+<td>B08</td>
+<td>Proche infrarouge (PIR)</td>
+<td>842 nm</td>
+</tr>
+</tbody>
+</table>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Votre écran n’affiche que trois couleurs : rouge, vert et bleu. Faire une <strong>composition colorée</strong>, c’est choisir quelle bande on envoie dans chacune de ces trois couleurs.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">En <strong>couleurs réelles</strong> (B04, B03, B02), on envoie le rouge dans le rouge, le vert dans le vert, le bleu dans le bleu : l’image ressemble à ce que verrait l’œil.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">En <strong>fausses couleurs</strong> (B08, B04, B03), on envoie le proche infrarouge dans le rouge de l’écran. Une plante en bonne santé renvoie beaucoup de proche infrarouge (c’est la structure des cellules de ses feuilles qui le réfléchit) et absorbe le rouge pour sa photosynthèse. La végétation vivante apparaît donc en rouge, d’autant plus vif qu’elle est dense et active.</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Sentinel-2 repasse au-dessus de la zone tous les 2 à 5 jours. Le niveau 2A est corrigé des effets de l’atmosphère : chaque pixel donne la <strong>réflectance</strong> au sol, multipliée par 10 000. Une valeur de 3 000 dans B08 veut dire que 30 % du proche infrarouge reçu est renvoyé.</div></div></div>
+<aside class="encadre astuce"><p class="encadre-titre"><svg aria-hidden="true" class="ampoule" viewbox="0 0 24 24"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"></path></svg>Astuce</p><p>la page « Fausses couleurs » de la NASA montre d’autres compositions et ce qu’elles font ressortir : <a class="uri" href="https://earthobservatory.nasa.gov/features/FalseColor" rel="noopener" target="_blank">https://earthobservatory.nasa.gov/features/FalseColor</a></p></aside>
+</div></details>
+<div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Pour chaque étape, essayez d’abord seul à partir de la consigne. Si vous bloquez, ouvrez le pas à pas détaillé de l’étape.</p></div>
+<h2 id="etape-2-trouver-et-telecharger">2. Trouver et télécharger les données</h2><p>Trouvez une image d’été sans nuages sur la zone et téléchargez ses bandes B02, B03, B04 et B08.</p>
+<details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir <a class="uri" href="https://browser.dataspace.copernicus.eu" rel="noopener" target="_blank">https://browser.dataspace.copernicus.eu</a> et créer un compte gratuit (<span class="ui">Login</span>, puis <span class="ui">Register</span>). Le compte est nécessaire pour télécharger.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Dans la recherche de lieux, taper <strong>Saint-Bonnet-en-Champsaur</strong> et zoomer jusqu’à voir toute la zone, de Gap au Valgaudemar.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Dans l’onglet <span class="ui">Visualise</span> du panneau de gauche, choisir <span class="ui">Sentinel-2</span> &gt; <span class="ui">L2A</span>, et baisser le curseur <span class="ui">Max. cloud coverage</span> à 10 %.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Choisir une date d’été dans le calendrier, par exemple début juillet 2026. Vérifier à l’écran qu’aucun nuage ne couvre la zone : le pourcentage annoncé vaut pour toute la tuile de 110 km, pas pour votre zone.</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Dans la liste des couches, cliquer sur <span class="ui">True color</span> puis sur <span class="ui">False color</span> : Copernicus Browser fait la composition pour vous. Comparer les deux vues.</div></div><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Cliquer sur l’icône <span class="ui">Download image</span> dans la barre d’outils de droite, onglet <span class="ui">Analytical</span>. Régler <span class="ui">Image format</span> : <span class="ui">TIFF (32-bit float)</span> et <span class="ui">Image resolution</span> : <span class="ui">HIGH</span>. Dans <span class="ui">Layers</span> &gt; <span class="ui">Raw</span>, cocher <strong>B02, B03, B04 et B08</strong>, puis <span class="ui">Download</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">Décompresser le zip dans votre dossier de travail : un fichier TIFF par bande.</div></div></div>
+<aside class="encadre attention"><p class="encadre-titre"><svg aria-hidden="true" class="icone-attention" viewbox="0 0 24 24"><path d="M12 2 1 21h22L12 2zm0 6 1 7h-2l1-7zm0 9.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"></path></svg>Attention</p><p>si l’image est trop grande, choisissez la résolution <span class="ui">MEDIUM</span>, ou zoomez sur le Champsaur et le Valgaudemar seulement. Si le téléchargement échoue, prenez les quatre bandes du dossier de secours (<span class="ui">S2_20260702_B02_10m_L93.tif</span>, etc.).</p></aside>
+<aside class="encadre astuce"><p class="encadre-titre"><svg aria-hidden="true" class="ampoule" viewbox="0 0 24 24"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"></path></svg>Astuce</p><p>le produit complet (onglet <span class="ui">Search</span>) est un dossier <span class="ui">.SAFE</span> d’environ 1 Go qui contient toutes les bandes de la tuile, au format JPEG 2000 (dans <span class="ui">GRANULE/…/IMG_DATA/R10m</span>). C’est la donnée brute utilisée par les professionnels, mais elle est longue à télécharger.</p></aside>
+</div></details>
+<h2 id="etape-3-nettoyer-et-organiser">3. Nettoyer et organiser les données</h2><p>Chargez les bandes en Lambert 93 et assemblez-les en une seule image à quatre bandes.</p>
+<details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Glisser les quatre fichiers dans QGIS. Chaque bande s’affiche en niveaux de gris.</div></div></div>
+<figure><img alt="Bande B04 (rouge) du 2 juillet 2026 en niveaux de gris" decoding="async" height="969" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-26/a26_bande_B04_rouge.webp" style="max-width:min(100%, 450px)" width="900"/></figure>
+<figure><img alt="Bande B08 (proche infrarouge) du 2 juillet 2026 en niveaux de gris" decoding="async" height="969" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-26/a26_bande_B08_pir.webp" style="max-width:min(100%, 450px)" width="900"/></figure>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Si vos bandes ne sont pas en Lambert 93 (propriétés de la couche, onglet <span class="ui">Information</span>), les reprojeter : <span class="ui">Raster</span> &gt; <span class="ui">Projections</span> &gt; <span class="ui">Projection (warp)</span>, SCR cible <span class="ui">EPSG:2154 - RGF93 v1 / Lambert-93</span>, méthode de rééchantillonnage <span class="ui">Bilinéaire</span>. Les bandes de secours sont déjà en Lambert 93.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Pour une composition colorée, QGIS a besoin d’une seule couche qui contient toutes les bandes. Ouvrir <span class="ui">Raster</span> &gt; <span class="ui">Divers</span> &gt; <span class="ui">Construire un raster virtuel</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte"><span class="ui">Couches en entrée</span> : cocher les quatre bandes, dans l’ordre <strong>B02, B03, B04, B08</strong>. B02 deviendra la bande 1, B03 la bande 2, B04 la bande 3 et B08 la bande 4.</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Cocher <span class="ui">Placer chaque fichier d’entrée dans une bande séparée</span>. Enregistrer sous <span class="ui">S2_20260702.vrt</span> et cliquer sur <span class="ui">Run</span> (ce bouton n’est pas traduit dans QGIS 4.4).</div></div></div>
+<figure><img alt="Fenêtre Construire un raster virtuel" decoding="async" height="1046" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-26/a26_construire_raster_virtuel.webp" style="max-width:min(100%, 727px)" width="1454"/></figure>
+<aside class="encadre astuce"><p class="encadre-titre"><svg aria-hidden="true" class="ampoule" viewbox="0 0 24 24"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"></path></svg>Astuce</p><p>un raster virtuel ne recopie pas les données, il pointe vers les fichiers d’origine. Ne les déplacez pas ensuite. Pour vérifier l’ordre des bandes, ouvrez l’onglet <span class="ui">Information</span> des propriétés du raster virtuel.</p></aside>
+</div></details>
+<h2 id="etape-4-explorer">4. Explorer les données</h2><p>Comparez les bandes une à une, puis affichez l’image en couleurs réelles.</p>
+<details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Cocher et décocher B04 (rouge) et B08 (proche infrarouge) : où la végétation est-elle sombre, où est-elle claire ?</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Ouvrir les propriétés de <span class="ui">S2_20260702.vrt</span>, onglet <span class="ui">Symbologie</span>. Type de rendu : <span class="ui">Couleur à bandes multiples</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte"><span class="ui">Bande rouge</span> : Bande 3 (B04) ; <span class="ui">Bande verte</span> : Bande 2 (B03) ; <span class="ui">Bande bleue</span> : Bande 1 (B02).</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Dans <span class="ui">Paramètres des valeurs Min / Max</span>, choisir <span class="ui">Coupure du nombre cumulé</span> de 2 à 98 %, <span class="ui">Étendue</span> : <span class="ui">Emprise actuelle du canevas</span>, et <span class="ui">Amélioration du contraste</span> : <span class="ui">Étirer jusqu’au MinMax</span>. Sans cela, l’image est presque noire.</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Appliquer. Dupliquer la couche (clic droit &gt; <span class="ui">Dupliquer la couche</span>) et renommer l’original <strong>Couleurs réelles 2 juillet 2026</strong>.</div></div></div>
+<figure><img alt="La zone en couleurs réelles le 2 juillet 2026" decoding="async" height="1508" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-26/a26_couleurs_reelles_zone.webp" style="max-width:min(100%, 700px)" width="1400"/></figure>
+</div></details>
+<h2 id="etape-5-spatialiser">5. Spatialiser</h2><p>Affichez la copie en fausses couleurs et repérez les grands types de surfaces sur la carte.</p>
+<details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Sur la copie, onglet <span class="ui">Symbologie</span> : <span class="ui">Bande rouge</span> : Bande 4 (B08) ; <span class="ui">Bande verte</span> : Bande 3 (B04) ; <span class="ui">Bande bleue</span> : Bande 2 (B03). Mêmes réglages de contraste. Renommer la couche <strong>Fausses couleurs 2 juillet 2026</strong>.</div></div></div>
+<figure><img alt="Onglet Symbologie réglé en fausses couleurs : B08, B04, B03" decoding="async" height="1433" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-26/a26_symbologie_fausses_couleurs.webp" style="max-width:min(100%, 800px)" width="1600"/></figure>
+<figure><img alt="La zone en fausses couleurs le 2 juillet 2026" decoding="async" height="1508" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-26/a26_fausses_couleurs_zone.webp" style="max-width:min(100%, 700px)" width="1400"/></figure>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Superposer le RPG 2024 (<span class="ui">rpg_2024_zoi.gpkg</span>) en contour seul, et les communes.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Zoomer sur le fond du Champsaur, puis sur le Valgaudemar, puis sur les sommets, en basculant entre les deux compositions.</div></div></div>
+<figure><img alt="Le fond du Champsaur en couleurs réelles" decoding="async" height="750" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-26/a26_couleurs_reelles_champsaur.webp" style="max-width:min(100%, 500px)" width="1000"/></figure>
+<figure><img alt="Le fond du Champsaur en fausses couleurs" decoding="async" height="750" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-26/a26_fausses_couleurs_champsaur.webp" style="max-width:min(100%, 500px)" width="1000"/></figure>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Repérer et marquer (couche de points ou d’annotations) : des prairies de fauche du fond de vallée, des estives d’altitude, des forêts de résineux, des éboulis et des névés, la ville de Gap, le lac du Sautet, le Drac.</div></div></div>
+</div></details>
+<h2 id="etape-6-analyser">6. Analyser</h2><p>Mesurez la signature de chaque type de surface et comparez ce que montrent les deux compositions.</p>
+<details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Avec l’outil <span class="ui">Identifier les entités</span>, cliquer sur quelques pixels de chaque type repéré et noter la valeur des quatre bandes :</div></div></div>
+<table>
+<thead>
+<tr class="header">
+<th>Type de surface</th>
+<th>B02</th>
+<th>B03</th>
+<th>B04</th>
+<th>B08</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prairie de fauche du fond de vallée</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Estive au-dessus de 2 000 m</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Forêt de résineux</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Éboulis ou rochers</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Eau (lac du Sautet)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Toits de Gap</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Pour chaque ligne, comparer B08 et B04. Quel type a le plus grand écart ? Le plus petit ? Gardez ce tableau pour l’analyse 27.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Pour aller plus loin, essayer d’autres compositions (téléchargez B11 et B12 en plus, à 20 m) :
+<ul>
+<li><strong>Agriculture</strong> (B11, B08, B02) : la végétation est verte, les sols nus bruns ;</li>
+<li><strong>Neige et nuages</strong> (B02, B11, B12) : la neige apparaît en bleu, les nuages en blanc.</li>
+</ul></div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Télécharger une image d’avril 2026 et refaire la fausse couleur : où la végétation a-t-elle déjà démarré ?</div></div></div>
+</div></details>
+<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3><ul>
+<li>Pourquoi les prairies du fond du Champsaur sont-elles d’un rouge plus vif que les estives début juillet ? À quoi ressembleront-elles après la fauche ?</li>
+<li>Pourquoi les versants d’ubac paraissent-ils plus sombres que ceux d’adret, même en fausses couleurs ? Est-ce seulement une question de végétation ?</li>
+<li>Voyez-vous des parcelles rouges au milieu de versants secs ? Que peuvent-elles être (pensez à l’irrigation gravitaire, analyse 24) ?</li>
+<li>Quelles sont les limites d’une seule image : date, nuages, ombre des montagnes, taille des pixels par rapport aux parcelles ?</li>
+</ul>
+
+<h2 id="etape-7-mettre-en-forme">7. Mettre en forme</h2><p>Faites une mise en page avec les deux compositions côte à côte.</p>
+<details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Créer une nouvelle mise en page et y ajouter deux cartes de même taille : couleurs réelles à gauche, fausses couleurs à droite.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Pour chaque carte, cocher <span class="ui">Verrouiller les couches</span> après avoir affiché la bonne composition, afin qu’elle ne change plus.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Donner la même emprise aux deux cartes : dans les propriétés de la deuxième, <span class="ui">Contrôlée par la carte</span> &gt; la première carte.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Ajouter titre, échelle, flèche du nord, source (« Copernicus Sentinel-2, image du 2 juillet 2026 ») et une courte légende écrite qui explique les couleurs de la fausse couleur.</div></div></div>
+</div></details>
+<h2 id="etape-8-publier">8. Publier</h2><p>Exportez votre carte et intégrez-la à votre présentation.</p>
+<details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte"><span class="ui">Mise en page</span> &gt; <span class="ui">Exporter au format image</span> (PNG, 200 dpi) et <span class="ui">Exporter au format PDF</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Ajouter la carte à votre présentation de restitution, avec deux ou trois phrases sur ce que la fausse couleur montre de la zone.</div></div></div>
+</div></details>
+<aside class="encadre secours" id="donnees-de-secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_26_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 69 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) contient déjà les communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>
