@@ -1,10 +1,10 @@
 
 <section class="carte-analyse objectifs"><h3 id="ce-que-lon-cherche"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Ce que l’on cherche</h3>
-<p>Cette analyse décrit les personnes qui travaillent dans les
-exploitations de la zone : chefs d’exploitation et coexploitants,
-salariés, femmes et hommes, exploitants de 60 ans ou plus. Les données
-des recensements agricoles de 1970 à 2010 sont mises en graphiques, puis
-cartographiées par commune.</p>
+<p>Cette analyse décrit les personnes qui travaillent dans les exploitations de la zone : chefs d’exploitation et coexploitants, salariés, femmes et hommes, exploitants de 60 ans ou plus, de 1970 à 2010.</p>
+<p>Vous allez y réutiliser la <strong>jointure</strong> vue dans l’analyse 1, et apprendre deux nouveaux savoir-faire :</p>
+<p>• représenter la composition d’une population (femmes et hommes, classes d’âge) par des <strong>diagrammes en camembert</strong> placés sur chaque commune, dont la surface est proportionnelle au nombre total d’exploitants ;</p>
+<p>• calculer des <strong>parts</strong> (en %) avec la calculatrice de champ, pour comparer des communes de tailles très différentes.</p>
+<p>Les questions auxquelles vos cartes devront répondre :</p>
 <p>• Comment le nombre d’exploitants et de salariés agricoles a-t-il
 évolué depuis 1970 ?</p>
 <p>• Quelle place les femmes occupent-elles parmi les exploitants, et
@@ -80,7 +80,9 @@ entière, par commune) : personnes par statut, sexe et âge. <a href="https://
 
 
 
-</section><p>Sur le site d’Agreste, il est possible de trouver des données sur le
+</section><div class="processus"><p class="processus-titre">Les étapes d’une analyse de données</p><p>Cette analyse suit un processus commun à toutes les analyses à réaliser :</p><ol><li><b>Comprendre</b><span>la question et la méthode</span></li><li><b>Trouver</b><span>et télécharger les données</span></li><li><b>Nettoyer</b><span>et organiser les données</span></li><li><b>Explorer</b><span>les données dans un tableur</span></li><li><b>Spatialiser</b><span>relier les données à la carte</span></li><li><b>Analyser</b><span>calculer de nouveaux indicateurs</span></li><li><b>Mettre en forme</b><span>la carte</span></li><li><b>Publier</b><span>exporter et présenter la carte</span></li></ol></div>
+<h2 id="etape-1-comprendre">1. Comprendre la question et la méthode</h2><p>Dans l’analyse 1, on comptait les exploitations. Ici, on s’intéresse à <strong>qui</strong> travaille dans ces exploitations : la part des femmes, la part des exploitants proches de la retraite, la place des salariés. Ce sont des questions de <strong>composition</strong> : pour chaque commune, on veut voir à la fois combien de personnes il y a, et comment elles se répartissent.</p><p>Un diagramme en camembert répond aux deux questions à la fois : sa taille montre le nombre total d’exploitants, ses parts montrent la répartition. Pour le construire, il faut d’abord, comme dans l’analyse 1, rattacher les données d’Agreste aux communes par une <strong>jointure</strong> sur le code INSEE (voir « <a href="/qgis-systel-2026/chapitre-5/analyse-1/#etape-1-comprendre-la-jointure">Qu’est-ce qu’une jointure ?</a> » dans l’analyse 1).</p>
+<h2 id="etape-2-trouver-et-telecharger">2. Trouver et télécharger les données</h2><p>Sur le site d’Agreste, il est possible de trouver des données sur le
 nombre d’exploitants et le nombre d’exploitations au fil du temps depuis
 1970 par commune.</p><p><a href="https://agreste.agriculture.gouv.fr/agreste-web/disaron/!searchurl/cda8b080-3e9e-4368-b41d-7a29c1da0be6!09facbca-808a-4f4a-b5c0-bec9618b88da/search/" rel="noopener" target="_blank">https://agreste.agriculture.gouv.fr/agreste-web/disaron/!searchurl/cda8b080-3e9e-4368-b41d-7a29c1da0be6!09facbca-808a-4f4a-b5c0-bec9618b88da/search/</a></p><figure><img alt="" decoding="async" height="1171" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image1.webp" style="max-width:min(100%, 664px)" width="1386"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
 Ouvrir le <span class="ui">tableau
@@ -115,12 +117,11 @@ vous le faites une à une comme moi la première fois, soit vous prenez le
 raccourci comme moi la deuxième fois.</p><ul class="liste-colonnes"><li>Ancelle</li><li>Aspres-lès-Corps</li><li>Aubessagne</li><li>Buissard</li><li>Chabottes</li><li>Champoléon</li><li>Chorges</li><li>Forest-Saint-Julien</li><li>Gap</li><li>La Bâtie-Neuve</li><li>La Chapelle-en-Valgaudémar</li><li>La Fare-en-Champsaur</li><li>La Motte-en-Champsaur</li><li>La Rochette</li><li>Laye</li><li>Le Glaizil</li><li>Le Noyer</li><li>Orcières</li><li>Poligny</li><li>Rabou</li><li>Saint-Bonnet-en-Champsaur</li><li>Saint-Firmin</li><li>Saint-Jacques-en-Valgodemard</li><li>Saint-Jean-Saint-Nicolas</li><li>Saint-Julien-en-Champsaur</li><li>Saint-Laurent-du-Cros</li><li>Saint-Léger-les-Mélèzes</li><li>Saint-Maurice-en-Valgodemard</li><li>Saint-Michel-de-Chaillol</li><li>Villar-Loubière</li></ul><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
 Fermer cette fenêtre de recherche et cliquer sur <img alt="" class="icone" decoding="async" height="54" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image7.webp" width="58"/> pour modifier directement la
 requête qui est faite à la base de données.
-</div></div></div><p>Voici la requête complète à copier-coller. La requête contient aussi
+</div></div></div><p>Voici la requête complète à copier-coller.</p><aside class="encadre attention"><p class="encadre-titre"><svg aria-hidden="true" class="icone-attention" viewbox="0 0 24 24"><path d="M12 2 1 21h22L12 2zm0 6 1 7h-2l1-7zm0 9.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"></path></svg>Attention - Communes fusionnées</p><p>La requête contient aussi
 les anciennes communes qui ont fusionné depuis (Bénévent-et-Charbillac
 et Les Infournas, aujourd’hui dans Saint-Bonnet-en-Champsaur ; Les
 Costes et Saint-Eusèbe-en-Champsaur, aujourd’hui dans Aubessagne) :
-additionnez leurs valeurs à celles de leur commune nouvelle avant la
-jointure.</p><pre><code>WITH
+additionnez leurs valeurs à celles de leur commune nouvelle avant la jointure.</p></aside><pre><code>WITH
 SET [~COLUMNS_Indicateur_Indicateur] AS
     {[Indicateur].[Indicateur].[002]}
 
@@ -153,13 +154,28 @@ FROM [g_2006]
 WHERE
     ([Champ des exploitations].[Champ des exploitations].[001])</code></pre><figure><img alt="" decoding="async" height="572" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image8.webp" style="max-width:min(100%, 693px)" width="1388"/></figure><p><img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image9.webp" width="140"/>
 En cliquant sur ces boutons vous pouvez exporter le tableau de
-données.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">
+données.</p>
+<h2 id="etape-3-nettoyer-et-organiser">3. Nettoyer et organiser les données</h2><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
 Ouvrir ce fichier de données avec Excel ou LibreOffice.
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">8</span><div class="etape-texte">
-Remplacer les <span class="ui">S</span> qui
-sont liés au secret statistique quand il y a trop peu d’exploitants par
-la valeur <span class="ui">1</span>
-</div></div></div><p>Après avoir observé ces données, vous pouvez déjà essayer de calculer
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
+Remplacer les S, liés au secret statistique (trop peu d’exploitants dans la commune), par la valeur 1, avec la fonction <span class="ui">Rechercher et remplacer</span> (<span class="ui">Ctrl + H</span>, ou <span class="ui">Cmd + Maj + H</span> sur Mac, ou menu <span class="ui">Édition</span>), en cochant <span class="ui">Cellules entières</span>.
+</div></div></div><p>Avant de pouvoir importer votre fichier il va falloir l’organiser un peu.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
+Il va falloir supprimer la première ligne, et renommer chaque
+indicateur pour qu’ils aient des noms uniques. Renommer par exemple
+<span class="ui">1979_expl_femmes</span> et
+pareil pour les suivants. Et pour les actifs, vous pouvez renommer <span class="ui">2000_salar_hommes</span>. Supprimer
+les colonnes qui ne vous arrangent pas non plus.
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
+Récupérer le Code INSEE des communes, en gardant uniquement les 5
+premiers caractères de la colonne commune. Pour cela j’utilise une
+petite formule <span class="ui">=GAUCHE(A1;5).</span>
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
+Vous pouvez aussi recréer une colonne nom de la commune, pour enlever
+le numéro INSEE. Pour ça, moi je fais une petite formule <span class="ui">=STXT(A2;9;NBCAR(A2))</span> qui
+garde uniquement les caractères de ma cellule à partir du 9ème
+caractère.
+</div></div></div><aside class="encadre astuce"><p class="encadre-titre"><svg aria-hidden="true" class="ampoule" viewbox="0 0 24 24"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"></path></svg>Astuce - Fichier déjà prêt</p><p>Pour ne pas perdre de temps sur cette étape, le fichier <span class="ui">A2_donnees_organisees.xlsx</span> des <a href="#donnees-de-secours">données de secours</a> (en bas de page) contient tout, déjà nettoyé et organisé, avec une colonne par indicateur et par année (<span class="ui">exploitants_2010</span>, <span class="ui">femmes_2010</span>, <span class="ui">plus60_2010</span>…). Vous pouvez alors passer directement à l’étape 5.</p></aside>
+<h2 id="etape-4-explorer">4. Explorer les données dans le tableur</h2><p>Après avoir observé ces données, vous pouvez déjà essayer de calculer
 le nombre total d’exploitants agricoles et de salariés dans votre zone
 d’étude de 1970 à 2010 grâce à la fonction <span class="ui">=SOMME()</span> dans Excel et faites
 la même chose pour les femmes, les hommes séparément et idem sur les
@@ -169,8 +185,7 @@ calcul Excel ou LibreOffice. Dans ce cas-là, un graphique vaut mieux
 qu’une carte.
 </div></div></div><p>Vous pouvez aussi faire ces graphiques directement dans QGIS.
 Préparez dans le tableur un petit tableau des totaux de la zone, avec
-une ligne par année et une colonne par indicateur (par exemple annee,
-exploitations, actifs), enregistrez-le au format CSV et ajoutez-le dans
+une ligne par année et une colonne par indicateur (par exemple annee, exploitants, salaries), enregistrez-le au format CSV et ajoutez-le dans
 QGIS par <span class="ui">Couche &gt; Ajouter
 une couche &gt; Ajouter une couche de texte délimité</span>, en cochant
 <span class="ui">Pas de géométrie</span>.
@@ -180,149 +195,19 @@ indicateur, <span class="ui">Type de
 marker</span> : <span class="ui">Lignes</span>,
 puis <span class="ui">Créer le
 graphique</span>. Recommencez avec les autres indicateurs sans effacer
-le graphique : chaque courbe s’ajoute aux précédentes.</p><h4 id="importer-un-fichier-excel-dans-qgis">Importer un fichier Excel dans QGIS</h4><p>Avant de pouvoir importer votre fichier il va falloir l’organiser un
-peu. Si vous êtes motivé·e, faites-le, sinon le fichier est disponible
-sur le dossier du projet.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
-Il va falloir supprimer la première ligne, et renommer chaque
-indicateur pour qu’ils aient des noms uniques. Renommer par exemple
-<span class="ui">1979_expl_femmes</span> et
-pareil pour les suivants. Et pour les actifs, vous pouvez renommer <span class="ui">2000_salar_hommes</span>. Supprimer
-les colonnes qui ne vous arrangent pas non plus.
+le graphique : chaque courbe s’ajoute aux précédentes.</p>
+<h2 id="etape-5-spatialiser">5. Spatialiser : relier les données à la carte</h2><h3 id="importer-et-joindre">Importer la feuille de calcul et faire la jointure</h3><p>Ces deux opérations sont détaillées pas à pas dans l’analyse 1 : <a href="/qgis-systel-2026/chapitre-5/analyse-1/#importer-un-fichier-excel-dans-qgis">importer un fichier Excel</a> et <a href="/qgis-systel-2026/chapitre-5/analyse-1/#realiser-une-jointure-dans-qgis">réaliser une jointure</a>. En résumé :</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
+Si ce n’est pas déjà fait, installer l’extension <span class="ui">Spreadsheet Layers</span> (menu <span class="ui">Extensions</span> &gt; <span class="ui">Installer/Gérer les extensions</span>).
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
-Récupérer le Code INSEE des communes, en gardant uniquement les 5
-premiers caractères de la colonne commune. Pour cela j’utilise une
-petite formule <span class="ui">=GAUCHE(A1;5).</span>
+<span class="ui">Couche</span> &gt; <span class="ui">Ajouter une couche</span> &gt; <span class="ui">Ajouter une couche feuille de calcul…</span>, choisir votre fichier et vérifier le type des colonnes (les nombres en <span class="ui">Integer</span>, le code INSEE en <span class="ui">String</span>).
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
-Vous pouvez aussi recréer une colonne nom de la commune, pour enlever
-le numéro INSEE. Pour ça, moi je fais une petite formule <span class="ui">=STXT(A2;9;NBCAR(A2))</span> qui
-garde uniquement les caractères de ma cellule à partir du 9ème
-caractère.
-</div></div></div><p>Par défaut QGIS ne traite que les fichiers de type <span class="ui">.csv</span> (comma separated value)
-mais pas les fichiers .ods ou .xls. Comme nous avons plus généralement
-l’habitude de travailler avec des feuilles de calcul de type .xls ou
-.ods, nous devons installer une extension pour que QGIS puisse importer
-les données.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
-Cliquer sur <span class="ui">Extensions</span>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
-<span class="ui">Installer / Gérer les
-extensions</span>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
-Chercher <span class="ui">Spreadsheet
-Layers</span>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
-<span class="ui">Installer
-l’extension</span>
-</div></div></div><figure><img alt="" decoding="async" height="1018" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image26.webp" style="max-width:min(100%, 561px)" width="1600"/></figure><p>Ceci va ajouter un sous-menu dans le menu principal de <span class="ui">QGIS &gt; Couche &gt; Ajouter une
-couche &gt; Ajouter une couche feuille de calcul</span></p><figure><img alt="" decoding="async" height="1364" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image27.webp" style="max-width:min(100%, 561px)" width="1436"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
-Choisir votre fichier
-</div></div></div><p>Une fois le fichier choisi, vous devez vérifier que QGIS a bien
-détecté les types de chaque colonne.</p><ul>
-<li>
-<p><span class="ui">String</span> = Données de
-type Texte</p>
-</li>
-<li>
-<p><span class="ui">Integer</span> = Nombre
-entier</p>
-</li>
-<li>
-<p><span class="ui">Real</span> = Nombre
-décimal</p>
-</li>
-</ul><p>Si une colonne qui contient des nombres décimaux (Real en anglais)
-est affectée à un type
-<span class="ui">String</span> (chaîne de
-caractèress), QGIS sera incapable de calculer des statistiques, ou de
-réaliser des catégorisations comme nous le souhaitons. Changer le type
-des colonnes si QGIS se trompe. Ou vérifiez vos données, parce que
-normalement il ne se trompe pas.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
-Cliquer sur <span class="ui">OK</span>. Ceci
-ajoutera le fichier à votre projet QGIS. Mais on ne verra rien de
-spécial dans un premier temps. Il faut joindre ce fichier aux entités
-géographiques des communes pour pouvoir les utiliser.
-</div></div></div><figure><img alt="" decoding="async" height="1220" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image28.webp" style="max-width:min(100%, 283px)" width="840"/></figure><h4 id="realiser-une-jointure-dans-qgis">Réaliser une jointure dans QGIS</h4><p>Nous aimerions que les données dont nous disposons apparaissent dans
-la table attributaire de notre couche <span class="ui">Zone d’étude</span> pour pouvoir
-changer l’aspect des communes en fonction du nombre d’exploitations par
-exemple. Nous allons devoir opérer une <strong>jointure de
-table</strong>.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
-Clic droit sur la couche <span class="ui">Zone d’étude</span>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
-Aller dans l’onglet <span class="ui">Jointures</span> puis cliquer sur le
-<img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image29.webp" width="72"/>
-</div></div></div><figure><img alt="" decoding="async" height="1442" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image30.webp" style="max-width:min(100%, 693px)" width="1600"/></figure><p>QGIS a besoin de savoir quelle est la colonne que les deux fichiers
-<strong>ont en commun</strong> pour qu’il sache à quelle commune
-rattacher les données statistiques. La seule colonne en commun, c’est le
-<span class="ui">Code INSEE</span> des
-communes. Le nom des communes risque fort de ne pas être écrit
-exactement de la même manière et générera des erreurs de jointure, donc
-il vaut mieux s’appuyer sur le code INSEE.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">
-Configurer la jointure comme la fenêtre ci-dessous. 
-</div></div></div><figure><img alt="" decoding="async" height="1141" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image31.webp" style="max-width:min(100%, 414px)" width="1000"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">8</span><div class="etape-texte">
-Cliquer sur <span class="ui">OK</span> pour
-valider la jointure<img alt="" decoding="async" height="1442" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image32.webp" style="max-width:min(100%, 693px)" width="1600"/>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">9</span><div class="etape-texte">
-Faites un clic droit sur la couche <span class="ui">Zone d’étude</span>, puis <span class="ui">Ouvrir la table d’attributs</span>.
-Tout à droite vous devriez voir les colonnes de votre feuille de calcul
-apparaître. Vous pouvez désormais les utiliser pour mettre en forme
-votre carte.
-</div></div></div><h4 id="representer-la-population-agricole-avec-des-points-de-taille-differente">Représenter la population agricole avec des points de taille différente</h4><p>Vous pourriez simplement changer la couleur de la commune en fonction
-du nombre d’exploitations comme nous l’avions fait pour la population
-totale. Mais nous allons apprendre à utiliser autre chose.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
-Menu principal de <span class="ui">QGIS &gt;
-Vecteur</span>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
-Cliquer sur <span class="ui">Outils de
-Géométrie (Geometry tools)</span>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
-Cliquer sur <span class="ui">Centroïdes</span>
-</div></div></div><figure><img alt="" decoding="async" height="546" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image33.webp" style="max-width:min(100%, 518px)" width="1000"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
-Cliquer sur les <span class="ui">trois
-petits points</span> pour nommer le fichier de sortie.
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
-Cliquer sur <span class="ui">Exécuter</span>
-</div></div></div><p>Cette fonction va chercher le centre de chaque polygone (de chaque
-commune) et en faire une couche de points.</p><figure><img alt="" decoding="async" height="1486" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image34.webp" style="max-width:min(100%, 395px)" width="1000"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
-Clic droit sur cette nouvelle couche <span class="ui">Centroïdes</span>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
-<span class="ui">Propriétés &gt;
-Symbologie</span>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
-À côté du paramètre <span class="ui">Taille</span>, cliquer sur cette
-icône <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image35.webp" width="72"/>
-puis sur <span class="ui">Assistant…</span>
-</div></div></div><figure><img alt="" decoding="async" height="1126" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image36.webp" style="max-width:min(100%, 693px)" width="1600"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
-Dans <span class="ui">Source</span>, choisir
-par exemple <span class="ui">1979_exploit_femmes</span>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">
-Cliquer sur l’icône <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image37.webp" width="72"/>
-pour que QGIS cherche les valeurs maximum et minimum
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">8</span><div class="etape-texte">
-<span class="ui">Valeurs depuis</span>,
-mettre <span class="ui">0</span> pour pouvoir
-comparer avec les années suivantes
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">9</span><div class="etape-texte">
-<span class="ui">Taille depuis</span> <span class="ui">1</span> à <span class="ui">20</span>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">10</span><div class="etape-texte">
-Cliquer sur <span class="ui">OK</span>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">11</span><div class="etape-texte">
-Vous pouvez ajouter des étiquettes avec le nombre d’exploitations si
-besoin.
-</div></div></div><p>Faites les cartes qui vous semblent nécessaires, mais prenez le temps
-de lire la partie suivante qui est spécifique à la partie Genre.</p><h4 id="genre-des-exploitants">Genre des exploitants</h4><p>Pour les cartes sur le genre, on peut utiliser une autre
-fonctionnalité très utile, qui sera également utile pour comparer les
-populations de vaches allaitantes avec les vaches laitières.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
-Ouvrir les <span class="ui">Propriétés</span> de la couche <span class="ui">Centroïdes</span>
-</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
-Ouvrir le menu <span class="ui">Diagrammes</span><img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image38.webp" width="72"/>
-et choisir <span class="ui">diagramme camembert</span>
-</div></div></div><figure><img alt="" decoding="async" height="1442" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image39.webp" style="max-width:min(100%, 585px)" width="1600"/></figure><p>Dans le sous-onglet <span class="ui">Taille</span>, vous pouvez rendre la
-taille du diagramme variable en fonction de la population totale
-d’exploitants de la commune.</p><figure><img alt="" decoding="async" height="1134" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image24.webp" style="max-width:min(100%, 857px)" width="1600"/></figure><p>Vous pouvez calculer tous les indicateurs que vous souhaitez pour
-montrer l’évolution de l’équilibre de genre éventuellement, en étant
-prudents sur les données les plus anciennes.</p><h4 id="age-des-exploitants">Âge des exploitants</h4><p>En chargeant la couche Exploitants de 60 ans et plus, vous pouvez
-calculer le nombre d’exploitants qui ont moins de 60 ans. Puis créer un
-diagramme pour voir la part des exploitants qui doivent partir à la
-retraite prochainement.</p><figure><img alt="" decoding="async" height="1131" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-2/image25.webp" style="max-width:min(100%, 851px)" width="1600"/></figure><aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si le site Agreste ne répond pas ou si l’export échoue, les données
+Dans les propriétés de la couche des communes (<span class="ui">Communes de la zone d’étude</span> dans le projet de base), onglet <span class="ui">Jointures</span>, cliquer sur <span class="ui">+</span> : <span class="ui">Champ de jointure</span> = <span class="ui">code_insee</span>, <span class="ui">Champ dans la couche cible</span> = <span class="ui">INSEE_COM</span>, et cocher <span class="ui">Personnaliser le préfixe du nom du champ</span> en vidant la case.
+</div></div></div><!--FIG:jointure-->
+<h3 id="diagrammes-camembert">Comparer femmes et hommes avec des diagrammes</h3><!--DIAGRAMMES-->
+<h2 id="etape-6-analyser">6. Analyser : calculer des parts</h2><!--ANALYSER-->
+<h2 id="etape-7-mettre-en-forme">7. Mettre en forme la carte</h2><!--FORME-->
+<h2 id="etape-8-publier">8. Publier la carte</h2><p>Une fois la carte terminée, créez une mise en page avec un titre, une légende, une échelle, la flèche du nord et les sources, puis exportez-la en image ou en PDF, comme au <a href="/qgis-systel-2026/chapitre-4/">chapitre 4</a>. C’est cette carte que vous présenterez lors de la restitution.</p><!--FIG:publier-->
+<aside class="encadre secours" id="donnees-de-secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si le site Agreste ne répond pas ou si l’export échoue, les données
 de la zone sont dans le fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_2_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 279 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>
