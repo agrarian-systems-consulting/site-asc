@@ -14,38 +14,8 @@ préparé <span class="ui">dvf_mutations_rurales_zoi.csv</span>.
 <p>• SAFER, Le prix des terres (publication annuelle, France entière,
 par petite région agricole) : prix de référence des terres et prés (pour
 aller plus loin). <a href="https://www.le-prix-des-terres.fr" rel="noopener" target="_blank">https://www.le-prix-des-terres.fr</a></p>
-</section><h3 id="dou-viennent-les-donnees">D’où viennent les données</h3>
-<p>Les Demandes de valeurs foncières (DVF) recensent toutes les ventes
-immobilières et foncières depuis 2021, avec le prix, la date, la surface
-et la nature des terrains vendus. La version géolocalisée se télécharge
-par département ici : https://files.data.gouv.fr/geo-dvf/latest/csv/</p>
-<p>Une vente (une « mutation ») peut regrouper plusieurs parcelles. Pour
-vous éviter un long travail de nettoyage, les ventes de terrains ruraux
-de la zone d’étude ont été préparées dans le fichier <span class="ui">dvf_mutations_rurales_zoi.csv</span>.
-Chaque ligne est une vente, avec :</p>
-<p>• la date, la commune et l’EPCI ;</p>
-<p>• la catégorie : terre nue, forêt, agricole avec maison ou agricole
-avec dépendance seule ;</p>
-<p>• la valeur foncière, la surface en hectares et le prix à l’hectare
-(<span class="ui">eur_ha</span>) ;</p>
-<p>• les coordonnées <span class="ui">lon</span> et <span class="ui">lat</span> de la vente ;</p>
-<p>• un champ <span class="ui">aberrant</span>
-qui signale les prix manifestement faux (erreurs de saisie, ventes à
-l’euro symbolique).</p>
-<div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Essayez d’abord de faire l’analyse par vous-même à partir des données ci-dessus. Si vous bloquez, ouvrez le pas à pas détaillé.</p></div><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><h3 id="afficher-les-ventes-sur-la-carte">Afficher les ventes sur la carte</h3><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
-une couche &gt; Ajouter une couche de texte délimité</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Choisir le fichier, délimiteur <span class="ui">point-virgule</span>, et dans <span class="ui">Définition de la géométrie</span> :
-<span class="ui">Coordonnées des points</span>,
-<span class="ui">champ X</span> = <span class="ui">lon</span>, <span class="ui">champ Y</span> = <span class="ui">lat</span>, <span class="ui">SCR</span> = <span class="ui">EPSG:4326</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Les ventes apparaissent sous forme de points. Filtrer la couche
-(clic droit &gt; <span class="ui">Filtrer…</span>) avec <span class="ui">"aberrant" = 'False'</span> pour
-retirer les prix aberrants.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Symbologie <span class="ui">Catégorisée</span> sur le champ
-<span class="ui">categorie</span>, pour
-distinguer les terres nues, les forêts et les biens avec bâti.</div></div><h3 id="calculer-le-prix-median-de-la-terre-par-commune">Calculer le prix médian de la terre par commune</h3><p>Le fichier <span class="ui">dvf_prix_agricoles_communes.csv</span>
-donne déjà, par commune et par catégorie, le nombre de ventes, le prix
-médian à l’hectare et les quartiles. Vous pouvez aussi le recalculer
-vous-même avec <span class="ui">GroupStats</span> sur la couche de
-points : lignes = commune, valeurs = médiane de <span class="ui">eur_ha</span>.</p><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Filtrer le CSV sur la catégorie terre nue.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire une jointure avec la couche Zone d’étude (<span class="ui">INSEE_COM = code_insee</span>).</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Symbologie <span class="ui">Graduée</span> sur <span class="ui">eur_ha_mediane</span>. Ne
-représentez que les communes avec au moins 3 ventes (champ <span class="ui">n</span>), sinon la médiane n’a pas
-de sens : utilisez une règle ou un filtre <span class="ui">"n" &gt;= 3</span>.</div></div><aside class="encadre astuce"><p class="encadre-titre"><svg aria-hidden="true" class="ampoule" viewbox="0 0 24 24"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"></path></svg>Précautions pour lire les données DVF</p>
+</section><div class="processus"><p class="processus-titre">Les étapes d’une analyse de données</p><p>Cette analyse suit un processus commun à toutes les analyses à réaliser :</p><ol><li><b>Comprendre</b><span>la question et la méthode</span></li><li><b>Trouver</b><span>et télécharger les données</span></li><li><b>Nettoyer</b><span>et organiser les données</span></li><li><b>Explorer</b><span>les données dans un tableur</span></li><li><b>Spatialiser</b><span>relier les données à la carte</span></li><li><b>Analyser</b><span>calculer de nouveaux indicateurs</span></li><li><b>Mettre en forme</b><span>la carte</span></li><li><b>Publier</b><span>exporter et présenter la carte</span></li></ol></div>
+<h2 id="etape-1-comprendre">1. Comprendre la question et la méthode</h2><p>On veut savoir combien coûte la terre agricole dans la zone, et où elle est la plus chère. On part des ventes enregistrées par l’administration fiscale, que l’on affiche une par une, puis on calcule un <strong>prix médian à l’hectare</strong> par commune. La médiane résiste mieux que la moyenne aux quelques ventes très chères ou très bon marché.</p><aside class="encadre astuce"><p class="encadre-titre"><svg aria-hidden="true" class="ampoule" viewbox="0 0 24 24"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"></path></svg>Précautions pour lire les données DVF</p>
 <p>• DVF recense les ventes, pas les prix de la terre : une seule vente
 peut regrouper des parcelles agricoles, une maison et des bâtiments, et
 le prix n’est pas détaillé par parcelle. Il faut donc trier les
@@ -65,14 +35,34 @@ résidence secondaire). Repérez les valeurs extrêmes avant de faire des
 moyennes, et préférez la médiane.</p>
 <p>• Les SAFER publient chaque année des prix de référence des terres et
 prés par petite région agricole, plus fiables pour comparer :
-https://www.le-prix-des-terres.fr</p></aside></div></details>
-<h3 id="a-vous-dinterpreter">À vous d’interpréter</h3>
-<p>Où la terre est-elle la plus chère : dans les fonds de vallée
+https://www.le-prix-des-terres.fr</p></aside><div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Pour chaque étape, essayez d’abord seul à partir de la consigne. Si vous bloquez, ouvrez le pas à pas détaillé de l’étape.</p></div><h2 id="etape-2-trouver-et-telecharger">2. Trouver et télécharger les données</h2><p>Les Demandes de valeurs foncières (DVF) recensent toutes les ventes
+immobilières et foncières depuis 2021, avec le prix, la date, la surface
+et la nature des terrains vendus. La version géolocalisée se télécharge
+par département ici : https://files.data.gouv.fr/geo-dvf/latest/csv/</p><p>Une vente (une « mutation ») peut regrouper plusieurs parcelles. Pour
+vous éviter un long travail de nettoyage, les ventes de terrains ruraux
+de la zone d’étude ont été préparées dans le fichier <span class="ui">dvf_mutations_rurales_zoi.csv</span>.
+Chaque ligne est une vente, avec :</p><p>• la date, la commune et l’EPCI ;</p><p>• la catégorie : terre nue, forêt, agricole avec maison ou agricole
+avec dépendance seule ;</p><p>• la valeur foncière, la surface en hectares et le prix à l’hectare
+(<span class="ui">eur_ha</span>) ;</p><p>• les coordonnées <span class="ui">lon</span> et <span class="ui">lat</span> de la vente ;</p><p>• un champ <span class="ui">aberrant</span>
+qui signale les prix manifestement faux (erreurs de saisie, ventes à
+l’euro symbolique).</p><h2 id="etape-3-nettoyer-et-organiser">3. Nettoyer et organiser les données</h2><p>Les ventes ont déjà été nettoyées pour vous. Il reste à écarter les prix aberrants avec un filtre, et à ne garder que les terres nues pour le calcul par commune.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Les ventes apparaissent sous forme de points. Filtrer la couche
+(clic droit &gt; <span class="ui">Filtrer…</span>) avec <span class="ui">"aberrant" = 'False'</span> pour
+retirer les prix aberrants.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Filtrer le CSV sur la catégorie terre nue.</div></div></div></details><h2 id="etape-4-explorer">4. Explorer les données</h2><p>Ouvrez les fichiers dans un tableur : combien de ventes par catégorie et par commune ? Quelle est la fourchette des prix à l’hectare ?</p><h2 id="etape-5-spatialiser">5. Spatialiser : relier les données à la carte</h2><p>Affichez les ventes comme des points à partir de leurs coordonnées (<span class="ui">Ajouter une couche de texte délimité</span>), puis joignez le fichier par commune aux communes de la zone d’étude.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
+une couche &gt; Ajouter une couche de texte délimité</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Choisir le fichier, délimiteur <span class="ui">point-virgule</span>, et dans <span class="ui">Définition de la géométrie</span> :
+<span class="ui">Coordonnées des points</span>,
+<span class="ui">champ X</span> = <span class="ui">lon</span>, <span class="ui">champ Y</span> = <span class="ui">lat</span>, <span class="ui">SCR</span> = <span class="ui">EPSG:4326</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Symbologie <span class="ui">Catégorisée</span> sur le champ
+<span class="ui">categorie</span>, pour
+distinguer les terres nues, les forêts et les biens avec bâti.</div></div><p>Le fichier <span class="ui">dvf_prix_agricoles_communes.csv</span>
+donne déjà, par commune et par catégorie, le nombre de ventes, le prix
+médian à l’hectare et les quartiles. Vous pouvez aussi le recalculer
+vous-même avec <span class="ui">GroupStats</span> sur la couche de
+points : lignes = commune, valeurs = médiane de <span class="ui">eur_ha</span>.</p><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Faire une jointure avec la couche Zone d’étude (<span class="ui">INSEE_COM = code_insee</span>).</div></div></div></details><h2 id="etape-6-analyser">6. Analyser : calculer de nouveaux indicateurs</h2><p>Le prix médian à l’hectare par commune est déjà calculé dans <span class="ui">dvf_prix_agricoles_communes.csv</span> (<span class="ui">eur_ha_mediane</span>). Vérifiez le nombre de ventes (<span class="ui">n</span>) sur lequel il repose.</p><p><strong>À vous d’interpréter :</strong> Où la terre est-elle la plus chère : dans les fonds de vallée
 irrigables, près de Gap et des axes routiers, ou sur les coteaux ?
 Quelle part des ventes concerne des biens avec maison, qui sortent
 souvent du marché agricole ? Que vous disent ces prix sur les
-possibilités d’installation des jeunes agriculteurs dans la zone ?</p>
-<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+possibilités d’installation des jeunes agriculteurs dans la zone ?</p><h2 id="etape-7-mettre-en-forme">7. Mettre en forme</h2><p>Représentez le prix médian en aplats gradués, seulement pour les communes avec au moins 3 ventes, et superposez les ventes classées par catégorie.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Symbologie <span class="ui">Graduée</span> sur <span class="ui">eur_ha_mediane</span>. Ne
+représentez que les communes avec au moins 3 ventes (champ <span class="ui">n</span>), sinon la médiane n’a pas
+de sens : utilisez une règle ou un filtre <span class="ui">"n" &gt;= 3</span>.</div></div></div></details><h2 id="etape-8-publier">8. Publier</h2><p>Créez une mise en page avec un titre, une légende, une échelle, la flèche du nord et les sources, puis exportez-la en image ou en PDF, comme au <a href="/qgis-systel-2026/chapitre-4/">chapitre 4</a>. C’est ce que vous présenterez lors de la restitution.</p><aside class="encadre secours" id="donnees-de-secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
 fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_8_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 798 ko ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>
