@@ -3,7 +3,7 @@
 <p>Cette analyse décrit la place des cultures et des prairies dans la
 zone d’étude. Elle croise l’évolution des surfaces depuis 1970, issue
 des recensements agricoles, avec la carte actuelle des parcelles
-déclarées à la PAC.</p>
+déclarées à la PAC.</p><p>Vous allez y réutiliser les graphiques d’évolution, et apprendre :</p><p>• utiliser le <strong>Registre parcellaire graphique</strong> (RPG), la carte des parcelles déclarées à la PAC ;</p><p>• <strong>découper</strong> une couche, la classer par groupe de cultures et additionner les surfaces par commune avec <strong>GroupStats</strong>.</p><p>Les questions auxquelles vos cartes devront répondre :</p>
 <p>• Comment les surfaces en cultures et en prairies ont-elles évolué
 depuis 1970 ?</p>
 <p>• Où se situent les prairies et les cultures irriguées aujourd’hui
@@ -20,13 +20,6 @@ en 2024, édition IGN du 1er janvier 2025 ; France entière, par région) :
 couche <span class="ui">RPG_Parcelles</span>,
 champs <span class="ui">code_cultu</span> et
 <span class="ui">code_group</span>. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
-
-
-
-
-
-
-
 </section><p>Sur le site d’Agreste, il est possible de trouver des données sur le
 nombre d’exploitants et le nombre d’exploitations au fil du temps depuis
 1970 par commune. Les deux requêtes ci-dessous contiennent aussi les
@@ -88,9 +81,6 @@ des groupes de cultures fournie avec le RPG (fichier de
 documentation).</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Calculer la surface de chaque parcelle avec <span class="ui">$area / 10000</span>, puis utiliser
 <span class="ui">GroupStats</span> pour obtenir
 la surface de chaque groupe de cultures par commune.</div></div></div></details>
-
-
-
 <p>À vous d’interpréter : où se trouvent les prairies et les cultures
 irriguées par rapport au Drac, à la Séveraisse et aux canaux (voir le
 dossier Irrigation) ? Quelle place occupent les prairies et les surfaces
