@@ -18,6 +18,9 @@ const zip = '/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip'
   suiv={{ href: '/qgis-systel-2026/chapitre-5/analyse-1/', etiquette: 'Première analyse', titre: `Analyse 1. ${analyses[0].titre}` }}
 >
 
+  <div class="cours-texte"><Fragment set:html={`<div class="processus"><p class="processus-titre">Les étapes d’une analyse de données</p><p>Chaque analyse de ce chapitre suit un processus classique, toujours à peu près le même :</p><ol><li><b>Comprendre</b><span>la question et la méthode</span></li><li><b>Trouver</b><span>et télécharger les données</span></li><li><b>Nettoyer</b><span>et organiser les données</span></li><li><b>Explorer</b><span>les données dans un tableur</span></li><li><b>Spatialiser</b><span>relier les données à la carte</span></li><li><b>Analyser</b><span>calculer de nouveaux indicateurs</span></li><li><b>Mettre en forme</b><span>la carte</span></li><li><b>Publier</b><span>exporter et présenter la carte</span></li></ol></div>
+`} /></div>
+
   <h2 id="analyses">Les analyses</h2>
   <ol class="liste-analyses">
     {analyses.map((a) => (
