@@ -20,7 +20,8 @@ en 2024, édition IGN du 1er janvier 2025 ; France entière, par région) :
 couche <span class="ui">RPG_Parcelles</span>,
 champs <span class="ui">code_cultu</span> et
 <span class="ui">code_group</span>. <a href="https://geoservices.ign.fr/rpg" rel="noopener" target="_blank">https://geoservices.ign.fr/rpg</a></p>
-</section><p>Sur le site d’Agreste, il est possible de trouver des données sur le
+</section><div class="processus"><p class="processus-titre">Les étapes d’une analyse de données</p><p>Cette analyse suit un processus commun à toutes les analyses à réaliser :</p><ol><li><b>Comprendre</b><span>la question et la méthode</span></li><li><b>Trouver</b><span>et télécharger les données</span></li><li><b>Nettoyer</b><span>et organiser les données</span></li><li><b>Explorer</b><span>les données dans un tableur</span></li><li><b>Spatialiser</b><span>relier les données à la carte</span></li><li><b>Analyser</b><span>calculer de nouveaux indicateurs</span></li><li><b>Mettre en forme</b><span>la carte</span></li><li><b>Publier</b><span>exporter et présenter la carte</span></li></ol></div>
+<h2 id="etape-1-comprendre">1. Comprendre la question et la méthode</h2><p>On croise deux sources. Les <strong>recensements agricoles</strong> (Agreste) donnent l’évolution des surfaces par grande catégorie de cultures depuis 1970, pour toute la commune : c’est l’histoire. Le <strong>RPG</strong> donne la culture de chaque parcelle déclarée à la PAC aujourd’hui : c’est la géographie.</p><p>Méthode : tracer l’évolution des surfaces dans le tableur, puis découper le RPG sur la zone, le classer par groupe de cultures et additionner les surfaces.</p><div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Pour chaque étape, essayez d’abord seul à partir de la consigne. Si vous bloquez, ouvrez le pas à pas détaillé de l’étape.</p></div><h2 id="etape-2-trouver-et-telecharger">2. Trouver et télécharger les données</h2><h3 id="donnees-agreste">Données Agreste</h3><p>Sur le site d’Agreste, il est possible de trouver des données sur le
 nombre d’exploitants et le nombre d’exploitations au fil du temps depuis
 1970 par commune. Les deux requêtes ci-dessous contiennent aussi les
 anciennes communes qui ont fusionné depuis (Bénévent-et-Charbillac et
@@ -60,33 +61,30 @@ SELECT
 FROM [g_2026]
 WHERE (
     [Champ des exploitations].[Champ des exploitations].[001]
-)</code></pre><h2 id="donnees-rpg">Données RPG</h2>
-<p>Le Registre parcellaire graphique (RPG) contient toutes les parcelles
+)</code></pre><h3 id="donnees-rpg">Données RPG</h3><p>Le Registre parcellaire graphique (RPG) contient toutes les parcelles
 déclarées à la PAC, avec leur culture principale. C’est la donnée la
 plus précise pour voir où sont les céréales, les prairies temporaires et
 permanentes ou les estives. Elle se télécharge par région sur :
-https://geoservices.ign.fr/rpg</p>
-<div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Télécharger le RPG de la région Provence-Alpes-Côte d’Azur (93).
-Choisir le format <span class="ui">GeoPackage</span> en Lambert 93.</div></div>
-<div class="essayez"><p class="encadre-titre">À vous de jouer</p><p>Essayez d’abord de faire l’analyse par vous-même à partir des données ci-dessus. Si vous bloquez, ouvrez le pas à pas détaillé.</p></div><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Charger la couche RPG_Parcelles et la découper avec la Zone
+https://geoservices.ign.fr/rpg</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Télécharger le RPG de la région Provence-Alpes-Côte d’Azur (93).
+Choisir le format <span class="ui">GeoPackage</span> en Lambert 93.</div></div></div></details><h2 id="etape-3-nettoyer-et-organiser">3. Nettoyer et organiser les données</h2><p>Remplacez les S du secret statistique dans les tableaux Agreste, et découpez le RPG sur la zone d’étude.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
+Remplacer les S, liés au secret statistique, par la valeur 1, avec la fonction <span class="ui">Rechercher et remplacer</span> (<span class="ui">Ctrl + H</span>, ou <span class="ui">Cmd + Maj + H</span> sur Mac, ou menu <span class="ui">Édition</span>), en cochant <span class="ui">Cellules entières</span>.
+</div></div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Charger la couche RPG_Parcelles et la découper avec la Zone
 d’étude (<span class="ui">Vecteur &gt; Outils
 de géotraitement &gt; Couper</span>). Le fichier régional est lourd :
-patientez.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Le champ code_cultu donne la culture en code (par
+patientez.</div></div></div></details><h2 id="etape-4-explorer">4. Explorer les données</h2><p>Dans le tableur, tracez l’évolution des surfaces de chaque catégorie de cultures de 1970 à 2020 pour l’ensemble de la zone. Quelles catégories gagnent, lesquelles reculent ?</p><h2 id="etape-5-spatialiser">5. Spatialiser : relier les données à la carte</h2><p>Le RPG est déjà une couche géographique. Classez les parcelles par groupe de cultures (<span class="ui">Catégorisé</span> sur <span class="ui">code_group</span>), avec les noms en clair grâce à la table des groupes.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Le champ code_cultu donne la culture en code (par
 exemple BTH pour le blé tendre, PPH pour les prairies permanentes). Le
 champ code_group regroupe ces cultures en une
 trentaine de grandes familles : c’est lui qu’il faut utiliser en
-premier.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Symbologie <span class="ui">Catégorisée
+premier.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Symbologie <span class="ui">Catégorisée
 sur code_group.</span> Pour avoir les noms en clair, joindre la table
 des groupes de cultures fournie avec le RPG (fichier de
-documentation).</div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Calculer la surface de chaque parcelle avec <span class="ui">$area / 10000</span>, puis utiliser
+documentation).</div></div></div></details><h2 id="etape-6-analyser">6. Analyser : calculer de nouveaux indicateurs</h2><p>Calculez la surface de chaque parcelle, puis la surface de chaque groupe de cultures par commune avec <strong>GroupStats</strong>.</p><details class="pas-a-pas"><summary>Voir le pas à pas détaillé</summary><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Calculer la surface de chaque parcelle avec <span class="ui">$area / 10000</span>, puis utiliser
 <span class="ui">GroupStats</span> pour obtenir
-la surface de chaque groupe de cultures par commune.</div></div></div></details>
-<p>À vous d’interpréter : où se trouvent les prairies et les cultures
+la surface de chaque groupe de cultures par commune.</div></div></div></details><p>À vous d’interpréter : où se trouvent les prairies et les cultures
 irriguées par rapport au Drac, à la Séveraisse et aux canaux (voir le
 dossier Irrigation) ? Quelle place occupent les prairies et les surfaces
 pastorales ? Comparez avec les chiffres du RA 2010 et 2020 obtenus plus
-haut.</p>
-<aside class="encadre secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
+haut.</p><h2 id="etape-7-mettre-en-forme">7. Mettre en forme</h2><p>Regroupez les cultures en quelques grandes familles (prairies permanentes, prairies temporaires, céréales, autres) avec des couleurs qui se distinguent bien, et ajoutez les cours d’eau pour situer les fonds de vallée.</p><h2 id="etape-8-publier">8. Publier</h2><p>Créez une mise en page avec un titre, une légende, une échelle, la flèche du nord et les sources, puis exportez-la en image ou en PDF, comme au <a href="/qgis-systel-2026/chapitre-4/">chapitre 4</a>. C’est ce que vous présenterez lors de la restitution.</p><aside class="encadre secours" id="donnees-de-secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
 fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_9_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 7 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>
