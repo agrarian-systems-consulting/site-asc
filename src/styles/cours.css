@@ -150,3 +150,8 @@ html:has(.cours), body:has(.cours) { overflow-x: clip; }
 .cours-texte .processus li b { display: block; color: var(--encre); }
 .cours-texte .processus li span { color: var(--encre-2); }
 @media (max-width: 700px) { .cours-texte .processus ol { grid-template-columns: repeat(2, 1fr); } .cours-texte .processus li::after { display: none; } }
+
+/* Encadré « Attention » */
+.cours-texte .encadre.attention { background: #FDF4EC; border-left: 4px solid #C75628; }
+.cours-texte .attention .encadre-titre { color: #A8441C; }
+.cours-texte .icone-attention { width: 1.2rem; height: 1.2rem; fill: #C75628; flex: none; }
