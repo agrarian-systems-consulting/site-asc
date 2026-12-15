@@ -164,8 +164,8 @@ Layers</span>
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
 <span class="ui">Installer
 l’extension</span>
-</div></div></div><figure><img alt="" decoding="async" height="1018" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image27.webp" style="max-width:min(100%, 561px)" width="1600"/></figure><p>Ceci va ajouter un sous-menu dans le menu principal de <span class="ui">QGIS &gt; Couche &gt; Ajouter une
-couche &gt; Ajouter une couche feuille de calcul</span></p><figure><img alt="" decoding="async" height="1364" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image28.webp" style="max-width:min(100%, 561px)" width="1436"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
+</div></div></div><figure><img alt="" decoding="async" height="946" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-05a_extensions_spreadsheet_layers.webp" style="max-width:min(100%, 760px)" width="1600"/></figure><p>Ceci va ajouter un sous-menu dans le menu principal de <span class="ui">QGIS &gt; Couche &gt; Ajouter une
+couche &gt; Ajouter une couche feuille de calcul</span></p><figure><img alt="" decoding="async" height="1364" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-05b_menu_ajouter_couche_feuille_calcul.webp" style="max-width:min(100%, 720px)" width="1440"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
 Choisir votre fichier
 </div></div></div><p>Une fois le fichier choisi, vous devez vérifier que QGIS a bien
 détecté les types de chaque colonne.</p><ul>
@@ -192,8 +192,8 @@ Cliquer sur <span class="ui">OK</span>. Ceci
 ajoutera le fichier à votre projet QGIS. Mais on ne verra rien de
 spécial dans un premier temps. Il faut joindre ce fichier aux entités
 géographiques des communes pour pouvoir les utiliser.
-</div></div></div><figure><img alt="" decoding="async" height="1220" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image29.webp" style="max-width:min(100%, 283px)" width="840"/></figure><h3 id="realiser-une-jointure-dans-qgis">Réaliser une jointure dans QGIS</h3><p>Nous aimerions que les données dont nous disposons apparaissent dans
-la table attributaire de notre couche <span class="ui">Zone d’étude</span> pour pouvoir
+</div></div></div><figure><img alt="" decoding="async" height="1351" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-05c_spreadsheet_layers_types_colonnes.webp" style="max-width:min(100%, 760px)" width="1600"/></figure><h3 id="realiser-une-jointure-dans-qgis">Réaliser une jointure dans QGIS</h3><p>Nous aimerions que les données dont nous disposons apparaissent dans
+la table attributaire de notre couche <span class="ui">Zone d’étude</span> (dans le projet de base du chapitre 5, elle s’appelle <span class="ui">Communes de la zone d’étude</span> ; la couche <span class="ui">Zone d’étude (contour)</span> n’est que le contour) pour pouvoir
 changer l’aspect des communes en fonction du nombre d’exploitations par
 exemple. Nous allons devoir opérer une <strong>jointure de
 table</strong>.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
@@ -201,51 +201,49 @@ Clic droit sur la couche <span class="ui">Zone d’étude</span>
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
 Aller dans l’onglet <span class="ui">Jointures</span> puis cliquer sur le
 <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image30.webp" width="72"/>
-</div></div></div><figure><img alt="" decoding="async" height="1442" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image31.webp" style="max-width:min(100%, 693px)" width="1600"/></figure><p>QGIS a besoin de savoir quelle est la colonne que les deux fichiers
+</div></div></div><figure><img alt="" decoding="async" height="1047" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-06a_proprietes_jointures.webp" style="max-width:min(100%, 760px)" width="1600"/></figure><p>QGIS a besoin de savoir quelle est la colonne que les deux fichiers
 <strong>ont en commun</strong> pour qu’il sache à quelle commune
 rattacher les données statistiques. La seule colonne en commun, c’est le
 <span class="ui">Code INSEE</span> des
 communes. Le nom des communes risque fort de ne pas être écrit
 exactement de la même manière et générera des erreurs de jointure, donc
 il vaut mieux s’appuyer sur le code INSEE.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
-Configurer la jointure comme la fenêtre ci-dessous. 
-</div></div></div><figure><img alt="" decoding="async" height="1141" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image32.webp" style="max-width:min(100%, 414px)" width="1000"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
+Configurer la jointure comme la fenêtre ci-dessous. Cochez aussi <span class="ui">Personnaliser le préfixe du nom du champ</span> et videz la case : sinon les colonnes jointes porteront le nom du fichier devant leur nom (<span class="ui">A1_donnees_organisees-Données organisées_exploit_1970</span>), ce qui gêne ensuite. 
+</div></div></div><figure><img alt="" decoding="async" height="1152" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-06b_ajouter_jointure_code_insee.webp" style="max-width:min(100%, 505px)" width="1010"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
 Cliquer sur <span class="ui">OK</span> pour
-valider la jointure<img alt="" decoding="async" height="1442" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image33.webp" style="max-width:min(100%, 693px)" width="1600"/>
+valider la jointure<img alt="" decoding="async" height="1047" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-06c_jointure_ajoutee.webp" style="max-width:min(100%, 760px)" width="1600"/>
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
-Faites un clic droit sur la couche <span class="ui">Zone d’étude</span>, puis <span class="ui">Ouvrir la table d’attributs</span>.
+Faites un clic droit sur la couche <span class="ui">Zone d’étude</span>, puis <span class="ui">Ouvrir la Table d’Attributs</span>.
 Tout à droite vous devriez voir les colonnes de votre feuille de calcul
 apparaître. Vous pouvez désormais les utiliser pour mettre en forme
 votre carte.
-</div></div></div><h3 id="representer-la-population-agricole-avec-des-points-de-taille-differente">Représenter la population agricole avec des points de taille différente</h3><p>Vous pourriez simplement changer la couleur de la commune en fonction
+</div></div></div><figure><img alt="" decoding="async" height="763" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-06d_table_attributs_colonnes_jointes.webp" style="max-width:min(100%, 760px)" width="1600"/></figure><h3 id="representer-la-population-agricole-avec-des-points-de-taille-differente">Représenter la population agricole avec des points de taille différente</h3><p>Vous pourriez simplement changer la couleur de la commune en fonction
 du nombre d’exploitations comme nous l’avions fait pour la population
 totale. Mais nous allons apprendre à utiliser autre chose.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
 Menu principal de <span class="ui">QGIS &gt;
 Vecteur</span>
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
-Cliquer sur <span class="ui">Outils de
-Géométrie (Geometry tools)</span>
+Cliquer sur <span class="ui">Outils de géométrie</span>
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
 Cliquer sur <span class="ui">Centroïdes</span>
-</div></div></div><figure><img alt="" decoding="async" height="546" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image34.webp" style="max-width:min(100%, 518px)" width="1000"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
+</div></div></div><figure><img alt="" decoding="async" height="624" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-07a_menu_vecteur_outils_geometrie_centroides.webp" style="max-width:min(100%, 565px)" width="1130"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
 Cliquer sur les <span class="ui">trois
 petits points</span> pour nommer le fichier de sortie.
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">
-Cliquer sur <span class="ui">Exécuter</span>
+Cliquer sur <span class="ui">Run</span> (ce bouton n’est pas traduit dans QGIS 4.4)
 </div></div></div><p>Cette fonction va chercher le centre de chaque polygone (de chaque
-commune) et en faire une couche de points.</p><figure><img alt="" decoding="async" height="1486" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image35.webp" style="max-width:min(100%, 395px)" width="1000"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
+commune) et en faire une couche de points.</p><figure><img alt="" decoding="async" height="1046" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-07b_centroides_dialogue.webp" style="max-width:min(100%, 727px)" width="1454"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">
 Clic droit sur cette nouvelle couche <span class="ui">Centroïdes</span>
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">7</span><div class="etape-texte">
 <span class="ui">Propriétés &gt;
 Symbologie</span>
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">8</span><div class="etape-texte">
-À côté du paramètre <span class="ui">Taille</span>, cliquer sur cette
+Cliquer sur <span class="ui">Marker</span> en haut de l’arbre du symbole (et non sur <span class="ui">Symbole simple</span>) pour faire apparaître la ligne <span class="ui">Taille</span>. À côté de ce paramètre, cliquer sur cette
 icône <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image36.webp" width="72"/>
 puis sur <span class="ui">Assistant…</span>
-</div></div></div><figure><img alt="" decoding="async" height="1126" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image37.webp" style="max-width:min(100%, 693px)" width="1600"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">9</span><div class="etape-texte">
+</div></div></div><figure><img alt="" decoding="async" height="1193" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-07c_symbologie_taille_menu_assistant.webp" style="max-width:min(100%, 760px)" width="1600"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">9</span><div class="etape-texte">
 Dans <span class="ui">Source</span>, choisir
-par exemple <span class="ui">Exploitations
-1970</span>
+par exemple <span class="ui">exploit_1970</span>
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">10</span><div class="etape-texte">
 Cliquer sur l’icône <img alt="" class="icone" decoding="async" height="72" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image38.webp" width="72"/>
 pour que QGIS cherche les valeurs maximum et minimum
@@ -256,13 +254,23 @@ comparer avec les années suivantes
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">12</span><div class="etape-texte">
 <span class="ui">Taille depuis</span> <span class="ui">1</span> à <span class="ui">20</span>
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">13</span><div class="etape-texte">
-Cliquer sur <span class="ui">OK</span>
+<span class="ui">Méthode de calcul</span> : laisser <span class="ui">Flannery</span>, une surface proportionnelle à la valeur, légèrement corrigée pour l’œil (<span class="ui">Surface</span> donne une surface strictement proportionnelle).
 </div></div><div class="etape"><span aria-hidden="true" class="pastille">14</span><div class="etape-texte">
+Cliquer sur <span class="ui">OK</span>
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">15</span><div class="etape-texte">
 Vous pouvez ajouter des étiquettes avec le nombre d’exploitations si
 besoin.
-</div></div></div><figure><img alt="" decoding="async" height="890" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image24.webp" style="max-width:min(100%, 567px)" width="1132"/></figure><p>Vous pouvez créer une mise en page pour chaque année de recensement
+</div></div></div><figure><img alt="" decoding="async" height="1280" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-07d_assistant_taille_exploit_1970.webp" style="max-width:min(100%, 760px)" width="1520"/></figure><p>Pour que les grands cercles (Gap) ne cachent pas les petits, mettez-leur une opacité d’environ 75 % et un contour blanc.</p><figure><img alt="" decoding="async" height="1112" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-07e_carte_bulles_exploitations_1970.webp" style="max-width:min(100%, 760px)" width="1600"/></figure><h3 id="legende-des-cercles">Ajouter la légende des cercles</h3><p>Pour que la carte soit lisible, la légende doit montrer à quel nombre d’exploitations correspond chaque taille de cercle.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
+Dans l’onglet <span class="ui">Symbologie</span> de la couche <span class="ui">Centroïdes</span>, cliquer en bas sur <span class="ui">Avancé</span> puis sur <span class="ui">Légende pour la Taille définie par des données</span>.
+</div></div></div><figure><img alt="" decoding="async" height="1193" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-07f_avance_legende_taille_menu.webp" style="max-width:min(100%, 760px)" width="1600"/></figure><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">
+Choisir <span class="ui">Légende repliée</span> (les cercles sont emboîtés) et écrire un <span class="ui">Titre</span>.
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">
+Cocher <span class="ui">Taille manuelle des classes</span> et ajouter avec le <span class="ui">+</span> trois valeurs rondes, par exemple <span class="ui">25</span>, <span class="ui">100</span> et <span class="ui">300</span>. Avec les classes automatiques, les cercles se chevauchent et les chiffres se touchent.
+</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">
+Cliquer sur <span class="ui">OK</span>, puis sur <span class="ui">OK</span> dans les propriétés de la couche.
+</div></div></div><figure><img alt="" decoding="async" height="1280" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-07g_legende_taille_repliee.webp" style="max-width:min(100%, 760px)" width="1520"/></figure><p>La légende des cercles apparaît dans le panneau <span class="ui">Couches</span>, et elle sera reprise telle quelle dans la mise en page.</p><figure><img alt="" decoding="async" height="1440" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-07h_panneau_couches_legende_repliee.webp" style="max-width:min(100%, 560px)" width="1120"/></figure><figure><img alt="" decoding="async" height="836" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-07i_legende_taille_dans_mise_en_page.webp" style="max-width:min(100%, 364px)" width="728"/></figure><p>Vous pouvez créer une mise en page pour chaque année de recensement
 pour voir l’évolution au fil du temps. Mais à mon avis le plus pertinent
-pourrait être de faire un calcul entre 1970 et 2010, du nombre
+pourrait être de faire un calcul entre 1970 et 2020, du nombre
 d’exploitations ayant disparu par commune. Et éventuellement d’utiliser
 la calculatrice pour calculer la proportion des exploitations initiales
 qui ont disparu. Je vous laisse y réfléchir et le faire. Si vous ne
@@ -270,11 +278,11 @@ voyez pas comment faire, vous pouvez continuer la lecture.</p><h2 id="etape-6-an
 s’appellerait <span class="ui">baisse_exploitations</span>. Vous
 pouvez calculer le nombre d’exploitations qui ont disparu ou alors
 calculer la baisse en pourcentage du nombre d’exploitations depuis
-1970.</p><figure><img alt="" decoding="async" height="1047" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image39.webp" style="max-width:min(100%, 584px)" width="1600"/></figure><p>Ou alors en pourcentage pour faire la carte ci-dessous.</p><figure><img alt="[grand] Carte de la baisse du nombre d’exploitations en pourcentage" decoding="async" height="808" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/image26.webp" style="max-width:min(100%, 571px)" width="1141"/></figure><h2 id="etape-7-mettre-en-forme">7. Mettre en forme la carte</h2><p>Vous pourriez améliorer l’apparence de cette carte. Écrire plus gros
+1970.</p><p>En nombre, créez un champ <span class="ui">baisse_exploitations</span> de type <span class="ui">Entier (32bit)</span>, avec l’expression :</p><pre><code>"exploit_1970" - "exploit_2020"</code></pre><figure><img alt="" decoding="async" height="1105" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-08a_calculatrice_baisse_nombre.webp" style="max-width:min(100%, 760px)" width="1600"/></figure><p>Ou alors en pourcentage, pour faire la carte ci-dessous : un champ <span class="ui">baisse_pct</span> de type <span class="ui">Nombre décimal (réel)</span>, précision <span class="ui">1</span>, avec l’expression :</p><pre><code>("exploit_1970" - "exploit_2020") / "exploit_1970" * 100</code></pre><figure><img alt="" decoding="async" height="1105" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-08b_calculatrice_baisse_pourcentage.webp" style="max-width:min(100%, 760px)" width="1600"/></figure><p>QGIS passe la couche en mode édition : pensez à enregistrer les modifications. Rabou reste sans valeur, car Agreste ne publie pas de donnée pour cette commune en 1970 : indiquez-le dans la légende (« pas de donnée »).</p><figure><img alt="[grand] Carte de la baisse du nombre d’exploitations en pourcentage" decoding="async" height="1112" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-08d_carte_baisse_pourcentage.webp" style="max-width:min(100%, 760px)" width="1600"/></figure><h2 id="etape-7-mettre-en-forme">7. Mettre en forme la carte</h2><p>Vous pourriez améliorer l’apparence de cette carte. Écrire plus gros
 quand la baisse est plus importante par exemple. Changer la couleur du
 département etc. Ajouter le nom de la commune etc. Vous pouvez désormais
 faire toutes les cartes pour le <strong>nombre d’exploitations</strong>
-mais aussi pour le nombre d’actifs agricoles.</p><h2 id="etape-8-publier">8. Publier la carte</h2><p>Une fois la carte terminée, créez une mise en page avec un titre, une légende, une échelle, la flèche du nord et les sources, puis exportez-la en image ou en PDF, comme au <a href="/qgis-systel-2026/chapitre-4/">chapitre 4</a>. C’est cette carte que vous présenterez lors de la restitution.</p><h2 id="bonus-facultatif-refaire-le-graphique-dans-qgis-avec-dataplotly">Bonus (facultatif) : refaire le graphique dans QGIS avec DataPlotly</h2><p>Le graphique d’évolution que vous avez fait dans le tableur (figure
+mais aussi pour le nombre d’actifs agricoles.</p><h2 id="etape-8-publier">8. Publier la carte</h2><p>Une fois la carte terminée, créez une mise en page avec un titre, une légende, une échelle, la flèche du nord et les sources, puis exportez-la en image ou en PDF, comme au <a href="/qgis-systel-2026/chapitre-4/">chapitre 4</a>. C’est cette carte que vous présenterez lors de la restitution.</p><p>Dans la mise en page, la légende se règle dans <span class="ui">Propriétés de l’objet</span> &gt; <span class="ui">Éléments de la légende</span>. Pour retirer des couches de la légende, décochez d’abord la mise à jour automatique.</p><figure><img alt="Exemple de carte exportée" decoding="async" height="1132" loading="lazy" src="/qgis-systel-2026/chapitre-5/analyse-1/q44-09b_mise_en_page_exportee.webp" style="max-width:min(100%, 760px)" width="1600"/></figure><h2 id="bonus-facultatif-refaire-le-graphique-dans-qgis-avec-dataplotly">Bonus (facultatif) : refaire le graphique dans QGIS avec DataPlotly</h2><p>Le graphique d’évolution que vous avez fait dans le tableur (figure
 1), QGIS sait aussi le tracer, grâce à l’extension
 <strong>DataPlotly</strong>. Cette partie est facultative : faites-la si
 vous avez le temps.</p><div class="etapes"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">
