@@ -21,7 +21,8 @@ export const analyses: Analyse[] = [
   { numero: 17, titre: "Sécheresse et irrigation", version: 'v3.4' },
   { numero: 18, titre: "Signes officiels de qualité", version: 'v3.5' },
   { numero: 19, titre: "Espaces naturels protégés", version: 'v3.3' },
-  { numero: 20, titre: "Autonomie alimentaire", version: 'v3.3' },
+  // Analyse 20 (Autonomie alimentaire) retirée temporairement à la demande de Hugo (15/12)
+  // { numero: 20, titre: "Autonomie alimentaire", version: 'v3.3' },
   { numero: 21, titre: "Adret et ubac", version: 'v3.3' },
   { numero: 22, titre: "Élevages et altitude", version: 'v3.3' },
   { numero: 23, titre: "Enfrichement et haies", version: 'v3.3' },
