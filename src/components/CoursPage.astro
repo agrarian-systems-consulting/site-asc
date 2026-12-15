@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/cours.css';
+import DepotCarte from './DepotCarte.astro';
 
 // Page de cours (chapitre ou analyse) : en-tête, sommaire latéral, contenu, navigation
 interface Lien { href: string; etiquette: string; titre: string }
@@ -14,8 +15,9 @@ interface Props {
   prec?: Lien;
   suiv?: Lien;
   retour?: { href: string; label: string };
+  depot?: number;
 }
-const { titrePage, description, fil, surtitre, titre, html = '', prec, suiv, retour } = Astro.props;
+const { titrePage, description, fil, surtitre, titre, html = '', prec, suiv, retour, depot } = Astro.props;
 const sommaire = [...html.matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)]
   .map((m) => ({ niveau: Number(m[1]), id: m[2], texte: m[3].replace(/<[^>]+>/g, '').trim() }));
 ---
@@ -45,6 +47,7 @@ const sommaire = [...html.matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)]
       <article class="cours-texte">
         <slot />
         <Fragment set:html={html} />
+        {depot && <DepotCarte analyse={depot} />}
         <nav class="cours-pied" aria-label="Chapitres">
           {prec && (
             <a class="bouton-ch precedent" href={prec.href}>
