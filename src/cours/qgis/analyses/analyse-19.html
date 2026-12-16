@@ -28,7 +28,7 @@ part du territoire agricole concernée.</p><p>Méthode : charger les zonages d�
 https://inpn.mnhn.fr) publie les contours de tous les espaces protégés
 et inventoriés. On peut les télécharger ou les charger directement dans
 QGIS depuis la Géoplateforme de l’IGN par un flux WFS. Les couches de la
-zone d’étude sont aussi sur la clé USB, dans un seul fichier : <span class="ui">espaces_proteges_zoi_2026.gpkg</span>.</p><p>Ce que contient le fichier :</p><p>• <strong>Natura 2000</strong> : les sites de la directive Habitats
+zone d’étude sont aussi dans le zip de l’étape 2, dans un seul fichier : <span class="ui">espaces_proteges_zoi_2026.gpkg</span>.</p><p>Ce que contient le fichier :</p><p>• <strong>Natura 2000</strong> : les sites de la directive Habitats
 (<span class="ui">natura2000_sic_zsc</span>) et
 de la directive Oiseaux (<span class="ui">natura2000_zps</span>). Le réseau
 européen de sites où l’on doit maintenir les habitats et les espèces,
@@ -43,7 +43,7 @@ protection de biotope</strong> : les protections réglementaires les plus
 fortes.</p><p>• <strong>ZNIEFF</strong> de type 1 et 2 (zones naturelles d’intérêt
 écologique, faunistique et floristique) : un inventaire scientifique,
 sans règle propre, mais pris en compte dans les projets
-d’aménagement.</p><p>• <strong>Forêts publiques</strong> gérées par l’ONF (<span class="ui">forets_publiques_onf</span>).</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><p>Méthode 1, avec le fichier de la clé USB : glisser-déposer <span class="ui">espaces_proteges_zoi_2026.gpkg</span>
+d’aménagement.</p><p>• <strong>Forêts publiques</strong> gérées par l’ONF (<span class="ui">forets_publiques_onf</span>).</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><p>Méthode 1, avec le fichier du zip de l’étape 2 : glisser-déposer <span class="ui">espaces_proteges_zoi_2026.gpkg</span>
 dans QGIS. Une fenêtre vous demande quelles couches charger :
 sélectionnez-les toutes.</p><p>Méthode 2, directement depuis la Géoplateforme :</p><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
 une couche &gt; Ajouter une couche WFS / OGC API - Entités</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Cliquer sur <span class="ui">Nouveau</span>. <span class="ui">Nom</span> : <span class="ui">Géoplateforme</span>. <span class="ui">URL</span> :
@@ -58,7 +58,7 @@ données &gt; Fusionner des couches vecteur</span>, puis <span class="ui">Vecteu
 superpositions.</div></div></div></div><h2 id="etape-4-explorer">4. Explorer les données</h2><p>Affichez les couches une à une et ouvrez leurs tables : quels zonages touchent la zone, et lesquels se superposent ?</p><h2 id="etape-5-spatialiser">5. Spatialiser : relier les données à la carte</h2><p>Croisez le RPG et la couche Natura 2000 regroupée avec l’outil <span class="ui">Intersection</span>, pour savoir quelles parcelles sont dans un site.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte"><span class="ui">Vecteur &gt; Outils de
 géotraitement &gt; Intersection</span>, avec le RPG en entrée et la
 couche Natura 2000 regroupée en superposition. Chaque morceau de
-parcelle situé dans un site Natura 2000 est gardé.</div></div></div></div><h2 id="etape-6-analyser">6. Analyser : calculer de nouveaux indicateurs</h2><p>Calculez la surface de chaque morceau, puis la surface par type de culture et la part de la SAU en Natura 2000 par commune.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la calculatrice de champs de la couche obtenue, créer <span class="ui">surf_ha</span> avec <span class="ui">$area / 10000</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Avec <span class="ui">GroupStats</span>,
+parcelle situé dans un site Natura 2000 est gardé.</div></div></div></div><h2 id="etape-6-analyser">6. Analyser : calculer de nouveaux indicateurs</h2><p>Calculez la surface de chaque morceau, puis la surface par type de culture et la part de la SAU en Natura 2000 par commune.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la calculatrice de champs de la couche obtenue, créer <span class="ui">surf_ha</span> avec <span class="ui">$area / 10000</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Avec <span class="ui">Statistiques par catégories</span>,
 faire la somme de <span class="ui">surf_ha</span> par type de culture
 (colonne du groupe de cultures). Faites de même sur le RPG complet pour
 pouvoir calculer des pourcentages.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Recommencez par commune (en croisant aussi avec la <span class="ui">Zone d’étude</span>) pour

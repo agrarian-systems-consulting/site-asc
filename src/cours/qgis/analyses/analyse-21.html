@@ -35,15 +35,13 @@ ouest entre La Chapelle-en-Valgaudémar et Saint-Firmin. Vous comparerez
 ensuite avec le Champsaur, où la vallée du Drac est plus large et change
 d’orientation, et avec le bassin de Gap.</p><p>Méthode : calculer la pente et l’exposition à partir du MNT, classer les versants en adret et ubac, construire une carte complète de l’occupation du sol, puis comparer la composition des deux faces, à altitude égale.</p><h2 id="etape-2-trouver-et-telecharger">2. Trouver et télécharger les données</h2><p>• <strong>La BD ALTI 25 m</strong> de l’IGN, déjà utilisée au
 chapitre 3 : le MNT de la zone (<span class="ui">mnt25_zoi_l93.tif</span>) et les
-pentes (<span class="ui">pente_zoi_l93.tif</span>) sont dans
-le dossier Relief de la clé USB.</p><p>• <strong>Corine Land Cover 2018</strong> : l’occupation du sol de
+pentes (<span class="ui">pente_zoi_l93.tif</span>) sont dans le zip de l’étape 2.</p><p>• <strong>Corine Land Cover 2018</strong> : l’occupation du sol de
 toute la zone, y compris le non agricole (forêts, landes, rochers,
 bâti). Fichier <span class="ui">corine_land_cover_1990-2018_zoi.gpkg</span>,
-couche clc2018, dans le dossier Occupation du sol de la clé USB.</p><p>• <strong>Le RPG 2024</strong> (analyse 9) pour préciser l’agricole,
+couche clc2018 dans le zip de l’étape 2.</p><p>• <strong>Le RPG 2024</strong> (analyse 9) pour préciser l’agricole,
 et <strong>la BD Forêt</strong> (analyse 10) pour préciser la forêt :
 <span class="ui">rpg_2024_zoi.gpkg</span> et
-<span class="ui">bdforet_v2_zoi.gpkg</span> sur
-la clé USB.</p><p>Si vos calculs n’aboutissent pas, vous trouverez aussi sur la clé USB
+<span class="ui">bdforet_v2_zoi.gpkg</span> dans le zip de l’étape 2.</p><p>Si vos calculs n’aboutissent pas, vous trouverez aussi dans le zip de l’étape 2
 <span class="ui">exposition_zoi_l93.tif</span>
 (exposition en degrés) et <span class="ui">exposition_classes_zoi_l93.tif</span>
 (1 adret, 2 ubac, 3 est, 4 ouest, 5 plat).</p><aside class="encadre donnees-pretes" id="donnees-de-l-analyse"><p class="encadre-titre">Les données de cette analyse</p><p>Les données de la zone d’étude, déjà extraites des sources officielles, sont réunies dans ce zip : <span class="ui">rpg_2024_zoi.gpkg</span>, <span class="ui">exposition_zoi_l93.tif</span>, <span class="ui">bdforet_v2_zoi.gpkg</span>, <span class="ui">mnt25_zoi_l93.tif</span>, <span class="ui">exposition_classes_zoi_l93.tif</span>, <span class="ui">corine_land_cover_1990-2018_zoi.gpkg</span>, <span class="ui">pente_zoi_l93.tif</span>, <span class="ui">zone_etude_30_communes.gpkg</span>. Vous pouvez partir directement de là, ou vous en servir si un téléchargement échoue. Le fichier <span class="ui">LISEZMOI</span> décrit chaque fichier et dit quelle étape il remplace.</p><p><a class="bouton-donnees" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_21_donnees_secours.zip">Télécharger les données (zip, 67 Mo )</a></p></aside><h2 id="etape-3-nettoyer-et-organiser">3. Nettoyer et organiser les données</h2><p>Donnez un code d’occupation commun à Corine Land Cover, à la BD Forêt et au RPG, puis transformez chaque couche en raster.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><p>Le RPG ne couvre que les surfaces déclarées à la PAC, la BD Forêt que
@@ -135,7 +133,7 @@ par exemple <span class="ui">CASE WHEN "occ" =
 7 THEN '#1b5e20' WHEN … END</span>. Pour connaître le code d’une
 couleur, double-cliquez dessus dans la symbologie de occ : il est écrit
 dans la case <span class="ui">HTML</span>.</p><p>Si vous utilisez <span class="ui">exposition_classes_zoi_l93.tif</span>
-de la clé USB, regardez d’abord dans sa symbologie quels codes
+du zip de l’étape 2, regardez d’abord dans sa symbologie quels codes
 correspondent à l’adret et à l’ubac, et adaptez l’expression de
 face.</p><div class="etape"><span aria-hidden="true" class="pastille">5</span><div class="etape-texte">Ne garder que l’adret et l’ubac : clic droit sur la table &gt;
 <span class="ui">Filtrer…</span> et saisir

@@ -44,7 +44,7 @@ cette analyse, vous allez cartographier cet héritage et son
 évolution.</p><p>L’analyse 17 (sécheresse et irrigation) est complémentaire : elle
 traite des prélèvements récents et des restrictions d’eau.</p><p>Méthode : suivre l’évolution des surfaces irriguées depuis 2000, cartographier les canaux et les ASA qui les entretiennent, repérer les retenues collinaires, puis tracer les volumes prélevés dans le temps.</p><h2 id="etape-2-trouver-et-telecharger">2. Trouver et télécharger les données</h2><p>• <strong>Les recensements agricoles</strong> : la part de la SAU
 irriguée par commune en 2010, avec son évolution depuis 2000 (<span class="ui">ra2000_2010_irrigation_communes_geo2010.csv</span>,
-dossier Irrigation de la clé USB), et en 2020 la part de la SAU irriguée
+dossier Irrigation du zip de l’étape 2), et en 2020 la part de la SAU irriguée
 et irrigable (<span class="ui">partirrig20_</span>, <span class="ui">partirrigab20_</span> dans <span class="ui">ra2020_indicateurs_communes_zoi.csv</span>).</p><p>• <strong>L’étude Agreste sur l’irrigation en Provence-Alpes-Côte
 d’Azur</strong> (Agreste PACA n° 126, mai 2022) : l’évolution des
 surfaces irriguées de 1970 à 2020 et les modes d’irrigation, à l’échelle
@@ -98,7 +98,7 @@ arrosées.</div></div><div class="etape"><span aria-hidden="true" class="pastill
 de la SAU irrigable.</div></div><h4>Les retenues collinaires</h4><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Calculer leur surface en m² (<span class="ui">$area</span>). Les retenues
 collinaires agricoles font en général de quelques centaines à quelques
 dizaines de milliers de m² : écartez les grands barrages.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Avec <span class="ui">Compter les points
-dans les polygones</span> (sur les centroïdes des retenues) ou une <span class="ui">Intersection</span> suivie de <span class="ui">GroupStats</span> (ou de <span class="ui">Statistics by categories</span>
+dans les polygones</span> (sur les centroïdes des retenues) ou une <span class="ui">Intersection</span> suivie de <span class="ui">Statistiques par catégories</span> (ou de <span class="ui">Statistics by categories</span>
 (<span class="ui">Statistiques par
 catégories</span>)), calculer le nombre et la surface des retenues par
 commune, et faire une carte.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Toutes les retenues ne servent pas à l’agriculture : certaines

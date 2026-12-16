@@ -38,7 +38,7 @@ montre déjà comment cartographier la forêt et les haies et comment
 afficher les photos aériennes des années 1950.</p><p>Méthode : comparer quatre époques, chacune avec sa source : la carte d’État-major vers 1850, les photos aériennes des années 1950, Corine Land Cover de 1990 à 2018, et le RPG depuis 2015. Puis mesurer le linéaire de haies.</p><h2 id="etape-2-trouver-et-telecharger">2. Trouver et télécharger les données</h2><p>• <strong>La BD CARTO État-major</strong> (IGN) : l’occupation du sol
 vers 1850, numérisée à partir des cartes d’État-major au 1/40 000
 (fichier <span class="ui">occupation_sol_etat_major_1850_zoi.gpkg</span>
-sur la clé USB, ou flux WFS <span class="ui">BDCARTO_ETAT-MAJOR.NIVEAU4</span> de
+dans le zip de l’étape 2, ou flux WFS <span class="ui">BDCARTO_ETAT-MAJOR.NIVEAU4</span> de
 https://data.geopf.fr/wfs/ows). Le champ <span class="ui">theme</span> donne le code du type
 d’occupation du sol. La signification des codes est dans le descriptif
 de contenu de la BD CARTO État-major, sur https://cartes.gouv.fr .</p><p>• <strong>Les cartes et photos anciennes</strong> en flux WMS
@@ -92,10 +92,10 @@ calculer la surface et filtrer <span class="ui">"surface_m2" &gt; 2000</span>, p
 exemple.</div></div></div></div><h2 id="etape-6-analyser">6. Analyser : calculer de nouveaux indicateurs</h2><p>Calculez les surfaces de chaque type d’occupation en 1850, les surfaces et longueurs perdues depuis 1950, la matrice des changements de Corine entre 1990 et 2018, les cultures sorties du RPG, et le linéaire de haies par commune.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Pour une commune test, calculez la surface de chaque type
 d’occupation du sol en 1850 (<span class="ui">Intersection</span> avec la commune,
 <span class="ui">$area / 10000</span>, puis
-<span class="ui">GroupStats</span> par <span class="ui">theme</span>). Comparez avec la
+<span class="ui">Statistiques par catégories</span> par <span class="ui">theme</span>). Comparez avec la
 forêt d’aujourd’hui (analyse 10) et avec la SAU du recensement agricole
 2020.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Calculer les surfaces et les longueurs, et les rapporter à la
-surface du secteur test.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Avec <span class="ui">GroupStats</span>,
+surface du secteur test.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Avec <span class="ui">Statistiques par catégories</span>,
 construire la matrice des changements (lignes : 1990, colonnes : 2018).
 Quelles surfaces sont passées d’agricole à landes ou forêt ? Et dans
 l’autre sens ?</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Attention : avec une surface minimale de 25 ha, Corine ne voit que
@@ -105,7 +105,7 @@ prairies, des estives, des landes ?</div></div><div class="etape"><span aria-h
 sont-elles vraiment abandonnées, urbanisées, ou simplement exploitées
 par quelqu’un qui ne les déclare plus à la PAC ?</div></div><h4>Les haies</h4><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger <span class="ui">haies_dsnb_zoi.gpkg</span> et
 calculer la longueur de chaque haie (<span class="ui">$length</span>).</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Faire une <span class="ui">Intersection</span> avec les
-communes, la somme des longueurs par commune avec <span class="ui">GroupStats</span>, puis une carte du
+communes, la somme des longueurs par commune avec <span class="ui">Statistiques par catégories</span>, puis une carte du
 linéaire de haies en mètres par km² de commune.</div></div><div class="etape"><span aria-hidden="true" class="pastille">3</span><div class="etape-texte">Sur votre secteur test, comparez avec les haies numérisées sur la
 photo des années 1950.</div></div></div></div><h3 id="a-vous-dinterpreter">À vous d’interpréter</h3><p>• Quelle était la part des terres cultivées vers 1850, et que
 sont-elles devenues ? Où l’enfrichement a-t-il été le plus fort : sur

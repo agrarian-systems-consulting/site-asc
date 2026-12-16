@@ -29,12 +29,12 @@ et de leurs établissements, tenu par l’INSEE. Chaque établissement a un
 numéro SIRET, une activité (code NAF), une forme juridique et, pour la
 plupart, des coordonnées géographiques. Le stock complet est sur
 https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/
-mais il pèse plusieurs Go : je vous donne sur la clé USB l’extrait des
+mais il pèse plusieurs Go : je vous donne dans le zip de l’étape 2 l’extrait des
 établissements agricoles et agroalimentaires de la zone d’étude (<span class="ui">sirene_agri_zoi_2026.csv</span>).</p><p>• <strong>Les aides PAC</strong> : la liste des bénéficiaires et des
 montants reçus, que vous avez déjà utilisée à l’analyse 7 (<span class="ui">pac_beneficiaires_zoi.csv</span>).</p><p>• <strong>La liste officielle des abattoirs agréés</strong>, publiée
 par le ministère de l’Agriculture :
 https://fichiers-publics.agriculture.gouv.fr/dgal/ListesOfficielles/SSA1_VIAN_ONG_DOM.pdf
-(un extrait pour nos départements est sur la clé USB : <span class="ui">abattoirs_decoupe_agrees_04_05_26_84.csv</span>).</p><p>Le fichier SIRENE contient une colonne <span class="ui">famille</span> qui regroupe les
+(un extrait pour nos départements est dans le zip de l’étape 2 : <span class="ui">abattoirs_decoupe_agrees_04_05_26_84.csv</span>).</p><p>Le fichier SIRENE contient une colonne <span class="ui">famille</span> qui regroupe les
 codes NAF en grandes filières : production végétale, élevage, services à
 l’agriculture, machines agricoles, transformation, commerce de gros,
 coopératives… Une colonne <span class="ui">forme</span> donne la forme
@@ -80,14 +80,13 @@ trouvé leur montant PAC (filtrez sur les valeurs non nulles).</div></div><p>Vou
 tiret ou un « GAEC » écrit différemment, et le rapprochement échoue. Le
 travail a été fait plus finement pour vous (suppression des accents et
 des formes juridiques dans les noms, tolérance aux petites différences
-d’écriture) : chargez la couche <span class="ui">pac_sirene_zoi.gpkg</span> de la clé
-USB. Elle contient un point par bénéficiaire retrouvé, avec les montants
+d’écriture) : chargez la couche <span class="ui">pac_sirene_zoi.gpkg</span> du zip de l’étape 2. Elle contient un point par bénéficiaire retrouvé, avec les montants
 reçus de 2022 à 2025.</p><p>Gardez en tête ce que ce rapprochement ne voit pas :</p><p>• les exploitants individuels qui ont demandé que leurs informations
 ne soient pas diffusées dans SIRENE ;</p><p>• les bénéficiaires dont le nom est écrit trop différemment dans les
 deux bases, ou dont le siège est dans une autre commune ;</p><p>• les collectifs pastoraux et les organismes publics, qui ne sont pas
 toujours classés comme agricoles dans SIRENE ;</p><p>• le point SIRENE est l’adresse de l’établissement (souvent le corps
 de ferme ou le domicile), pas l’emplacement des parcelles qui touchent
-les aides.</p></div></div><h2 id="etape-6-analyser">6. Analyser : calculer de nouveaux indicateurs</h2><p>Comptez les établissements par commune (<span class="ui">Compter les points dans les polygones</span>) et calculez la somme et la moyenne des aides par forme juridique et par filière avec <strong>GroupStats</strong>.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la boîte à outils de traitements, rechercher <span class="ui">Compter les points dans les
+les aides.</p></div></div><h2 id="etape-6-analyser">6. Analyser : calculer de nouveaux indicateurs</h2><p>Comptez les établissements par commune (<span class="ui">Compter les points dans les polygones</span>) et calculez la somme et la moyenne des aides par forme juridique et par filière avec <strong><span class="ui">Statistiques par catégories</span></strong>.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Dans la boîte à outils de traitements, rechercher <span class="ui">Compter les points dans les
 polygones</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte"><span class="ui">Polygones</span> : Zone
 d’étude (vos communes). <span class="ui">Points</span> : la couche SIRENE.
 <span class="ui">Nom du champ de
@@ -100,7 +99,7 @@ commune ou à sa SAU.</div></div><div class="etape"><span aria-hidden="true" cla
 2020 (analyse 1) : retrouvez-vous les mêmes chiffres ? Pourquoi pas tout
 à fait ? Pensez aux exploitations qui ont plusieurs établissements, aux
 sociétés qui ne sont plus actives, aux retraités qui gardent quelques
-parcelles…</div></div><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Avec <span class="ui">GroupStats</span>,
+parcelles…</div></div><div class="etape"><span aria-hidden="true" class="pastille">6</span><div class="etape-texte">Avec <span class="ui">Statistiques par catégories</span>,
 calculez la somme et la moyenne des aides par forme juridique et par
 famille.</div></div></div></div><h3 id="a-vous-dinterpreter">À vous d’interpréter</h3><p>• <strong>Organisation des filières</strong> : où se trouvent les
 abattoirs, les coopératives et les négociants par rapport aux zones
