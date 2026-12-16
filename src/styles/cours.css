@@ -191,3 +191,7 @@ html:has(.cours), body:has(.cours) { overflow-x: clip; }
 .cours-texte .donnees-pretes .encadre-titre { color: #3d5f2e; }
 .cours-texte .donnees-pretes a.bouton-donnees { display: inline-block; margin: .25rem 0 .5rem; padding: .5rem 1.1rem; border-radius: 999px; background: #4d7a3a; color: #fff; font-weight: 600; text-decoration: none; border-bottom: 0; }
 .cours-texte .donnees-pretes a.bouton-donnees:hover { background: #3d5f2e; }
+
+/* Captures QGIS 4.4 insérées dans le fil des analyses */
+.cours-texte figure.capture { margin: 1rem 0 1.5rem; }
+.cours-texte figure.capture img { border-radius: .4rem; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
