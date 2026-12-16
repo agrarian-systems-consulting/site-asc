@@ -3,7 +3,7 @@
 <p>Les alpages et les parcours de la zone sont pâturés chaque année par
 des milliers de brebis, et le pastoralisme doit composer avec le retour
 du loup. Vous allez cartographier les espaces pastoraux et la présence
-du loup, puis les croiser.</p><p>Vous allez y réutiliser les surfaces et GroupStats, et apprendre :</p><p>• charger des couches depuis le <strong>serveur WFS</strong> de l’INRAE ;</p><p>• <strong>croiser deux couches</strong> (espaces pastoraux et présence du loup) avec Intersection ;</p><p>• montrer une évolution dans le temps avec le <strong>contrôleur temporel</strong> de QGIS.</p><p>Les questions auxquelles vos cartes devront répondre :</p>
+du loup, puis les croiser.</p><p>Vous allez y réutiliser les surfaces et <span class="ui">Statistiques par catégories</span>, et apprendre :</p><p>• charger des couches depuis le <strong>serveur WFS</strong> de l’INRAE ;</p><p>• <strong>croiser deux couches</strong> (espaces pastoraux et présence du loup) avec Intersection ;</p><p>• montrer une évolution dans le temps avec le <strong>contrôleur temporel</strong> de QGIS.</p><p>Les questions auxquelles vos cartes devront répondre :</p>
 <p>• Où se trouvent les grands espaces pastoraux de la zone ?</p>
 <p>• Comment la présence du loup et le nombre d’attaques ont-ils évolué
 ?</p>
@@ -39,7 +39,7 @@ nombre de constats d’attaques et de victimes par espèce.</p><p>• <strong>L�
 une grille de 10 km, publiée par l’Office français de la biodiversité
 (OFB) : présence occasionnelle ou régulière chaque année.</p><p>• Les zonages de la protection des troupeaux (cercles), déjà
 téléchargés (zonage loup des Hautes-Alpes et des départements
-voisins).</p><p>Les couches sont sur la clé USB : <span class="ui">pastoralisme_enquete_2014_zoi.gpkg</span>
+voisins).</p><p>Les couches sont dans le zip de l’étape 2 : <span class="ui">pastoralisme_enquete_2014_zoi.gpkg</span>
 et <span class="ui">loup_zoi_2026.gpkg</span>.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Menu <span class="ui">Couche &gt; Ajouter
 une couche &gt; Ajouter une couche WFS / OGC API - Features</span>, puis
 <span class="ui">Nouveau</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte"><span class="ui">Nom</span> : <span class="ui">INRAE</span>. <span class="ui">URL</span> :
@@ -47,7 +47,7 @@ https://geodata.inrae.fr/geoserver/lessem/ows . Cliquer sur <span class="ui">OK<
 (unités pastorales). Cocher <span class="ui">Ne
 demander que les entités qui intersectent l’emprise courante</span>
 après avoir zoomé sur la zone d’étude. Cliquer sur <span class="ui">Ajouter</span>.</div></div><div class="etape"><span aria-hidden="true" class="pastille">4</span><div class="etape-texte">Recommencer avec <span class="ui">zp_2014</span>. Si le serveur ne
-répond pas, chargez les couches de la clé USB.</div></div></div></div><h2 id="etape-3-nettoyer-et-organiser">3. Nettoyer et organiser les données</h2><p>Filtrez l’aire de répartition du loup sur une année, et découpez si besoin les couches sur la zone d’étude et ses environs.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger la couche de l’aire de répartition et filtrer sur une
+répond pas, chargez les couches du zip de l’étape 2.</div></div></div></div><aside class="encadre donnees-pretes" id="donnees-de-l-analyse"><p class="encadre-titre">Les données de cette analyse</p><p>Les données de la zone d’étude, déjà extraites des sources officielles, sont réunies dans ce zip : <span class="ui">loup_zonage_protection_troupeaux_05_zone.gpkg</span>, <span class="ui">loup_zoi_2026.gpkg</span>, <span class="ui">pastoralisme_enquete_2014_zoi.gpkg</span>, <span class="ui">zone_etude_30_communes.gpkg</span>. Vous pouvez partir directement de là, ou vous en servir si un téléchargement échoue. Le fichier <span class="ui">LISEZMOI</span> décrit chaque fichier et dit quelle étape il remplace.</p><p><a class="bouton-donnees" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_15_donnees_secours.zip">Télécharger les données (zip, 7 Mo )</a></p></aside><h2 id="etape-3-nettoyer-et-organiser">3. Nettoyer et organiser les données</h2><p>Filtrez l’aire de répartition du loup sur une année, et découpez si besoin les couches sur la zone d’étude et ses environs.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Charger la couche de l’aire de répartition et filtrer sur une
 année : clic droit &gt; <span class="ui">Filtrer…</span> et saisir <span class="ui">"annee" = 2024</span>.</div></div></div></div><h2 id="etape-4-explorer">4. Explorer les données</h2><p>Ouvrez les tables attributaires : espèce dominante et dates de pâturage des unités pastorales, effectifs des zones pastorales, nombre de constats d’attaque par canton et par année.</p><div class="pas-a-pas"><div class="pas-a-pas-corps"><div class="etape"><span aria-hidden="true" class="pastille">1</span><div class="etape-texte">Ouvrir la table attributaire des unités pastorales : elle décrit
 l’espèce dominante (<span class="ui">ESP_DOM</span>), les dates de
 pâturage (<span class="ui">DATE_DEB</span>,
@@ -67,7 +67,7 @@ touchés par les attaques.</div></div></div></div><h2 id="etape-6-analyser">6. A
 pastoraux (<span class="ui">Intersection</span>
 avec la <span class="ui">Zone d’étude</span>,
 puis surface de chaque morceau avec <span class="ui">$area</span>, puis somme des
-surfaces par commune avec <span class="ui">GroupStats</span>, ou avec <span class="ui">Statistics by categories</span>
+surfaces par commune avec <span class="ui">Statistiques par catégories</span>, ou avec <span class="ui">Statistics by categories</span>
 (<span class="ui">Statistiques par
 catégories</span>) dans la boîte à outils, catégorie <span class="ui">code_insee</span>).</div></div><div class="etape"><span aria-hidden="true" class="pastille">2</span><div class="etape-texte">Avec <span class="ui">Statistics by
 categories</span> (<span class="ui">Statistiques par catégories</span>)
@@ -100,7 +100,6 @@ par espèce (<span class="ui">nb_ovin</span>,
 <span class="ui">nb_bovin</span>…). Faire une
 carte en symboles proportionnels du nombre de constats pour une année,
 au centre des cantons (<span class="ui">Vecteur
-&gt; Outils de géométrie &gt; Centroïdes</span>).</div></div></div></div><h2 id="etape-8-publier">8. Publier</h2><p>Faites une mise en page avec deux cartes, espaces pastoraux et présence du loup, avec titre, légende, échelle, flèche du nord et sources, puis exportez-la comme au <a href="/qgis-systel-2026/chapitre-4/">chapitre 4</a>. Ajoutez le graphique de l’évolution des attaques.</p><aside class="encadre secours" id="donnees-de-secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Si un téléchargement échoue, les données de la zone sont dans le
-fichier <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/donnees-secours/Systel2026_Analyse_15_donnees_secours.zip">Données de secours de cette analyse</a> (zip, 7 Mo ; voir son LISEZMOI).</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
+&gt; Outils de géométrie &gt; Centroïdes</span>).</div></div></div></div><h2 id="etape-8-publier">8. Publier</h2><p>Faites une mise en page avec deux cartes, espaces pastoraux et présence du loup, avec titre, légende, échelle, flèche du nord et sources, puis exportez-la comme au <a href="/qgis-systel-2026/chapitre-4/">chapitre 4</a>. Ajoutez le graphique de l’évolution des attaques.</p><aside class="encadre secours" id="donnees-de-secours"><p class="encadre-titre"><svg aria-hidden="true" class="icone-carte" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg>En cas de problème</p><p>Pour démarrer ou si vous avez tout perdu : <a class="lien-secours" download="" href="/qgis-systel-2026/telechargements/Projet_QGIS_base_Systel_2026.zip">le projet QGIS de base du chapitre 5</a> (zip, 22 Mo) (dossier <span class="ui">0 - Projet
 QGIS de base</span>, à la racine du chapitre) contient déjà les
 communes, l’altitude, la pluviométrie et une mise en page prête.</p></aside>
